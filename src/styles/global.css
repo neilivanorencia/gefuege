@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "@fontsource-variable/host-grotesk";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/bodoni-moda/wght-italic.css";
+
+@theme {
+  --color-*: initial;
+  --color-paper: oklch(95.2% 0.011 89.7);
+  --color-paper-2: oklch(91.3% 0.017 91.6);
+  --color-ink: oklch(22% 0.053 271.9);
+  --color-ink-2: oklch(30.7% 0.058 273.2);
+  --color-muted: oklch(53.7% 0.024 276.6);
+  --color-line: oklch(82.3% 0.018 92.7);
+  --color-citron: oklch(91% 0.132 106.4);
+  --color-citron-deep: oklch(79.4% 0.139 105.9);
+  --color-vermilion: oklch(62.2% 0.198 32.4);
+  --font-sans: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-accent: "Bodoni Moda Variable", ui-serif, serif;
+  --radius-card: 1.25rem;
+  --radius-step: 1.75rem;
+  --tracking-label: 0.05em;
+  --tracking-display: -0.04em;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+}

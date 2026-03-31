@@ -1,0 +1,10 @@
+engineStrict: true
+minimumReleaseAgeExclude:
+  - "@rollup/*"
+  - rollup
+  - vscode-jsonrpc
+  - vscode-languageserver-protocol
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  sharp: true

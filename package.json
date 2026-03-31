@@ -1,0 +1,68 @@
+{
+  "name": "gefuege",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "A conceptual website for a concert hall in Basel that rebuilds its room for every concert.",
+  "contributors": [
+    {
+      "name": "Neil Ivan Orencia",
+      "url": "https://github.com/neilivanorencia"
+    }
+  ],
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=24.14.1",
+    "pnpm": ">=10.33.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "check:hooks": "tsc -p .claude/hooks",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "quality": "pnpm run lint && pnpm run format:check && pnpm run check && pnpm run check:hooks && pnpm run knip",
+    "quality:fix": "pnpm run lint:fix && pnpm run format && pnpm run check && pnpm run check:hooks && pnpm run knip",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "knip": "knip",
+    "prepare": "lefthook install"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.2.7",
+    "@fontsource-variable/geist-mono": "^5.2.7",
+    "@fontsource-variable/host-grotesk": "^5.2.8",
+    "@tailwindcss/vite": "^4.2.2",
+    "astro": "^6.1.3",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^4.2.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.8",
+    "@eslint/css": "^1.1.0",
+    "@eslint/js": "^9.39.4",
+    "@eslint/json": "^1.2.0",
+    "@eslint/markdown": "^8.0.1",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@types/node": "^24.12.0",
+    "eslint": "^9.39.4",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-astro": "^1.6.0",
+    "eslint-plugin-better-tailwindcss": "^4.3.2",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-unicorn": "^64.0.0",
+    "globals": "^17.4.0",
+    "jiti": "^2.6.1",
+    "knip": "^5.88.1",
+    "lefthook": "^2.2.2",
+    "prettier": "^3.8.1",
+    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "tailwind-csstree": "^0.3.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.58.0"
+  }
+}

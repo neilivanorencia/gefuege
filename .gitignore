@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output and generated types
+design/
+dist/
+.astro/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Claude Code hook runtime state
+.claude/.state/
+CLAUDE.local.md
+
+# OS
+.DS_Store
+Thumbs.db

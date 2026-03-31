@@ -1,0 +1,17 @@
+pre-commit:
+  jobs:
+    - name: prettier
+      glob: "*.{astro,js,mjs,cjs,ts,mts,cts,json,css,md,yml,yaml}"
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    - name: eslint
+      glob: "*.{astro,js,mjs,cjs,ts,mts,cts,json,css,md}"
+      run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
+      stage_fixed: true
+
+pre-push:
+  jobs:
+    - name: check
+      run: pnpm run check
+    - name: check:hooks
+      run: pnpm run check:hooks

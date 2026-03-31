@@ -1,0 +1,13 @@
+# Normalize text to LF in the repo and the working tree, on every OS.
+* text=auto eol=lf
+
+# Binary assets: never diff or convert line endings.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pen binary
+*.woff binary
+*.woff2 binary

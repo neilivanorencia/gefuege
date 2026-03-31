@@ -1,0 +1,13 @@
+# Build output and generated files
+dist/
+.astro/
+pnpm-lock.yaml
+
+# Personal notes
+*.local.md
+
+# Hook runtime state
+.claude/.state/
+
+# Verbatim license text
+LICENSE
