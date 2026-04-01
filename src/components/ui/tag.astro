@@ -1,0 +1,19 @@
+---
+/** The props of a solid ink pill that leads with a vermilion dot, with its text in the slot. */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span
+  class:list={[
+    "inline-flex w-fit items-center gap-2.5 rounded-full bg-ink px-3.5 py-2 font-mono text-label-sm whitespace-nowrap text-paper",
+    className,
+  ]}
+>
+  <span class="size-2 shrink-0 rounded-full bg-vermilion" aria-hidden="true"
+  ></span>
+  <slot />
+</span>
