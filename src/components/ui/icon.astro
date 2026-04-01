@@ -1,0 +1,27 @@
+---
+import { iconMarkup, type IconName } from "@/lib/icons";
+
+/** The props of one icon drawn inline from the local Iconoir set. */
+interface Props {
+  /** Which icon to draw. */
+  name: IconName;
+  class?: string;
+  /** Gives screen readers a name for the icon, which is otherwise decorative and hidden from them. */
+  label?: string;
+}
+
+const { name, class: className, label } = Astro.props;
+// Looked up at build time, so a missing icon fails the build.
+const { viewBox, body } = iconMarkup(name);
+---
+
+<!-- The body comes from the local icon set at build time, so injecting it as HTML is safe. -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={viewBox}
+  class:list={["shrink-0", className]}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+  set:html={body}
+/>
