@@ -1,0 +1,15 @@
+---
+import { site } from "@/config/site";
+
+/** The props of the hall's name set as a wordmark. */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span
+  class:list={["font-semibold tracking-[-0.03em] whitespace-nowrap", className]}
+  >{site.name}</span
+>
