@@ -1,0 +1,17 @@
+---
+// The two washes every photo gets, a dark screen layer and a warm soft-light layer.
+// `Photo` adds them by default, and a stack of swapping photos adds its own so each grade can fade in with its photo.
+---
+
+<div
+  data-photo-wash
+  class="pointer-events-none absolute inset-0 bg-wash-dark mix-blend-screen"
+  aria-hidden="true"
+>
+</div>
+<div
+  data-photo-wash
+  class="pointer-events-none absolute inset-0 bg-wash-warm mix-blend-soft-light"
+  aria-hidden="true"
+>
+</div>
