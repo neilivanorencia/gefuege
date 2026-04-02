@@ -1,0 +1,48 @@
+---
+/** The stepped edges where one section's colour cuts into the next, each in a 1440 unit wide viewBox. */
+const EDGES = {
+  // A stone panel whose top drops away to the right, from the Programme section.
+  "drop-right": {
+    height: 90,
+    path: "M0 0h440q40 0 69.7 26.8l40.6 36.4q29.7 26.8 69.7 26.8H0Z",
+  },
+  // A panel whose top rises to the right, from the Fugenraum section.
+  "rise-right": {
+    height: 100,
+    path: "M0 100h820q40 0 68.3-28.3l43.4-43.4q28.3-28.3 68.3-28.3h440v100z",
+  },
+  // The previous panel hanging down further on the left, from the Ensemble section.
+  "hang-left": {
+    height: 128,
+    path: "M0 0h1440v64h-484q-36 0-67.75 16.94l-56.5 30.12q-31.75 16.94-67.75 16.94h-764z",
+  },
+  // A panel whose top drops away to the right more gently, from the Reasons section.
+  "slope-right": {
+    height: 100,
+    path: "M0 0h580q40 0 70.7 25.6l58.6 48.8q30.7 25.6 70.7 25.6H0Z",
+  },
+} as const;
+
+/** The props of one stepped edge between two sections. */
+interface Props {
+  /** Which edge to draw, named for how its panel rises or drops. */
+  shape: keyof typeof EDGES;
+  /** Sets the edge colour through `currentColor`, plus any background behind it. */
+  class?: string;
+}
+
+const { shape, class: className } = Astro.props;
+const edge = EDGES[shape];
+---
+
+<!-- The fractional height can leave a hairline above the next block, so the block overlaps the edge by a pixel. -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 1440 ${String(edge.height)}`}
+  preserveAspectRatio="none"
+  class:list={["-mb-px block h-auto w-full", className]}
+  style={`aspect-ratio: 1440 / ${String(edge.height)}`}
+  aria-hidden="true"
+>
+  <path d={edge.path} fill="currentColor"></path>
+</svg>
