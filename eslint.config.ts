@@ -114,7 +114,11 @@ export default defineConfig(
     name: "gefuege/astro-type-info",
     files: ASTRO,
     languageOptions: {
-      parserOptions: { projectService: false, project: true },
+      parserOptions: {
+        parser: tseslint.parser,
+        projectService: false,
+        project: true,
+      },
     },
   },
 
