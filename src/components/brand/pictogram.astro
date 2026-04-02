@@ -1,0 +1,33 @@
+---
+import { PICTOGRAMS, type PictogramName } from "@/lib/pictograms";
+
+/** The props of a flat pictogram built from named shapes. */
+interface Props {
+  /** Which pictogram to draw. */
+  name: PictogramName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const shapes = PICTOGRAMS[name];
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 48 48"
+  class:list={["shrink-0 overflow-visible", className]}
+  aria-hidden="true"
+>
+  <!-- Cut shapes take the colour of whatever sits behind the pictogram from `--picto-cut`, so they read as cutouts. -->
+  {
+    shapes.map((shape) => (
+      <path
+        d={shape.d}
+        data-part={shape.part}
+        class={
+          shape.cut ? "fill-(--picto-cut,var(--color-paper))" : "fill-current"
+        }
+      />
+    ))
+  }
+</svg>
