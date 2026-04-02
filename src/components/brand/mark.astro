@@ -1,0 +1,82 @@
+---
+import { getCollection } from "astro:content";
+
+import { MARK_PROJECTION, platformsOf } from "@/lib/isometric";
+
+/** The props of a layout's mark, the isometric drawing of one arrangement of platforms. */
+interface Props {
+  /** The layout to draw, such as `L07`, the primary mark. */
+  code: string;
+  class?: string;
+  /** Gives screen readers a name for the mark, which is otherwise decorative. */
+  label?: string;
+  /** Data attributes forwarded to the svg root. */
+  [data: `data-${string}`]: string | boolean | undefined;
+}
+
+const { code, class: className, label, ...rest } = Astro.props;
+const layouts = await getCollection("layouts");
+const layout = layouts.find((entry) => entry.data.code === code);
+// A mistyped code fails the build, so a broken mark never ships.
+if (!layout) throw new Error(`No layout with the code "${code}".`);
+// The layout's mark grid projected into svg paths, one set of faces per platform.
+const platforms = platformsOf(layout.data.mark, MARK_PROJECTION);
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 256 256"
+  class:list={["shrink-0 overflow-visible", className]}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+  data-mark={code}
+  {...rest}
+>
+  <!-- Each platform is a group of three faces, and scripts animate the groups through `data-platform`. -->
+  {
+    platforms.map((platform, index) => (
+      <g data-platform={index} data-role={platform.role}>
+        <path data-face="left" d={platform.faces.left} />
+        <path data-face="right" d={platform.faces.right} />
+        <path data-face="top" d={platform.faces.top} />
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  [data-face="left"] {
+    fill: var(--color-ink-4);
+  }
+
+  [data-face="right"] {
+    fill: var(--color-ink);
+  }
+
+  /* The fill transitions so a role change, such as the footer logo's seat dropping to floor, fades instead of snapping. */
+  [data-face="top"] {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-linejoin: round;
+    stroke-width: 2.2;
+    transition: fill 600ms var(--ease-glide);
+  }
+
+  /* Seat and stage are the only platforms with colour. */
+  [data-role="seat"] [data-face="top"] {
+    fill: var(--color-vermilion);
+  }
+
+  [data-role="stage"] [data-face="left"] {
+    fill: var(--color-citron-2);
+  }
+
+  [data-role="stage"] [data-face="right"] {
+    fill: var(--color-citron-3);
+  }
+
+  [data-role="stage"] [data-face="top"] {
+    fill: var(--color-citron);
+  }
+</style>
