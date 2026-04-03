@@ -1,0 +1,209 @@
+---
+import { getCollection } from "astro:content";
+
+import Mark from "@/components/brand/mark.astro";
+import Wordmark from "@/components/brand/wordmark.astro";
+import Icon from "@/components/ui/icon.astro";
+import { primaryNav, ticketsLink } from "@/config/navigation";
+import { site } from "@/config/site";
+import { dateParts } from "@/lib/format";
+
+/** The props of the menu's open button, which also owns the menu it opens. */
+interface Props {
+  /** Classes for the open button, which the header uses to hide it on large screens. */
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+const concerts = await getCollection("concerts");
+// The earliest concert, which the menu promotes as the next one.
+const next = concerts.toSorted(
+  (a, b) => a.data.date.getTime() - b.data.date.getTime(),
+)[0];
+// A season without concerts would leave the card empty, so the build fails instead.
+if (!next) throw new Error("The season has no concerts for the menu.");
+const parts = dateParts(next.data.date);
+// Falls back to the primary mark when the concert has no layout of its own.
+const layout = next.data.layout ?? "L07";
+---
+
+<!-- Opens the menu through the popover API, so the button needs no script to open it. -->
+<button
+  type="button"
+  popovertarget="navigation-menu"
+  data-menu-open
+  class:list={[
+    "grid size-12 place-items-center rounded-full bg-ink text-paper active:scale-[0.97] motion-safe:transition-transform motion-safe:duration-300",
+    className,
+  ]}
+>
+  <Icon name="menu" class="size-5" />
+  <span class="sr-only">Open the menu</span>
+</button>
+
+<!-- A manual popover hands every close to navigation-menu.ts, so its exit plays first and Escape is handled there too. -->
+<div
+  id="navigation-menu"
+  popover="manual"
+  aria-label="Menu"
+  class="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden border-0 bg-transparent p-0 text-paper"
+>
+  <!-- Medium screens: the page stays visible behind the sheet, dimmed and blurred, and a tap on it closes the menu. -->
+  <!-- A plain layer rather than a button, because the close button is the way out for keyboards and screen readers. -->
+  <div
+    data-menu-close
+    data-menu-scrim
+    aria-hidden="true"
+    class="absolute inset-0 hidden bg-ink/45 backdrop-blur-[10px] will-change-[opacity] md:block"
+  >
+  </div>
+
+  <div
+    data-menu-panel
+    class="absolute inset-0 overflow-hidden bg-ink md:inset-y-3 md:right-3 md:left-auto md:w-[min(30rem,62vw)] md:rounded-panel md:will-change-transform"
+  >
+    <!-- The content scrolls inside the ink and fades out at both ends, with navigation-menu.ts sizing each fade from the scroll position. -->
+    <!-- data-lenis-prevent keeps the smooth scroller from taking over the wheel here. -->
+    <div
+      data-menu-scroll
+      data-lenis-prevent
+      class="h-full overflow-y-auto [mask-image:linear-gradient(to_bottom,transparent,#000_var(--fade-top,0px),#000_calc(100%-var(--fade-bottom,0px)),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      <div class="flex min-h-full flex-col px-gutter pb-8 md:px-10 md:pt-8">
+        <!-- Small screens: the logo and close button sit exactly where the header's logo and menu button were. -->
+        <div
+          class="flex h-22 items-center justify-between pt-5 md:h-auto md:pt-0"
+        >
+          <a href="/" class="flex items-center gap-2 md:hidden">
+            <Mark code="L07" class="size-10" />
+            <Wordmark class="text-[1.375rem]" />
+          </a>
+          <p
+            data-menu-item
+            class="hidden font-mono text-label text-mist md:block"
+          >
+            MENU
+          </p>
+          <button
+            type="button"
+            popovertarget="navigation-menu"
+            popovertargetaction="hide"
+            data-menu-close
+            data-menu-dismiss
+            class="grid size-12 place-items-center rounded-full bg-citron text-ink active:scale-[0.97] motion-safe:transition-transform motion-safe:duration-300"
+          >
+            <Icon name="xmark" class="size-5" />
+            <span class="sr-only">Close the menu</span>
+          </button>
+        </div>
+
+        <!-- The sections, each a numbered row whose label rises out of a mask when the menu opens. -->
+        <nav aria-label="Menu" class="mt-10 md:mt-12">
+          <ul class="border-t border-paper/12">
+            {
+              primaryNav.map((link, index) => (
+                <li class="border-b border-paper/12">
+                  <a
+                    href={link.href}
+                    class="group/link flex items-center gap-5 py-4 md:py-3.5"
+                  >
+                    <span
+                      data-menu-item
+                      class="w-6 font-mono text-label text-citron"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span class="block flex-1 overflow-hidden pb-[0.08em]">
+                      <span
+                        data-menu-line
+                        class="block text-display-sm font-medium group-hover/link:translate-x-2 motion-safe:transition-[translate] motion-safe:duration-700 motion-safe:ease-glide"
+                      >
+                        {link.label}
+                      </span>
+                    </span>
+                    <Icon
+                      name="arrow-up-right"
+                      class="size-6 -translate-x-2 text-citron opacity-0 group-hover/link:translate-x-0 group-hover/link:opacity-100 group-focus-visible/link:translate-x-0 group-focus-visible/link:opacity-100 motion-safe:transition-[opacity,translate] motion-safe:duration-500"
+                    />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <!-- The next concert, with its layout's platforms rising into place as the menu opens. -->
+        <a
+          href={`/programme/${next.id}`}
+          data-menu-item
+          class="mt-10 flex items-center gap-4 rounded-card bg-ink-2 p-4 hover:bg-ink-3 motion-safe:transition-colors motion-safe:duration-500"
+        >
+          <Mark data-menu-mark code={layout} class="size-18" />
+          <span class="flex min-w-0 flex-col gap-1">
+            <span class="font-mono text-label-sm text-citron">
+              NEXT · <span
+                data-date={next.data.date.toISOString()}
+                data-date-format="weekday-day-month"
+                >{parts.weekday} {parts.day} {parts.month}</span
+              > · {parts.time}
+            </span>
+            <span class="truncate text-title-md font-medium">
+              {next.data.title}
+            </span>
+            <span class="font-mono text-label-sm text-mist">
+              {next.data.room.toUpperCase()} · LAYOUT {layout.slice(1)}
+            </span>
+          </span>
+        </a>
+
+        <!-- The tickets call to action as a ticket: a citron card with a perforated stub holding the arrow, notched where the menu's ink shows through. -->
+        <div data-menu-item class="mt-auto flex flex-col gap-5 pt-10">
+          <a
+            href={ticketsLink.href}
+            class="group/ticket relative flex items-stretch rounded-card bg-citron text-ink active:scale-[0.99] motion-safe:transition-transform motion-safe:duration-300"
+          >
+            <span class="flex flex-1 flex-col gap-1 py-4 pl-5">
+              <span class="text-title-md font-medium">{ticketsLink.label}</span>
+              <span class="font-mono text-label-sm text-ink/67">
+                EVERY SEAT CHF 15 UNDER 30
+              </span>
+            </span>
+            <span
+              class="relative grid w-18 place-items-center border-l-[1.5px] border-dashed border-ink/30"
+            >
+              <span
+                class="absolute -top-1.5 -left-1.5 size-3 rounded-full bg-ink"
+                aria-hidden="true"></span>
+              <span
+                class="absolute -bottom-1.5 -left-1.5 size-3 rounded-full bg-ink"
+                aria-hidden="true"></span>
+              <span
+                class="grid size-10 place-items-center rounded-full bg-ink text-citron"
+              >
+                <Icon
+                  name="arrow-up-right"
+                  class="size-4.5 group-hover/ticket:rotate-45 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-glide"
+                />
+              </span>
+            </span>
+          </a>
+          <p
+            class="flex flex-col items-center gap-1 text-center font-mono text-label-sm text-mist"
+          >
+            <span>
+              {site.address.street.toUpperCase()}, {
+                site.address.district.toUpperCase()
+              }
+            </span>
+            <span>{site.boxOffice.toUpperCase()}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "@/components/layout/navigation-menu.ts";
+</script>
