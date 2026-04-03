@@ -1,0 +1,180 @@
+---
+import Mark from "@/components/brand/mark.astro";
+import Wordmark from "@/components/brand/wordmark.astro";
+import Field from "@/components/ui/field.astro";
+import Icon from "@/components/ui/icon.astro";
+import { footerNav } from "@/config/navigation";
+import { site } from "@/config/site";
+
+// Rendered at build time, then refreshed in the browser through `data-year`, so an old build never shows a stale year.
+const year = new Date().getFullYear();
+---
+
+<footer data-footer class="overflow-hidden bg-stone p-3 sm:p-6 lg:pt-10">
+  <div
+    data-footer-card
+    class="relative mx-auto max-w-page rounded-panel bg-ink px-6 pt-8 pb-8 text-paper sm:px-10 sm:pt-10 lg:px-14 lg:pt-15 lg:pb-12"
+  >
+    <!-- Large screens: a stone notch in the card's top left corner, which the logo and address sit over. -->
+    <svg
+      class="absolute top-0 left-0 hidden h-40 w-184 fill-stone lg:block"
+      viewBox="0 0 736 160"
+      aria-hidden="true"
+    >
+      <path
+        d="M0 0H736Q696 0 668.6 29.2L603.4 98.8Q576 128 536 128H32Q0 128 0 160Z"
+      ></path>
+    </svg>
+
+    <div
+      class="relative flex flex-wrap items-center gap-x-6 gap-y-4 lg:absolute lg:-top-3.5 lg:left-13 lg:text-ink"
+    >
+      <a href="/" class="flex items-center gap-2">
+        <Mark code="L07" data-footer-mark class="size-16 lg:size-26" />
+        <Wordmark class="text-heading-sm lg:text-heading-lg" />
+      </a>
+      <span class="hidden h-13 w-px bg-line lg:block" aria-hidden="true"></span>
+      <address class="flex items-center gap-3 not-italic">
+        <Icon name="map-pin" class="size-5" />
+        <span class="flex flex-col gap-1">
+          <span class="text-body font-medium tracking-[-0.018em]"
+            >{site.address.street}</span
+          >
+          <span
+            class="font-mono text-label-sm text-mist lg:text-label-xs lg:text-muted"
+          >
+            {site.address.district.toUpperCase()}, {
+              site.address.city.toUpperCase()
+            }
+          </span>
+        </span>
+      </address>
+    </div>
+
+    <div
+      class="mt-12 grid gap-x-12 gap-y-12 lg:mt-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,38.75rem)] lg:gap-y-0"
+    >
+      <!-- Large screens: the link columns take the right half. -->
+      <nav
+        aria-label="Footer"
+        class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-start-2 lg:grid-cols-[13.75rem_12.5rem_1fr] lg:gap-0"
+      >
+        {
+          footerNav.map((group) => (
+            <div class="flex flex-col gap-3">
+              <h2 class="font-mono text-label-sm text-citron">
+                {group.heading.toUpperCase()}
+              </h2>
+              <ul class="flex flex-col gap-3 text-body">
+                {group.links.map((link) => (
+                  <li>
+                    {link.href ? (
+                      <a
+                        href={link.href}
+                        class="decoration-citron underline-offset-4 hover:underline"
+                      >
+                        {link.label}
+                      </a>
+                    ) : (
+                      link.label
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+
+      <!-- Newsletter sign-up. -->
+      <div class="flex flex-col gap-8 lg:row-start-2 lg:mt-20 lg:gap-14">
+        <h2 class="text-heading-lg font-medium text-balance">
+          Hear the programme<br class="hidden lg:inline" />
+          before it's <span class="accent text-citron">printed.</span>
+        </h2>
+        <Field
+          action="/newsletter"
+          name="email"
+          label="Email address"
+          placeholder="Your email"
+          submitLabel="Subscribe to the newsletter"
+          class="w-full max-w-105"
+        />
+      </div>
+
+      <!-- The tagline and the social links. -->
+      <div
+        class="flex flex-col justify-between gap-10 sm:flex-row sm:items-center lg:row-start-2 lg:mt-14 lg:flex-col lg:items-stretch"
+      >
+        <p class="accent text-heading-md text-citron">{site.tagline}</p>
+        <ul class="flex gap-3 lg:ml-105 lg:self-start">
+          {
+            site.socials.map((social) => (
+              <li>
+                <a
+                  href={social.href}
+                  class="grid size-13 place-items-center rounded-full ring-1 ring-ink-4 ring-inset hover:bg-ink-2 motion-safe:transition-colors motion-safe:duration-500"
+                >
+                  <Icon name={social.icon} class="size-6" />
+                  <span class="sr-only">{social.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- The copyright line and the back to top link, which swap order on small screens. -->
+      <div
+        class="flex flex-col-reverse gap-6 font-mono text-label-sm text-mist sm:flex-row sm:items-center sm:justify-between lg:col-span-2 lg:mt-24 lg:text-label-xs"
+      >
+        <p>
+          © <span data-year>{year}</span>
+          {site.name.toUpperCase()} BASEL
+        </p>
+        <a href="#top" class="flex items-center gap-2 hover:text-paper">
+          BACK TO TOP
+          <Icon name="arrow-up" class="size-3.5" />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import { gsap } from "@/lib/gsap";
+  import { withMotion } from "@/lib/reduced-motion";
+
+  // Motion Map 08, the last lock: the ink card rises into place and the logo's platforms rise in order, seat last.
+  const footer = document.querySelector<HTMLElement>("[data-footer]");
+  const card = footer?.querySelector<HTMLElement>("[data-footer-card]");
+  const seat = footer?.querySelector("[data-footer-mark] [data-role='seat']");
+
+  if (footer && card) {
+    withMotion(() => {
+      // The card is scrubbed to the scroll, rises from below, overshoots up by 6px, and settles back like a platform locking in.
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: footer,
+            start: "top bottom",
+            end: "top 35%",
+            scrub: 0.8,
+          },
+        })
+        .from(card, { y: 120, duration: 1, ease: "none" })
+        .to(card, { y: -6, duration: 0.12, ease: "power1.out" })
+        .to(card, { y: 0, duration: 0.12, ease: "power1.in" });
+
+      // The seat starts as plain floor and takes its colour once the platforms have risen.
+      seat?.setAttribute("data-role", "floor");
+      gsap
+        .timeline({ scrollTrigger: { trigger: card, start: "top 70%" } })
+        .from("[data-footer-mark] [data-platform]", { y: 28, stagger: 0.06 })
+        .call(() => seat?.setAttribute("data-role", "seat"));
+
+      // Reverting restores the seat's role, so the logo is never left looking unfinished.
+      return () => seat?.setAttribute("data-role", "seat");
+    }, footer);
+  }
+</script>
