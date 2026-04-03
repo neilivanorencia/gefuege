@@ -1,0 +1,173 @@
+---
+import { getCollection } from "astro:content";
+
+import Wordmark from "@/components/brand/wordmark.astro";
+import { PLAN_PROJECTION, platformsOf } from "@/lib/isometric";
+
+// The loader builds the room of the next concert, so it shows the layout the visitor would actually walk into.
+const concerts = await getCollection("concerts");
+const layouts = await getCollection("layouts");
+const next = concerts.toSorted(
+  (a, b) => a.data.date.getTime() - b.data.date.getTime(),
+)[0];
+const layout = layouts.find((entry) => entry.data.code === next?.data.layout);
+const plan = layout?.data.plan;
+if (!layout || !plan) {
+  throw new Error("The next concert needs a layout with a drawn plan.");
+}
+
+const { originX, originY, stepX, stepY, halfWidth, halfHeight } =
+  PLAN_PROJECTION;
+// The centre of the floor, as a row and column index that can fall between two cells.
+const middleRow = (plan.heights.length - 1) / 2;
+const middleColumn = ((plan.heights[0]?.length ?? 1) - 1) / 2;
+/** Half a top-face stroke, so the clip never shaves the outline drawn on the floor. */
+const BLEED = 0.8;
+
+const platforms = platformsOf(plan, PLAN_PROJECTION).map((platform) => {
+  const x = originX + (platform.column - platform.row) * stepX;
+  const base = originY + (platform.column + platform.row) * stepY;
+  return {
+    ...platform,
+    // Distance from the centre of the floor, which orders the draw, the rise and the sink.
+    depth: Math.hypot(platform.row - middleRow, platform.column - middleColumn),
+    // Everything above the platform's footprint: a block pushed down through the floor is cut off at it, so it reads as a lower block.
+    clip: `M${String(x - halfWidth - BLEED)} 0H${String(x + halfWidth + BLEED)}V${String(base + BLEED)}L${String(x)} ${String(base + halfHeight + BLEED)}L${String(x - halfWidth - BLEED)} ${String(base + BLEED)}Z`,
+  };
+});
+// The caption under the name, which says which layout the room is building.
+const label = `NEXT · ${layout.data.code} ${layout.data.name.toUpperCase()}`;
+---
+
+<!-- Decides before anything paints: the loader plays on every full page load, never for reduced motion or a deep link. -->
+<script is:inline>
+  const root = document.documentElement;
+  if (
+    !location.hash &&
+    matchMedia("(prefers-reduced-motion: no-preference)").matches
+  ) {
+    root.dataset.loader = "on";
+    // A reload starts at the top, so the loader always hands over to the first screen.
+    history.scrollRestoration = "manual";
+    // A safety net: if the loader script never runs, the page still shows.
+    setTimeout(() => {
+      if (root.dataset.loader === "on") root.dataset.loader = "off";
+    }, 8000);
+  }
+</script>
+
+<!-- Covers the page until loader.ts hands over, and stays hidden unless the inline script turned the loader on. -->
+<div
+  data-loader-screen
+  class="fixed inset-0 z-60 place-items-center bg-paper"
+  aria-hidden="true"
+>
+  <div class="flex flex-col items-center gap-8">
+    <svg
+      data-loader-plan
+      viewBox="30 80 660 400"
+      class="w-[min(84vw,38rem)] overflow-visible"
+    >
+      <!-- Each platform has its own clip, so a block sunk through the floor is cut at its footprint. -->
+      <defs>
+        {
+          platforms.map((platform, index) => (
+            <clipPath id={`loader-cell-${String(index)}`}>
+              <path d={platform.clip} />
+            </clipPath>
+          ))
+        }
+      </defs>
+      {
+        platforms.map((platform, index) => (
+          <g
+            data-tile
+            data-depth={platform.depth}
+            clip-path={`url(#loader-cell-${String(index)})`}
+          >
+            <g
+              data-rise
+              data-height={platform.height}
+              data-role={platform.role}
+              transform={`translate(0 ${String(platform.height)})`}
+            >
+              <path data-face="left" d={platform.faces.left} />
+              <path data-face="right" d={platform.faces.right} />
+              <path data-face="top" d={platform.faces.top} />
+            </g>
+          </g>
+        ))
+      }
+    </svg>
+    <div class="flex flex-col items-center gap-3">
+      <span class="block overflow-hidden pb-[0.12em]">
+        <span data-loader-line class="block text-display-sm">
+          <Wordmark />
+        </span>
+      </span>
+      <span class="block overflow-hidden">
+        <span
+          data-loader-line
+          class="block font-mono text-label-sm tracking-wide text-muted"
+          >{label}</span
+        >
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  [data-loader-screen] {
+    display: none;
+  }
+
+  :global([data-loader="on"]) [data-loader-screen] {
+    display: grid;
+  }
+
+  [data-loader-line] {
+    transform: translateY(110%);
+  }
+
+  [data-face="left"] {
+    fill: var(--color-ink-4);
+  }
+
+  [data-face="right"] {
+    fill: var(--color-ink);
+  }
+
+  /* The screen starts as blank paper; loader.ts fades the tiles in from the centre. */
+  [data-tile] {
+    opacity: 0;
+  }
+
+  [data-face="top"] {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+    transition: fill 600ms var(--ease-glide);
+  }
+
+  /* Stage and seat colours appear only once the plan locks. */
+  [data-locked] [data-role="stage"] [data-face="left"] {
+    fill: var(--color-citron-2);
+  }
+
+  [data-locked] [data-role="stage"] [data-face="right"] {
+    fill: var(--color-citron-3);
+  }
+
+  [data-locked] [data-role="stage"] [data-face="top"] {
+    fill: var(--color-citron);
+  }
+
+  [data-locked] [data-role="seat"] [data-face="top"] {
+    fill: var(--color-vermilion);
+  }
+</style>
+
+<script>
+  import "@/components/layout/loader.ts";
+</script>
