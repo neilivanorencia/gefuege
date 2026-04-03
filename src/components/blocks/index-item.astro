@@ -1,0 +1,71 @@
+---
+import Pictogram from "@/components/brand/pictogram.astro";
+import Icon from "@/components/ui/icon.astro";
+import type { PictogramName } from "@/lib/pictograms";
+
+/** The props of one accordion row, whose slot is the panel it reveals. */
+interface Props {
+  /** Unique id that ties the toggle to the panel it opens. */
+  id: string;
+  /** The row's ordinal, such as `01`, shown until the row opens. */
+  number: string;
+  /** The row's heading. */
+  title: string;
+  /** The pictogram drawn beside the heading. */
+  pictogram: PictogramName;
+  /** Whether the row starts expanded. */
+  open?: boolean;
+}
+
+const { id, number, title, pictogram, open = false } = Astro.props;
+// The panel's id is derived from the row's, so the toggle and the panel cannot drift apart.
+const panelId = `${id}-panel`;
+---
+
+<div
+  data-index-item={id}
+  data-open={open ? "" : undefined}
+  class="group/item border-t border-ink/20"
+>
+  <h3>
+    <button
+      type="button"
+      aria-expanded={open ? "true" : "false"}
+      aria-controls={panelId}
+      class="flex min-h-24 w-full items-center justify-between gap-4 py-4 text-left lg:min-h-31.5"
+    >
+      <span class="flex items-center gap-4 sm:gap-5.5">
+        <span class="perspective-midrange" data-index-picto>
+          <Pictogram
+            name={pictogram}
+            class="size-10 text-ink/55 [--picto-cut:var(--color-citron)] group-data-open/item:text-ink sm:size-12"
+          />
+        </span>
+        <span
+          class="text-heading-xl font-medium text-ink/55 group-hover/item:text-ink group-data-open/item:text-ink motion-safe:transition-colors motion-safe:duration-500"
+          >{title}</span
+        >
+      </span>
+      <span class="font-mono text-label text-ink/55 group-data-open/item:hidden"
+        >{number}</span
+      >
+      <span
+        class="hidden size-12 shrink-0 place-items-center rounded-full bg-ink text-citron group-data-open/item:grid sm:size-14"
+      >
+        <Icon name="arrow-up-right" class="size-6" />
+      </span>
+    </button>
+  </h3>
+  <!-- A closed panel is inert so its links leave the tab order, and its row height animates between 0fr and 1fr to open without measuring. -->
+  <div
+    id={panelId}
+    inert={!open}
+    class="grid grid-rows-[0fr] group-data-open/item:grid-rows-[1fr] motion-safe:transition-[grid-template-rows] motion-safe:duration-900 motion-safe:ease-glide"
+  >
+    <div class="overflow-hidden">
+      <div class="flex flex-col items-start gap-5 pb-7.5 sm:pl-17.5">
+        <slot />
+      </div>
+    </div>
+  </div>
+</div>
