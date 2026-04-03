@@ -1,0 +1,90 @@
+<!-- The custom pointer, a small platform in the seat's colours, which the script below shows only for fine pointers. -->
+<div
+  data-cursor-platform
+  class="pointer-events-none fixed top-0 left-0 z-50 hidden"
+  aria-hidden="true"
+>
+  <svg
+    viewBox="0 0 44 40"
+    class="size-7 -translate-x-1/2 -translate-y-1/2 overflow-visible"
+    data-cursor-body
+  >
+    <path d="M2 14L22 24V38L2 28Z" class="fill-ink-4"></path>
+    <path d="M42 14L22 24V38L42 28Z" class="fill-ink"></path>
+    <path
+      d="M22 4L42 14L22 24L2 14Z"
+      class="fill-vermilion stroke-ink stroke-2"
+      stroke-linejoin="round"></path>
+  </svg>
+</div>
+
+<script>
+  import { gsap } from "@/lib/gsap";
+  import { withMotion } from "@/lib/reduced-motion";
+
+  // Motion Map 09: the pointer becomes a small platform, your seat, that tilts towards the way it moves.
+  const cursor = document.querySelector<HTMLElement>("[data-cursor-platform]");
+  const body = cursor?.querySelector<SVGElement>("[data-cursor-body]");
+
+  if (cursor && body) {
+    withMotion(
+      () => {
+        // Shows the platform and marks the page, so CSS can hide the native cursor.
+        cursor.classList.remove("hidden");
+        document.documentElement.dataset["cursor"] = "platform";
+        // One reused tween per property keeps a pointermove handler cheap.
+        const moveX = gsap.quickTo(cursor, "x", {
+          duration: 0.45,
+          ease: "power3",
+        });
+        const moveY = gsap.quickTo(cursor, "y", {
+          duration: 0.45,
+          ease: "power3",
+        });
+        const tilt = gsap.quickTo(body, "rotation", {
+          duration: 0.8,
+          ease: "power3",
+        });
+        const lift = gsap.quickTo(body, "scale", { duration: 0.6 });
+        // Caps the tilt at 24 degrees either way.
+        const clampTilt = gsap.utils.clamp(-24, 24);
+        // The last pointer x, so the tilt follows the sideways movement since the previous event.
+        let lastX = 0;
+
+        /**
+         * Moves the platform to the pointer, tilts it by the sideways movement, and lifts it over clickable things.
+         * @param event - The pointer move event.
+         */
+        const onMove = (event: PointerEvent) => {
+          moveX(event.clientX);
+          moveY(event.clientY);
+          tilt(clampTilt((event.clientX - lastX) * 1.5));
+          lastX = event.clientX;
+          const target =
+            event.target instanceof Element ? event.target : undefined;
+          // Links, buttons, and labels are what can be clicked, so the platform grows over them.
+          lift(target?.closest("a, button, label") ? 1.35 : 1);
+        };
+        /** Hides the platform when the pointer leaves the window. */
+        const onLeave = () => cursor.classList.add("hidden");
+        /** Shows the platform again when the pointer returns to the window. */
+        const onEnter = () => cursor.classList.remove("hidden");
+
+        globalThis.addEventListener("pointermove", onMove);
+        document.addEventListener("pointerleave", onLeave);
+        document.addEventListener("pointerenter", onEnter);
+        // Cleanup restores the native cursor once motion or a fine pointer is no longer available.
+        return () => {
+          globalThis.removeEventListener("pointermove", onMove);
+          document.removeEventListener("pointerleave", onLeave);
+          document.removeEventListener("pointerenter", onEnter);
+          delete document.documentElement.dataset["cursor"];
+          cursor.classList.add("hidden");
+        };
+      },
+      undefined,
+      // Touch screens have no pointer to follow, so only fine pointers get the platform.
+      "(pointer: fine)",
+    );
+  }
+</script>
