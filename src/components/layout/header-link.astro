@@ -1,0 +1,25 @@
+---
+/** The props of one link in the header's main navigation. */
+interface Props {
+  /** The link's text. */
+  label: string;
+  /** The section's path, which also decides whether this link is the current one. */
+  href: string;
+}
+
+const { label, href } = Astro.props;
+// A prefix match, so a section's own pages, such as one concert, keep its link marked as current.
+const current = Astro.url.pathname.startsWith(href);
+---
+
+<a
+  href={href}
+  aria-current={current ? "page" : undefined}
+  class="group/link flex flex-col items-center gap-1.5 text-body-sm font-medium"
+>
+  {label}
+  <!-- The underline draws in on hover and stays drawn on the current page. -->
+  <span
+    class="h-1 w-5.5 scale-x-0 rounded-xs bg-current group-hover/link:scale-x-100 group-aria-[current=page]/link:scale-x-100 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-glide"
+    aria-hidden="true"></span>
+</a>
