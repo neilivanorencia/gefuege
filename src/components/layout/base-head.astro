@@ -1,0 +1,34 @@
+---
+// The one stylesheet, which Astro bundles into the head of every page.
+import "@/styles/global.css";
+
+import { site } from "@/config/site";
+
+/** The props of the document head, which the page shell fills from its own props. */
+interface Props {
+  /** The page's own title, which the site name follows. */
+  title?: string | undefined;
+  /** Overrides the default site description in the meta and social tags. */
+  description?: string | undefined;
+}
+
+const { title, description = site.description } = Astro.props;
+// A page without a title, such as the home page, gets the site name and its tagline.
+const fullTitle = title
+  ? `${title} · ${site.name}`
+  : `${site.name} — Built to be rebuilt`;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<!-- The citron brand colour, which tints the browser chrome on mobile. -->
+<meta name="theme-color" content="#ece77a" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<!-- Open Graph tags, which set how a shared link previews. -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:site_name" content={site.name} />
+<meta name="generator" content={Astro.generator} />
