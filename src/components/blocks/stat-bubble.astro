@@ -1,0 +1,34 @@
+---
+/** The props of a round white bubble that sets a large figure over a short label. */
+interface Props {
+  /** The large figure, such as `12`. */
+  value: string;
+  /** The short caption under the figure. */
+  label: string;
+  class?: string;
+  /** Data attributes forwarded to the root, such as an entrance animation hook. */
+  [data: `data-${string}`]: string | undefined;
+}
+
+const { value, label, class: className, ...rest } = Astro.props;
+---
+
+<p
+  class:list={[
+    "flex aspect-square flex-col items-center justify-center gap-1 rounded-full bg-white p-4 text-center",
+    className,
+  ]}
+  {...rest}
+>
+  <!-- Each line sits in its own clipping wrapper, so an entrance can reveal it from below. -->
+  <span class="block overflow-hidden">
+    <span
+      data-stat-value
+      class="block text-[clamp(2.75rem,4.44vw,4rem)] leading-none font-light tracking-[-0.04em]"
+      >{value}</span
+    >
+  </span>
+  <span class="block overflow-hidden">
+    <span data-stat-label class="block text-caption">{label}</span>
+  </span>
+</p>
