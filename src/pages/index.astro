@@ -1,16 +1,21 @@
 ---
-import "@/styles/global.css";
+import Base from "@/layouts/base.astro";
+import Ensemble from "@/sections/home/ensemble.astro";
+import Fugenraum from "@/sections/home/fugenraum.astro";
+import Hero from "@/sections/home/hero.astro";
+import OneRoom from "@/sections/home/one-room.astro";
+import Programme from "@/sections/home/programme.astro";
+import Reasons from "@/sections/home/reasons.astro";
+import Visit from "@/sections/home/visit.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Gefüge</title>
-  </head>
-  <body>
-    <main></main>
-  </body>
-</html>
+<!-- The sections in page order, and the numbered labels of every section after the hero count along with it. -->
+<Base>
+  <Hero />
+  <OneRoom />
+  <Programme />
+  <Fugenraum />
+  <Ensemble />
+  <Reasons />
+  <Visit />
+</Base>
