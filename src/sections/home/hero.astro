@@ -1,0 +1,128 @@
+---
+import { getCollection } from "astro:content";
+
+import hall from "@/assets/rooms/hall.jpg";
+import Mark from "@/components/brand/mark.astro";
+import Button from "@/components/ui/button.astro";
+import Photo from "@/components/ui/photo.astro";
+import Tag from "@/components/ui/tag.astro";
+import { dateParts, priceRange } from "@/lib/format";
+
+const concerts = await getCollection("concerts");
+// The earliest concert, which the card promotes as the next one.
+const next = concerts.toSorted(
+  (a, b) => a.data.date.getTime() - b.data.date.getTime(),
+)[0];
+if (!next) throw new Error("The season has no concerts to feature.");
+const parts = dateParts(next.data.date);
+// The card's meta line, with a missing layout left out.
+const meta = [
+  next.data.room.toUpperCase(),
+  next.data.layout && `LAYOUT ${next.data.layout.slice(1)}`,
+  priceRange(next.data.price.from, next.data.price.to),
+]
+  .filter(Boolean)
+  .join(" · ");
+---
+
+<!-- `--mix` blends the top piece from citron to paper, and hero.ts animates it as the scene plays. -->
+<section
+  data-hero
+  aria-labelledby="hero-title"
+  class="relative flex flex-col overflow-hidden bg-citron [--mix:0] lg:block lg:h-[112svh] lg:min-h-184 lg:bg-paper"
+>
+  <Photo
+    src={hall}
+    alt="The Fugenraum from the back of the hall, its stage set for a chamber concert"
+    bleed
+    sizes="100vw"
+    loading="eager"
+    class="order-2 aspect-4/3 sm:aspect-video lg:absolute lg:inset-0 lg:aspect-auto"
+  />
+
+  <!-- hero.ts redraws both pieces at the hero's real size, so these paths only show before it runs or under reduced motion. -->
+  <svg
+    data-piece="top"
+    class="absolute inset-0 z-10 hidden size-full overflow-visible lg:block"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path
+      class="fill-[color-mix(in_oklch,var(--color-citron),var(--color-paper)_calc(var(--mix)*100%))]"
+      d="M0 -400H1440V272Q1440 300 1412 300H976Q928 300 905.8 342.6L830.2 487.4Q808 530 760 530H28Q0 530 0 502Z"
+    ></path>
+  </svg>
+  <svg
+    data-piece="bottom"
+    class="absolute inset-0 z-10 hidden size-full overflow-visible lg:block"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path
+      class="fill-paper"
+      d="M0 1300V988Q0 960 28 960H760Q808 960 830.2 917.4L905.8 772.6Q928 730 976 730H1412Q1440 730 1440 758V1300Z"
+    ></path>
+  </svg>
+
+  <div
+    data-hero-top
+    class="relative z-20 order-1 mx-auto grid w-full max-w-page gap-6 px-gutter pt-32 pb-12 lg:absolute lg:inset-x-0 lg:top-34 lg:grid-cols-[minmax(0,1fr)_23.75rem] lg:gap-x-5 lg:gap-y-8 lg:p-0 lg:px-gutter"
+  >
+    <h1 id="hero-title" data-hero-title class="text-display-lg font-medium">
+      <!-- Block spans, not hidden line breaks: SplitText breaks at every <br>, even one CSS hides, so these break only where they are blocks. -->
+      <span class="lg:block">Basel's concert hall,</span>
+      <span class="lg:block"><span class="accent">rebuilt</span> for</span>
+      <span class="lg:block">every concert.</span>
+    </h1>
+    <p
+      data-hero-lede
+      class="text-lede lg:col-start-2 lg:row-start-1 lg:mt-6 lg:max-w-95 lg:self-start lg:text-body-lg"
+    >
+      The Fugenraum is 64 oak-and-steel platforms. Before every concert we lock
+      them into a new layout, so you never hear the same room twice.
+    </p>
+    <div
+      data-hero-actions
+      class="flex flex-wrap gap-3 [clip-path:inset(-0.5rem)]"
+    >
+      <Button href="/tickets">Book tickets</Button>
+      <Button href="/programme" tone="secondary">See the programme</Button>
+    </div>
+  </div>
+
+  <!-- The next concert, with its layout mark on the corner when it has one. -->
+  <a
+    data-hero-card
+    href={`/programme/${next.id}`}
+    class="group/next relative z-20 order-3 block bg-paper px-gutter py-8 lg:absolute lg:bottom-8 lg:left-[66.67%] lg:w-[27.78%] lg:bg-transparent lg:p-0"
+  >
+    <Tag
+      >NEXT · <span
+        data-date={next.data.date.toISOString()}
+        data-date-format="weekday-day-month"
+        >{parts.weekday} {parts.day} {parts.month}</span
+      >
+      · {parts.time}</Tag
+    >
+    <span
+      class="mt-2 block text-heading-sm font-medium group-hover/next:underline"
+    >
+      {next.data.title}
+    </span>
+    <span class="mt-1 block font-mono text-label-sm text-muted">{meta}</span>
+    {
+      next.data.layout && (
+        <Mark
+          code={next.data.layout}
+          class="absolute top-6 right-gutter size-20 lg:-top-2.5 lg:right-auto lg:left-[70.5%] lg:size-25"
+        />
+      )
+    }
+  </a>
+</section>
+
+<script>
+  import "@/sections/home/hero.ts";
+</script>
