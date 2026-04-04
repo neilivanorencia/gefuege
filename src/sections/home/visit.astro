@@ -1,0 +1,96 @@
+---
+import foyer from "@/assets/rooms/foyer.jpg";
+import Pictogram from "@/components/brand/pictogram.astro";
+import Button from "@/components/ui/button.astro";
+import Photo from "@/components/ui/photo.astro";
+import { site } from "@/config/site";
+import type { PictogramName } from "@/lib/pictograms";
+
+/** The four practical facts about getting in, each with its pictogram. */
+const INFO: readonly {
+  pictogram: PictogramName;
+  title: string;
+  body: string;
+}[] = [
+  {
+    pictogram: "tram",
+    title: "Getting here",
+    body: "Tram to Kleinhüningeranlage, then four minutes along the river.",
+  },
+  {
+    pictogram: "ferry",
+    title: "By the Rhine",
+    body: "Walk the riverside path from the Dreirosen bridge.",
+  },
+  {
+    pictogram: "access",
+    title: "Step-free",
+    body: "Both rooms, the bar and the cloakroom. Lift to every level.",
+  },
+  {
+    pictogram: "time",
+    title: "Doors",
+    body: `Open 45 minutes before the first note. ${site.boxOffice}.`,
+  },
+];
+---
+
+<section
+  data-visit
+  data-reveal-root
+  aria-labelledby="visit-title"
+  class="bg-stone"
+>
+  <div
+    class="mx-auto grid max-w-page gap-x-20 gap-y-12 px-gutter py-16 md:py-20 lg:grid-cols-[minmax(0,50rem)_minmax(0,26.25rem)] lg:justify-between lg:pt-24 lg:pb-24"
+  >
+    <div class="flex flex-col items-start">
+      <p data-reveal class="font-mono text-label">06 — VISIT</p>
+      <h2
+        id="visit-title"
+        data-reveal="lines"
+        class="mt-6 text-display-xl font-medium md:mt-8"
+      >
+        <span class="lg:block">{site.address.street},</span>
+        <span class="accent lg:block">{site.address.district}.</span>
+      </h2>
+      <ul class="mt-10 grid w-full gap-x-8 sm:grid-cols-2 md:mt-12 lg:mt-16">
+        {
+          INFO.map((item) => (
+            <li data-reveal class="flex gap-4 border-t border-ink py-5">
+              <Pictogram
+                name={item.pictogram}
+                class="size-12 [--picto-cut:var(--color-stone)]"
+              />
+              <div class="flex flex-col gap-1">
+                <h3 class="text-title-sm font-medium">{item.title}</h3>
+                <p class="text-body-sm text-muted">{item.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <!-- visit.ts pulses this button once as the section finishes entering. -->
+      <Button
+        href={site.directions}
+        class="mt-10"
+        data-reveal="rise"
+        data-visit-directions
+      >
+        Get directions
+      </Button>
+    </div>
+
+    <Photo
+      data-reveal="media"
+      src={foyer}
+      alt="The Gefüge foyer at dusk, lit from inside, on the Klybeckquai"
+      sizes="(min-width: 64rem) 1020px, 220vw"
+      class="aspect-420/680 w-full max-md:mx-auto max-md:max-w-105 md:max-lg:aspect-16/10"
+    />
+  </div>
+</section>
+
+<script>
+  import "@/sections/home/visit.ts";
+</script>
