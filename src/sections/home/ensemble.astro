@@ -1,0 +1,127 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+
+import Button from "@/components/ui/button.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+
+/** Each player's place in the 1440 by 520 design box as rotation, left and top, in seating order. */
+const FAN = [
+  [-40, 173.6, 224.2],
+  [-32.727, 252.2, 159.7],
+  [-25.455, 338.2, 105.7],
+  [-18.182, 430.5, 63],
+  [-10.909, 527.4, 32.4],
+  [-3.636, 627.3, 14.3],
+  [3.636, 728.8, 8.9],
+  [10.909, 830.2, 16.5],
+  [18.182, 929.7, 36.8],
+  [25.455, 1025.9, 69.6],
+  [32.727, 1117.2, 114.3],
+  [40, 1202.1, 170.2],
+] as const;
+
+/** Pill width as a share of the fan, and the pill shape, width over height. */
+const PILL = 5.5;
+const PILL_ASPECT = 84 / 200;
+
+/**
+ * The width a portrait is drawn at, since object-cover widens anything broader than the tall pill.
+ * @param width - Source width in pixels.
+ * @param height - Source height in pixels.
+ * @returns A sizes value for the portrait.
+ */
+function pillSizes(width: number, height: number): string {
+  const widen = Math.max(1, width / height / PILL_ASPECT);
+  // At the 1440px design width each percent of the fan is 14.4px, so the desktop size is the pill's share of that.
+  const desktop = Math.ceil(14.4 * PILL * widen);
+  const mobile = (PILL * widen * 1.6).toFixed(1);
+  return `(min-width: 90rem) ${String(desktop)}px, ${mobile}vw`;
+}
+
+/** The ensemble's content entries. */
+const entries = await getCollection("ensemble");
+/** The players in seating order, each with its portrait and its place in the fan. */
+const players = entries
+  .toSorted((a, b) => a.data.order - b.data.order)
+  .map((entry, index) => {
+    // A player past the twelfth place wraps back around the fan.
+    const [rotation, left, top] = FAN[index % FAN.length] ?? [0, 0, 0];
+    return {
+      id: entry.id,
+      instrument: entry.data.instrument,
+      portrait: entry.data.portrait,
+      sizes: pillSizes(entry.data.portrait.width, entry.data.portrait.height),
+      // Left and top are percentages of the 1440 by 520 design box, so the fan scales with its container.
+      style: `left: ${String((left / 1440) * 100)}%; top: ${String((top / 520) * 100)}%; transform: rotate(${String(rotation)}deg)`,
+    };
+  });
+---
+
+<section data-ensemble data-reveal-root aria-labelledby="ensemble-title">
+  <SectionEdge shape="hang-left" class="text-ink" />
+  <div class="mx-auto max-w-page px-gutter pt-16 lg:pt-12">
+    <p data-reveal class="text-center font-mono text-label">
+      04 — ENSEMBLE GEFÜGE
+    </p>
+    <h2
+      id="ensemble-title"
+      data-reveal="lines"
+      class="mx-auto mt-6 max-w-5xl text-center text-display-sm font-medium text-balance max-sm:text-heading-sm"
+    >
+      <span class="lg:block">Twelve players, six new works,</span>
+      <span class="lg:block"
+        >and you hear them <span class="accent">first.</span></span
+      >
+    </h2>
+  </div>
+
+  <div class="relative mt-10 pb-16 md:mt-12 md:pb-20 lg:mt-8 lg:pb-24">
+    <!-- The fan is never narrower than 50rem and stays centred, so on small screens it spills past the edges instead of shrinking. -->
+    <ul
+      data-fan
+      class="relative left-1/2 aspect-1440/520 w-[max(100%,50rem)] max-w-page -translate-x-1/2"
+    >
+      {
+        players.map((player) => (
+          <li
+            data-player
+            class="absolute aspect-84/200 w-[5.5%] origin-top-left"
+            style={player.style}
+          >
+            <div class="size-full overflow-hidden rounded-full bg-stone hover:-translate-y-5 hover:scale-[1.04] motion-safe:transition-transform motion-safe:duration-1000 motion-safe:ease-glide">
+              <Image
+                src={player.portrait}
+                alt={`The ${player.instrument.toLowerCase()} player of Ensemble Gefüge`}
+                widths={[160, 320, 640, 960]}
+                sizes={player.sizes}
+                loading="eager"
+                class="size-full object-cover"
+              />
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- The text sits inside the arc on large screens and tucks up under it on smaller ones. -->
+    <div
+      class="relative mx-auto -mt-[max(10%,5rem)] flex max-w-130 flex-col items-center gap-4 px-gutter text-center lg:absolute lg:inset-x-0 lg:top-[59.6%] lg:mt-0"
+    >
+      <p data-reveal class="font-mono text-label text-muted">
+        12 PLAYERS · 6 COMMISSIONS A SEASON
+      </p>
+      <p data-reveal="lines" class="text-body-lg">
+        Thursday rehearsals are open. Sit in the Fugenraum while the next
+        premiere comes together. Free, no ticket needed.
+      </p>
+      <Button data-reveal="rise" href="/ensemble" tone="secondary" class="mt-2"
+        >Meet the ensemble</Button
+      >
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/home/ensemble.ts";
+</script>
