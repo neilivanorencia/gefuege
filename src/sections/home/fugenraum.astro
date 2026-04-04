@@ -1,0 +1,209 @@
+---
+import { getCollection } from "astro:content";
+
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { dateParts } from "@/lib/format";
+import { PLAN_PROJECTION, platformsOf, type LayoutGrid } from "@/lib/isometric";
+
+/** The evenings offered in the switcher in design order, each needing a concert and a drawn plan. */
+const OPTIONS = ["L07", "L01", "L09"];
+
+const layouts = await getCollection("layouts");
+const concerts = await getCollection("concerts");
+
+/** The offered evenings, each with the layout, plan and concert details it shows. */
+const options = OPTIONS.map((code) => {
+  const layout = layouts.find((entry) => entry.data.code === code);
+  const concert = concerts.find((entry) => entry.data.layout === code);
+  // An evening without a plan or a concert would show nothing, so the build fails instead.
+  if (!layout?.data.plan || !concert) {
+    throw new Error(`Layout ${code} needs a plan and a concert to be offered.`);
+  }
+  const parts = dateParts(concert.data.date);
+  return {
+    code,
+    name: layout.data.name,
+    plan: layout.data.plan,
+    date: concert.data.date.toISOString(),
+    day: `${parts.weekday} ${parts.day} ${parts.month}`,
+    title: concert.data.title.toUpperCase(),
+  };
+});
+
+// The first evening is the one shown when the page loads.
+const [first] = options;
+if (!first) throw new Error("The switcher needs at least one evening.");
+/** The layout grids by code, which the page hands to fugenraum.ts as JSON for the morph. */
+const plans: Record<string, LayoutGrid> = Object.fromEntries(
+  options.map((option) => [option.code, option.plan]),
+);
+/** The first layout's platforms, drawn at build time so the plan is there before any script runs. */
+const platforms = platformsOf(first.plan, PLAN_PROJECTION);
+---
+
+<section
+  data-fugenraum
+  data-reveal-root
+  aria-labelledby="fugenraum-title"
+  class="text-paper"
+>
+  <SectionEdge shape="rise-right" class="bg-stone text-ink" />
+  <div class="bg-ink">
+    <div
+      class="mx-auto grid max-w-page gap-x-15 gap-y-14 px-gutter pt-10 pb-16 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-x-10 md:pb-20 md:max-lg:gap-y-0 lg:grid-cols-[31.25rem_minmax(0,1fr)] lg:gap-x-15 lg:pt-12 lg:pb-24"
+    >
+      <!-- Medium screens: the heading spans the full width, so the options alone sit beside the plan and the plan can grow. -->
+      <div class="flex flex-col md:max-lg:contents">
+        <p
+          data-reveal
+          class="font-mono text-label text-citron md:max-lg:col-span-2"
+        >
+          03 — PICK AN EVENING
+        </p>
+        <h2
+          id="fugenraum-title"
+          data-reveal="lines"
+          class="mt-7 text-display-md font-medium md:max-lg:col-span-2"
+        >
+          Pick an evening.<br />
+          <span class="accent text-citron">See</span> the room.
+        </h2>
+        <div
+          role="group"
+          aria-label="Evenings and their layouts"
+          class="mt-10 flex flex-col gap-3 md:mt-12 md:max-lg:col-start-1 lg:mt-14"
+        >
+          {
+            options.map((option) => (
+              <button
+                type="button"
+                data-reveal
+                data-option={option.code}
+                aria-pressed={option.code === first.code ? "true" : "false"}
+                class="group/option flex w-full items-center gap-4.5 rounded-tile bg-ink-2 px-5.5 py-4.5 text-left hover:bg-ink-3 aria-pressed:bg-citron aria-pressed:text-ink motion-safe:transition-colors motion-safe:duration-500"
+              >
+                <span class="font-mono text-label text-citron group-aria-pressed/option:text-ink">
+                  {option.code}
+                </span>
+                <span class="flex flex-col gap-1">
+                  <span data-option-name class="text-title-md font-medium">
+                    {option.name}
+                  </span>
+                  <span class="font-mono text-label-sm text-mist group-aria-pressed/option:text-ink/67 lg:text-label-xs">
+                    <span
+                      data-date={option.date}
+                      data-date-format="weekday-day-month"
+                    >
+                      {option.day}
+                    </span>{" "}
+                    · {option.title}
+                  </span>
+                </span>
+              </button>
+            ))
+          }
+        </div>
+        <p
+          data-reveal="lines"
+          class="mt-10 max-w-120 text-body text-mist md:max-lg:col-start-1 lg:mt-auto lg:pt-12"
+        >
+          The crew rebuilds the Fugenraum in four hours. The plan on each
+          concert page is the room you will walk into.
+        </p>
+      </div>
+
+      <figure
+        data-reveal="media"
+        class="mx-auto w-full max-w-136 self-center md:max-w-none md:max-lg:col-start-2 md:max-lg:row-span-2 md:max-lg:row-start-3 md:max-lg:mt-12 md:max-lg:-mr-gutter md:max-lg:ml-0 md:max-lg:w-auto"
+      >
+        <svg
+          data-plan
+          data-plans={JSON.stringify(plans)}
+          viewBox="30 80 660 400"
+          class="w-full overflow-visible"
+          role="img"
+          aria-label={`Plan of layout ${first.code}, ${first.name}`}
+        >
+          {
+            platforms.map((platform) => (
+              <g
+                data-cell={`${String(platform.row)}-${String(platform.column)}`}
+                data-height={platform.height}
+                data-role={platform.role}
+              >
+                <path data-face="left" d={platform.faces.left} />
+                <path data-face="right" d={platform.faces.right} />
+                <path data-face="top" d={platform.faces.top} />
+              </g>
+            ))
+          }
+        </svg>
+        <!-- The key, each swatch a platform's top face squashed to the plan's isometric angle. -->
+        <figcaption
+          class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-label-sm text-mist lg:mt-4"
+        >
+          {
+            [
+              { label: "STAGE", swatch: "bg-citron" },
+              { label: "YOUR SEAT", swatch: "bg-vermilion" },
+              { label: "AUDIENCE FLOOR", swatch: "bg-stone" },
+            ].map((key) => (
+              <span class="flex items-center gap-2.5">
+                <span
+                  class:list={[
+                    "size-2.5 [transform:scaleY(0.58)_rotate(45deg)] rounded-[2px] ring-1 ring-ink",
+                    key.swatch,
+                  ]}
+                  aria-hidden="true"
+                />
+                {key.label}
+              </span>
+            ))
+          }
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Each face has its own shade, so the three read as one solid. */
+  [data-face="left"] {
+    fill: var(--color-ink-4);
+  }
+
+  [data-face="right"] {
+    fill: var(--color-ink-3);
+  }
+
+  /* The top fill fades, so a change of role recolours the platform smoothly. */
+  [data-face="top"] {
+    fill: var(--color-stone);
+    stroke: var(--color-ink);
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+    transition: fill 600ms var(--ease-glide);
+  }
+
+  /* A stage platform is citron on every face. */
+  [data-role="stage"] [data-face="left"] {
+    fill: var(--color-citron-2);
+  }
+
+  [data-role="stage"] [data-face="right"] {
+    fill: var(--color-citron-3);
+  }
+
+  [data-role="stage"] [data-face="top"] {
+    fill: var(--color-citron);
+  }
+
+  /* Your seat is vermilion on top. */
+  [data-role="seat"] [data-face="top"] {
+    fill: var(--color-vermilion);
+  }
+</style>
+
+<script>
+  import "@/sections/home/fugenraum.ts";
+</script>
