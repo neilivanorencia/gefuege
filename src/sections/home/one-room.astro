@@ -1,0 +1,127 @@
+---
+import { getCollection } from "astro:content";
+
+import player from "@/assets/ensemble/player-04.jpg";
+import StatBubble from "@/components/blocks/stat-bubble.astro";
+import Mark from "@/components/brand/mark.astro";
+import Button from "@/components/ui/button.astro";
+import Photo from "@/components/ui/photo.astro";
+
+/** The layout the Fugenraum is set to tonight, which the ticker starts on. */
+const TONIGHT = "L07";
+
+const entries = await getCollection("layouts");
+// Layout codes sort as text, so `L01` to `L12` stay in order.
+const layouts = entries.toSorted((a, b) =>
+  a.data.code.localeCompare(b.data.code),
+);
+---
+
+<section
+  data-one-room
+  data-reveal-root
+  aria-labelledby="one-room-title"
+  class="mx-auto grid max-w-page grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-10 px-gutter py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] md:py-20 lg:grid-cols-[minmax(0,1fr)_26.25rem] lg:gap-x-5 lg:pt-20 lg:pb-24"
+>
+  <div class="flex flex-col items-start">
+    <p data-reveal class="font-mono text-label">01 — THE FUGENRAUM</p>
+    <h2
+      id="one-room-title"
+      data-reveal="lines"
+      class="mt-6 -ml-[0.06em] text-display-xl font-medium md:mt-8"
+    >
+      One room.<br />
+      Twelve <span class="accent">shapes.</span>
+    </h2>
+    <p data-reveal="lines" class="mt-8 max-w-117.5 text-lede md:mt-10 lg:mt-12">
+      Every concert page shows its layout before you book: where the stage
+      stands, where you sit, how close you are.
+    </p>
+    <Button data-reveal="rise" href="/rooms" tone="secondary" class="mt-8"
+      >Browse the layouts</Button
+    >
+  </div>
+
+  <div
+    class="relative mx-auto w-full max-w-105 pb-16 md:mx-0 md:max-w-none md:self-start lg:mt-2.5 lg:pb-0"
+  >
+    <Photo
+      data-reveal="media"
+      src={player}
+      alt="A double bass player of Ensemble Gefüge on one of the Fugenraum's platforms"
+      shape="room"
+      sizes="(min-width: 64rem) 420px, 90vw"
+      class="aspect-420/470 w-full"
+    />
+    <StatBubble
+      data-reveal="pop"
+      value="12"
+      label="layouts, one room"
+      class="absolute bottom-0 left-0 size-40 sm:size-50 md:size-40 lg:top-[66%] lg:bottom-auto lg:-left-[28.6%] lg:size-50"
+    />
+  </div>
+
+  <!-- Below large screens one-room.ts makes this track tall and the rail sticky inside it, so the rail holds mid-screen while the scroll walks it sideways. -->
+  <div data-rail-track class="md:col-span-2">
+    <div data-rail>
+      <p data-reveal class="font-mono text-label">
+        THE TWELVE LAYOUTS — A NEW ONE EVERY EVENING
+      </p>
+      <!-- The entrance moves this wrapper, so it never clears the sideways travel one-room.ts puts on the list. -->
+      <div data-reveal class="mt-4">
+        <ul
+          data-ticker
+          class="relative -mx-gutter flex gap-2.5 px-gutter will-change-transform max-lg:motion-reduce:overflow-x-auto max-lg:motion-reduce:pb-2 lg:mx-0 lg:px-0 lg:will-change-auto"
+        >
+          {
+            layouts.map(({ data }) => {
+              const lit = data.code === TONIGHT;
+              return (
+                <li
+                  data-tile
+                  data-code={data.code}
+                  data-name={data.name}
+                  data-lit={lit ? "" : undefined}
+                  class="group/tile relative h-44 w-[min(28vw,7.5rem)] shrink-0 md:h-52 md:w-36 lg:w-auto lg:min-w-24 lg:flex-1 lg:shrink"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={lit ? "true" : "false"}
+                    class="relative flex size-full flex-col items-center justify-between px-1 pt-2.5 pb-3.5"
+                  >
+                    <span
+                      class="absolute inset-0 rounded-tile bg-stone [clip-path:inset(2rem_0_0_0_round_1.125rem)] group-hover/tile:bg-line group-data-lit/tile:bg-citron group-data-lit/tile:[clip-path:inset(0_round_1.125rem)] motion-safe:transition-[clip-path,background-color] motion-safe:duration-900 motion-safe:ease-glide"
+                      aria-hidden="true"
+                    />
+                    <Mark
+                      code={data.code}
+                      data-tile-mark
+                      class="relative size-22 translate-y-8 group-data-lit/tile:translate-y-0 motion-safe:transition-transform motion-safe:duration-900 motion-safe:ease-glide"
+                    />
+                    {data.code === TONIGHT && (
+                      <span class="relative flex items-center gap-1.5 font-mono text-label-sm tracking-[0.06em] lg:text-[0.625rem]">
+                        <span
+                          class="size-1.75 rounded-full bg-vermilion"
+                          aria-hidden="true"
+                        />
+                        TONIGHT
+                      </span>
+                    )}
+                    <span class="relative font-mono text-label-sm">
+                      {data.code}
+                      <span class="sr-only">: {data.name}</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/home/one-room.ts";
+</script>
