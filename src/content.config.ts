@@ -3,7 +3,7 @@ import { z } from "astro/zod";
 
 import { defineCollection } from "astro:content";
 
-import { seasonDate } from "@/lib/season";
+import { SEASON_MONTHS, seasonDate } from "@/lib/season";
 
 /** A grid position as `[row, column]`. */
 const cell = z.tuple([
@@ -32,14 +32,20 @@ const layouts = defineCollection({
   }),
 });
 
-/** Concerts in the current season, written as a day of the month and a time and placed in the month after the build. */
+/** Concerts in the current season, written as a season month, a day of the month and a time, and placed from the month after the build. */
 const concerts = defineCollection({
   loader: glob({ pattern: "*.md", base: "src/content/concerts" }),
   schema: ({ image }) =>
     z
       .object({
         title: z.string(),
-        // The day of the month, which `seasonDate` places in the month after the build.
+        // The season month, where 0 is the month after the build.
+        month: z
+          .number()
+          .int()
+          .min(0)
+          .max(SEASON_MONTHS - 1),
+        // The day of that month.
         day: z.number().int().min(1).max(31),
         // The start time as `HH:MM` in Basel.
         time: z.string().regex(/^\d{2}:\d{2}$/),
@@ -51,12 +57,21 @@ const concerts = defineCollection({
           .optional(),
         // The top price is left out when every seat costs the same.
         price: z.object({ from: z.number(), to: z.number().optional() }),
-        cover: image().optional(),
+        // The series the evening belongs to, which the programme filters by.
+        series: z.enum(["Ensemble", "Late", "Guests", "Probe"]),
+        // One sentence for the programme row.
+        summary: z.string(),
+        // How many works have their first performance that evening.
+        premieres: z.number().int().nonnegative().default(0),
+        // Marks a morning made for children and their families.
+        family: z.boolean().default(false),
+        cover: image(),
       })
       // Swaps the day and time for a real date, so no content file holds a date that can go stale.
-      .transform(({ day, time, ...concert }) => ({
+      .transform(({ month, day, time, ...concert }) => ({
         ...concert,
-        date: seasonDate(day, time, new Date()),
+        month,
+        date: seasonDate(day, time, new Date(), month),
       })),
 });
 
