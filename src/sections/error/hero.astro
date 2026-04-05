@@ -1,0 +1,265 @@
+---
+import { primaryNav, ticketsLink } from "@/config/navigation";
+import { site } from "@/config/site";
+import {
+  MARK_PROJECTION,
+  platformFaces,
+  platformsOf,
+  type LayoutGrid,
+  type PlatformRole,
+} from "@/lib/isometric";
+
+/** The props of an error page's first screen, whose headline, body and buttons come in through slots. */
+interface Props {
+  /** The mono line above the headline, such as `Error 404 • Page not found`, set in capitals by its class. */
+  label: string;
+  /** The line under the room, which names what went wrong in it. */
+  code: string;
+  /** The 3 by 3 room the error shows, where a height of 0 marks a missing platform. */
+  grid: LayoutGrid;
+}
+
+const { label, code, grid } = Astro.props;
+/** How tall the placeholder of a missing platform stands, the same as the floor around it. */
+const PLACEHOLDER = 36;
+/** Where a 1.2 top stroke ends below a face edge, so the clip keeps the whole outline drawn on the floor but none of the sides under it. */
+const BLEED = 0.7;
+const { originX, originY, stepX, stepY, halfWidth, halfHeight } =
+  MARK_PROJECTION;
+// The centre of the grid, which the floor draws and the blocks rise out from.
+const middleRow = (grid.heights.length - 1) / 2;
+const middleColumn = ((grid.heights[0]?.length ?? 1) - 1) / 2;
+// Painter's order, so nearer blocks cover the ones behind them.
+const cells = platformsOf(grid, MARK_PROJECTION).map((platform) => {
+  const missing = platform.height === 0;
+  const height = missing ? PLACEHOLDER : platform.height;
+  const x = originX + (platform.column - platform.row) * stepX;
+  const base = originY + (platform.column + platform.row) * stepY;
+  return {
+    missing,
+    height,
+    role: platform.role,
+    // A seat that stands is the platform that came loose, which the script cannot get to lock.
+    loose: !missing && platform.role === "seat",
+    faces: missing
+      ? platformFaces(MARK_PROJECTION, platform.row, platform.column, height)
+      : platform.faces,
+    depth: Math.hypot(platform.row - middleRow, platform.column - middleColumn),
+    // Everything above the cell's footprint, so a block pushed down through the floor shows only its top, drawn on the floor.
+    clip: `M${String(x - halfWidth - BLEED)} 0H${String(x + halfWidth + BLEED)}V${String(base + BLEED)}L${String(x)} ${String(base + halfHeight + BLEED)}L${String(x - halfWidth - BLEED)} ${String(base + BLEED)}Z`,
+  };
+});
+/** The side fills by role, lighter than the logo's because the room stands on ink. */
+const SIDES: Record<PlatformRole, { left: string; right: string }> = {
+  floor: {
+    left: "fill-[color-mix(in_oklab,var(--color-mist),var(--color-paper)_50%)]",
+    right: "fill-mist",
+  },
+  stage: { left: "fill-citron-2", right: "fill-citron-3" },
+  seat: {
+    left: "fill-[color-mix(in_oklab,var(--color-vermilion),var(--color-ink)_15%)]",
+    right:
+      "fill-[color-mix(in_oklab,var(--color-vermilion),var(--color-ink)_35%)]",
+  },
+};
+/** Keeps the sides hidden while a block waits in the floor, since the clip leaves a sliver of them showing under its top until it rises. */
+const SIDES_HIDDEN = "invisible group-data-built:visible";
+/** The top fill each role takes once the room is built. */
+const TOPS: Record<PlatformRole, string> = {
+  floor: "group-data-built:fill-paper",
+  stage: "group-data-built:fill-citron",
+  seat: "group-data-built:fill-vermilion",
+};
+// The pages a lost visitor most likely wanted, then a way to ask.
+const links = [
+  primaryNav[0],
+  ticketsLink,
+  primaryNav[3],
+  primaryNav[4],
+  { label: site.email, href: `mailto:${site.email}` },
+];
+---
+
+<!-- The paper strip on top keeps the header readable, and the ink panel below it holds the whole first screen. -->
+<section
+  data-error
+  aria-labelledby="error-title"
+  class="relative bg-paper pt-24 lg:pt-27.5 [&[data-pending]_:is([data-reveal],[data-room])]:invisible"
+>
+  <!-- Runs before the first paint: under full motion the copy and the room wait hidden until hero.ts has set where they start, and show after 3 s even if it never runs. -->
+  <script is:inline>
+    {
+      const section = document.currentScript.parentElement;
+      if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+        section.dataset.pending = "";
+        setTimeout(() => {
+          delete section.dataset.pending;
+        }, 3000);
+      }
+    }
+  </script>
+  <div
+    class="relative flex min-h-[calc(100svh-6rem)] flex-col bg-ink text-paper lg:min-h-[calc(100svh-6.875rem)]"
+  >
+    <!-- Large screens: the panel's top steps down on the right, the same move as the hero's pieces. -->
+    <svg
+      class="absolute top-0 right-0 hidden h-35 w-142 fill-paper lg:block"
+      viewBox="0 0 568 140"
+      aria-hidden="true"
+    >
+      <path d="M0 0Q28 0 39 26L77 114Q88 140 116 140H568V0Z"></path>
+    </svg>
+
+    <div
+      class="relative mx-auto grid w-full max-w-page flex-1 gap-y-12 px-gutter pt-12 pb-10 md:grid-cols-[minmax(0,1fr)_40%] md:grid-rows-[1fr_auto] md:items-center md:gap-x-8 lg:grid-cols-[minmax(0,1fr)_42%] lg:gap-x-5 lg:pt-16 lg:pb-12"
+    >
+      <div class="flex flex-col items-start">
+        <p data-reveal class="font-mono text-label text-citron uppercase">
+          {label}
+        </p>
+        <h1
+          id="error-title"
+          data-reveal="lines"
+          class="mt-5 text-display-xl font-medium"
+        >
+          <slot name="title" />
+        </h1>
+        <p
+          data-reveal="lines"
+          class="mt-8 max-w-130 text-lede text-paper/75 lg:mt-11"
+        >
+          <slot />
+        </p>
+        <div data-reveal class="mt-10 flex flex-wrap gap-3">
+          <slot name="actions" />
+        </div>
+      </div>
+
+      <!-- On large screens the column starts below the notch, so the room never runs into it however wide or short the window is. -->
+      <div
+        class="flex flex-col gap-6 lg:justify-center lg:self-stretch lg:pt-24"
+      >
+        <!-- `data-built` gives the tops their colours, and the script lifts it while the floor draws, so the room is finished without the script. -->
+        <svg
+          data-room
+          data-built
+          viewBox="16 40 224 180"
+          class="group mx-auto w-full max-w-120 overflow-visible md:max-w-none lg:mr-0 lg:max-w-135"
+          aria-hidden="true"
+        >
+          <!-- Each cell has its own clip, and a missing platform is a navy placeholder block with citron edges and a hatched top, plus a dashed ghost that stays hidden until a pointer lifts it. -->
+          <defs>
+            <pattern
+              id="error-hatch"
+              width="3.5"
+              height="3.5"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
+              <rect width="3.5" height="3.5" class="fill-ink-4"></rect>
+              <path d="M0 0V3.5" class="stroke-citron stroke-[0.8]"></path>
+            </pattern>
+            {
+              cells.map((cell, index) => (
+                <clipPath id={`error-cell-${String(index)}`}>
+                  <path d={cell.clip} />
+                </clipPath>
+              ))
+            }
+          </defs>
+          {
+            cells.map((cell, index) => (
+              <g clip-path={`url(#error-cell-${String(index)})`}>
+                <g
+                  data-rise={cell.missing ? "placeholder" : "block"}
+                  data-height={cell.height}
+                  data-depth={cell.depth}
+                  data-loose={cell.loose ? "" : undefined}
+                >
+                  {cell.missing ? (
+                    <Fragment>
+                      <path
+                        d={cell.faces.left}
+                        class="invisible fill-ink-3 stroke-citron stroke-[1.2] [stroke-linejoin:round] group-data-built:visible"
+                      />
+                      <path
+                        d={cell.faces.right}
+                        class="invisible fill-ink-2 stroke-citron stroke-[1.2] [stroke-linejoin:round] group-data-built:visible"
+                      />
+                      <path
+                        data-face="top"
+                        d={cell.faces.top}
+                        pathLength="1"
+                        class="fill-none stroke-citron stroke-[1.2] [stroke-linejoin:round] group-data-built:fill-[url(#error-hatch)]"
+                      />
+                    </Fragment>
+                  ) : (
+                    <Fragment>
+                      <path
+                        d={cell.faces.left}
+                        class:list={[SIDES_HIDDEN, SIDES[cell.role].left]}
+                      />
+                      <path
+                        d={cell.faces.right}
+                        class:list={[SIDES_HIDDEN, SIDES[cell.role].right]}
+                      />
+                      <path
+                        data-face="top"
+                        d={cell.faces.top}
+                        pathLength="1"
+                        class:list={[
+                          "fill-ink stroke-mist stroke-[1.2] [stroke-linejoin:round] group-data-built:stroke-ink motion-safe:transition-[fill,stroke] motion-safe:duration-600 motion-safe:ease-glide",
+                          TOPS[cell.role],
+                        ]}
+                      />
+                    </Fragment>
+                  )}
+                </g>
+                {cell.missing && (
+                  <g
+                    data-ghost
+                    class="invisible fill-none stroke-citron stroke-1 [stroke-dasharray:3_3] [stroke-linejoin:round]"
+                  >
+                    <path d={cell.faces.left} />
+                    <path d={cell.faces.right} />
+                    <path d={cell.faces.top} />
+                  </g>
+                )}
+              </g>
+            ))
+          }
+        </svg>
+        <p
+          data-reveal
+          class="font-mono text-label text-mist uppercase md:text-right"
+        >
+          {code}
+        </p>
+      </div>
+
+      <nav
+        data-reveal
+        aria-label="Other pages"
+        class="flex flex-wrap items-center gap-2 md:col-span-2 md:gap-3"
+      >
+        <span class="mr-1 font-mono text-label-sm text-mist uppercase"
+          >Or try</span
+        >
+        {
+          links.map((link) => (
+            <a
+              href={link.href}
+              class="inline-flex min-h-9 items-center rounded-full px-3.5 text-[0.8125rem] ring-1 ring-paper/25 ring-inset hover:bg-paper hover:text-ink motion-safe:transition-colors md:min-h-11 md:px-4 md:text-caption"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/error/hero.ts";
+</script>
