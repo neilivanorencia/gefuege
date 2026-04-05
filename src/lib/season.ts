@@ -112,27 +112,30 @@ function baselInstant(
   return new Date(wanted - (shown - wanted));
 }
 
+/** How many months a season runs, from the month after today. */
+export const SEASON_MONTHS = 8;
+
 /**
- * Where a concert falls in the month after `now`, which is how every season opens.
+ * Where a concert falls in the season that opens the month after `now`.
  *
- * Content files only say the day of the month and the start time, so there is no date in them to go stale.
+ * Content files only say the season month, the day of the month and the start time, so there is no date in them to go stale.
  * @param day - Day of the month, held to the length of that month.
  * @param time - Start time as `HH:MM`, in Basel.
  * @param now - The current moment, the build time for the published page.
+ * @param month - The season month, where 0 is the month after `now`.
  * @returns The concert's start.
  */
-export function seasonDate(day: number, time: string, now: Date): Date {
+export function seasonDate(
+  day: number,
+  time: string,
+  now: Date,
+  month = 0,
+): Date {
   const today = baselDay(now);
-  // Day 0 of the month after next is the last day of next month, which caps `day`.
-  const lastDay = new Date(
-    Date.UTC(today.year, today.month + 2, 0),
-  ).getUTCDate();
-  return baselInstant(
-    today.year,
-    today.month + 1,
-    Math.min(day, lastDay),
-    time,
-  );
+  const target = today.month + 1 + month;
+  // Day 0 of the month after the target is the target month's last day, which caps `day`.
+  const lastDay = new Date(Date.UTC(today.year, target + 1, 0)).getUTCDate();
+  return baselInstant(today.year, target, Math.min(day, lastDay), time);
 }
 
 /**
@@ -148,14 +151,28 @@ export function shiftDay(date: Date, months: number): Date {
   return new Date(Date.UTC(year, month + months, Math.min(day, lastDay)));
 }
 
-/** The ways the design sets a concert day, keyed by `data-date-format`. */
+/** The ways the design sets a concert day, keyed by `data-date-format`, in normal case so an element sets any capitals with its `uppercase` class. */
 const FORMATS: Record<string, (day: Date) => string> = {
   day: (day) => String(day.getUTCDate()),
   "weekday-month": (day) =>
-    `${weekdayName.format(day)} ${monthName.format(day)}`.toUpperCase(),
+    `${weekdayName.format(day)} ${monthName.format(day)}`,
   "weekday-day-month": (day) =>
-    `${weekdayName.format(day)} ${String(day.getUTCDate())} ${monthName.format(day)}`.toUpperCase(),
+    `${weekdayName.format(day)} ${String(day.getUTCDate())} ${monthName.format(day)}`,
   month: (day) => longMonthName.format(day),
+  "month-short": (day) => monthName.format(day),
+  "month-year": (day) =>
+    `${longMonthName.format(day)} ${String(day.getUTCFullYear())}`,
+  weekday: (day) => weekdayName.format(day),
+  // A season that opens on this day and closes in the same year is named by one year, otherwise by both, as in `2026/27`.
+  season: (day) => {
+    const opens = day.getUTCFullYear();
+    const closes = new Date(
+      Date.UTC(opens, day.getUTCMonth() + SEASON_MONTHS - 1, 1),
+    ).getUTCFullYear();
+    return opens === closes
+      ? String(opens)
+      : `${String(opens)}/${String(closes).slice(2)}`;
+  },
 };
 
 /**
@@ -166,4 +183,14 @@ const FORMATS: Record<string, (day: Date) => string> = {
  */
 export function formatDay(day: Date, format: string): string | undefined {
   return FORMATS[format]?.(day);
+}
+
+/**
+ * Sets a concert day the way the build prints it, before the browser rolls it forward.
+ * @param date - The concert as published.
+ * @param format - One of the `data-date-format` names.
+ * @returns The text to print, empty for an unknown format.
+ */
+export function builtDay(date: Date, format: string): string {
+  return formatDay(shiftDay(date, 0), format) ?? "";
 }
