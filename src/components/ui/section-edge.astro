@@ -21,6 +21,21 @@ const EDGES = {
     height: 100,
     path: "M0 0h580q40 0 70.7 25.6l58.6 48.8q30.7 25.6 70.7 25.6H0Z",
   },
+  // The previous panel hanging down further on the right, from the Programme page's Season section.
+  "hang-right": {
+    height: 100,
+    path: "M0 0h1440v100h-480q-40 0-70.7-25.6l-58.6-48.8q-30.7-25.6-70.7-25.6H0z",
+  },
+  // A panel whose top rises to the right early, from the Programme page's Series section.
+  "lift-right": {
+    height: 90,
+    path: "M0 90h580q40 0 72-24l56-42q32-24 72-24h660v90z",
+  },
+  // A panel whose top drops away to the right late, from the Programme page's Abo section.
+  "fall-right": {
+    height: 100,
+    path: "M0 0h660q40 0 70.7 25.6l58.6 48.8q30.7 25.6 70.7 25.6H1440V100H0Z",
+  },
 } as const;
 
 /** The props of one stepped edge between two sections. */
