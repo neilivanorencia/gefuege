@@ -5,13 +5,14 @@ interface Shape {
   /** Marks the shape as a cut, which takes the background colour. */
   cut?: true;
   /** Names a shape that animates on its own, such as the tram wire. */
-  part?: "wire" | "line";
+  part?: "wire" | "line" | "level";
 }
 
 /** Every house pictogram. */
 export type PictogramName =
   | "layout"
   | "probe"
+  | "electronics"
   | "ticket"
   | "bar"
   | "tram"
@@ -26,6 +27,37 @@ export const PICTOGRAMS: Record<PictogramName, readonly Shape[]> = {
       d: "M7 10q0-3 3-3h9q3 0 3 3v9q0 3-3 3h-9q-3 0-3-3zM26 10q0-3 3-3h9q3 0 3 3v9q0 3-3 3h-9q-3 0-3-3zM7 29q0-3 3-3h9q3 0 3 3v9q0 3-3 3h-9q-3 0-3-3z",
     },
     { d: "M26 29q0-3 3-3h9q3 0 3 3v9q0 3-3 3h-9q-3 0-3-3z" },
+  ],
+  // The level meter of the Late series, each bar its own part so it can bounce on its own.
+  electronics: [
+    {
+      d: "M7 21.5q0-1.5 1.5-1.5t1.5 1.5v5q0 1.5-1.5 1.5t-1.5-1.5z",
+      part: "level",
+    },
+    {
+      d: "M12 16.5q0-1.5 1.5-1.5t1.5 1.5v15q0 1.5-1.5 1.5t-1.5-1.5z",
+      part: "level",
+    },
+    {
+      d: "M17 11.5q0-1.5 1.5-1.5t1.5 1.5v25q0 1.5-1.5 1.5t-1.5-1.5z",
+      part: "level",
+    },
+    {
+      d: "M22 7.5q0-1.5 1.5-1.5t1.5 1.5v33q0 1.5-1.5 1.5t-1.5-1.5z",
+      part: "level",
+    },
+    {
+      d: "M27 14.5q0-1.5 1.5-1.5t1.5 1.5v19q0 1.5-1.5 1.5t-1.5-1.5z",
+      part: "level",
+    },
+    {
+      d: "M32 19.5q0-1.5 1.5-1.5t1.5 1.5v9q0 1.5-1.5 1.5t-1.5-1.5z",
+      part: "level",
+    },
+    {
+      d: "M37 22.5q0-1.5 1.5-1.5t1.5 1.5v3q0 1.5-1.5 1.5t-1.5-1.5z",
+      part: "level",
+    },
   ],
   probe: [
     {
