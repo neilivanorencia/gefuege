@@ -17,7 +17,10 @@ const concerts = await getCollection("concerts");
 const season = concerts.toSorted(
   (a, b) => a.data.date.getTime() - b.data.date.getTime(),
 );
-const upcoming = season.slice(0, ROWS);
+// The home page lists ticketed evenings, so family mornings and free rehearsals are left to the programme page.
+const upcoming = season
+  .filter(({ data }) => !data.family && data.series !== "Probe")
+  .slice(0, ROWS);
 // The first concert opens the season.
 const opening = season[0]?.data.date;
 if (!opening) throw new Error("The season has no concerts to list.");
@@ -37,7 +40,9 @@ const closing = shiftDay(opening, 7);
       class="mx-auto grid max-w-page gap-x-20 gap-y-12 px-gutter pt-10 pb-16 md:pb-20 lg:grid-cols-[minmax(0,1fr)_29.375rem] lg:pt-15 lg:pb-24"
     >
       <div class="flex flex-col items-start">
-        <p class="font-mono text-label" data-reveal>02 — THIS SEASON</p>
+        <p class="font-mono text-label uppercase" data-reveal>
+          02 — This season
+        </p>
         <div
           class="mt-6 flex w-full flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-10 lg:mt-7 lg:w-auto"
         >
@@ -108,7 +113,7 @@ const closing = shiftDay(opening, 7);
           <li class="size-3 rounded-full bg-ink"></li>
         </ul>
         <Chip class="absolute bottom-4 left-4 lg:bottom-[2.4%] lg:left-[3.4%]">
-          OPEN PROBE · THU 18:00
+          Open Probe • Thu 18:00
         </Chip>
       </div>
     </div>

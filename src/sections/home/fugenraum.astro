@@ -9,7 +9,11 @@ import { PLAN_PROJECTION, platformsOf, type LayoutGrid } from "@/lib/isometric";
 const OPTIONS = ["L07", "L01", "L09"];
 
 const layouts = await getCollection("layouts");
-const concerts = await getCollection("concerts");
+// Ticketed evenings in date order, so each layout offers the next one a visitor can book, as the programme section does.
+const all = await getCollection("concerts");
+const concerts = all
+  .filter(({ data }) => !data.family && data.series !== "Probe")
+  .toSorted((a, b) => a.data.date.getTime() - b.data.date.getTime());
 
 /** The offered evenings, each with the layout, plan and concert details it shows. */
 const options = OPTIONS.map((code) => {
@@ -26,7 +30,7 @@ const options = OPTIONS.map((code) => {
     plan: layout.data.plan,
     date: concert.data.date.toISOString(),
     day: `${parts.weekday} ${parts.day} ${parts.month}`,
-    title: concert.data.title.toUpperCase(),
+    title: concert.data.title,
   };
 });
 
@@ -56,9 +60,9 @@ const platforms = platformsOf(first.plan, PLAN_PROJECTION);
       <div class="flex flex-col md:max-lg:contents">
         <p
           data-reveal
-          class="font-mono text-label text-citron md:max-lg:col-span-2"
+          class="font-mono text-label text-citron uppercase md:max-lg:col-span-2"
         >
-          03 — PICK AN EVENING
+          03 — Pick an evening
         </p>
         <h2
           id="fugenraum-title"
@@ -89,14 +93,14 @@ const platforms = platformsOf(first.plan, PLAN_PROJECTION);
                   <span data-option-name class="text-title-md font-medium">
                     {option.name}
                   </span>
-                  <span class="font-mono text-label-sm text-mist group-aria-pressed/option:text-ink/67 lg:text-label-xs">
+                  <span class="font-mono text-label-sm text-mist uppercase group-aria-pressed/option:text-ink/67 lg:text-label-xs">
                     <span
                       data-date={option.date}
                       data-date-format="weekday-day-month"
                     >
                       {option.day}
                     </span>{" "}
-                    · {option.title}
+                    • {option.title}
                   </span>
                 </span>
               </button>
@@ -140,13 +144,13 @@ const platforms = platformsOf(first.plan, PLAN_PROJECTION);
         </svg>
         <!-- The key, each swatch a platform's top face squashed to the plan's isometric angle. -->
         <figcaption
-          class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-label-sm text-mist lg:mt-4"
+          class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-label-sm text-mist uppercase lg:mt-4"
         >
           {
             [
-              { label: "STAGE", swatch: "bg-citron" },
-              { label: "YOUR SEAT", swatch: "bg-vermilion" },
-              { label: "AUDIENCE FLOOR", swatch: "bg-stone" },
+              { label: "Stage", swatch: "bg-citron" },
+              { label: "Your seat", swatch: "bg-vermilion" },
+              { label: "Audience floor", swatch: "bg-stone" },
             ].map((key) => (
               <span class="flex items-center gap-2.5">
                 <span
