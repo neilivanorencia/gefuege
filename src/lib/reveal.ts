@@ -1,3 +1,4 @@
+import { addBuild } from "@/lib/build";
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 
 /**
@@ -33,9 +34,12 @@ const rise: Entrance = (timeline, mark, at) => {
 
 /** The entrance for each `data-reveal` kind. */
 const ENTRANCES: Record<string, Entrance> = {
+  // The programme page's item rise from `build.ts`, so headings and items move alike.
+  build: (timeline, mark, at) => {
+    addBuild(timeline, mark, at);
+  },
   lines: (timeline, mark, at) => {
     // The lines are split again whenever the text's width changes or the fonts arrive, so they never keep a stale break.
-    // Each split hides its lines at once and takes the old rise's place in the entrance, rendered where the entrance has got to.
     let rise: gsap.core.Tween | undefined;
     SplitText.create(mark, {
       type: "lines",
@@ -85,8 +89,6 @@ const ENTRANCES: Record<string, Entrance> = {
 
 /**
  * Builds a section entrance from the `data-reveal` marks inside it, in document order.
- *
- * `lines` rise out of line masks, `rise` lifts into place, `media` settles in while its photo eases back from a zoom, and `pop` grows from the centre. Marks inside a nested `data-reveal-root` belong to that root instead, so it can enter on its own.
  * @param root - The section or block to reveal.
  * @returns A paused timeline, for the caller to play on scroll or on cue.
  */
