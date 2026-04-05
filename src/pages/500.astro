@@ -1,0 +1,49 @@
+---
+import Button from "@/components/ui/button.astro";
+import { site } from "@/config/site";
+import Base from "@/layouts/base.astro";
+import ErrorHero from "@/sections/error/hero.astro";
+---
+
+<!-- The room is the design's 3 by 3 with its centre platform standing a step too high, the one that would not lock. -->
+<Base
+  title="Something went wrong"
+  description="This page could not be finished on our side. Try again in a minute, or find the programme, tickets and directions from here."
+  loader={false}
+>
+  <ErrorHero
+    label="Error 500 • Server error"
+    code="Platform C2 · Not locked"
+    grid={{
+      heights: [
+        [36, 36, 36],
+        [36, 54, 36],
+        [36, 36, 36],
+      ],
+      stage: [[0, 0]],
+      seat: [1, 1],
+    }}
+  >
+    <Fragment slot="title">
+      <span class="block">Something</span>
+      <span class="block"
+        >came <span class="accent text-citron">loose.</span></span
+      >
+    </Fragment>
+    A wedge slipped on our side and this page could not be finished. Nothing you did.
+    Try again in a minute; if it keeps happening, write to
+    <a
+      href={`mailto:${site.email}`}
+      class="text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-citron"
+      >{site.email}</a
+    >.
+    <Fragment slot="actions">
+      <!-- An empty href points at the address in the bar, so the button reloads the page that failed without a script. -->
+      <Button href="" tone="citron">Try again</Button>
+      <!-- The outlined button is drawn for paper, so on ink its ring and label switch to paper. -->
+      <Button href="/" tone="secondary" class="text-paper ring-paper/30">
+        Back to Home
+      </Button>
+    </Fragment>
+  </ErrorHero>
+</Base>
