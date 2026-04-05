@@ -33,7 +33,7 @@ const parts = dateParts(date);
 >
   <!-- Small screens: each row reads as a ticket, the date torn off as its stub along a perforation notched into the rules. -->
   <span
-    class="pointer-events-none absolute inset-y-0 left-[4.75rem] w-0 sm:hidden"
+    class="pointer-events-none absolute inset-y-0 left-19 w-0 sm:hidden"
     aria-hidden="true"
   >
     <span
@@ -41,10 +41,10 @@ const parts = dateParts(date);
     ></span>
     <!-- One notch per rule, centred on it, and only the last row also notches the rule below it. -->
     <span
-      class="absolute -top-[7.5px] -left-[7px] size-3.5 rounded-full bg-stone ring-1 ring-ink"
+      class="absolute -top-[7.5px] -left-1.75 size-3.5 rounded-full bg-stone ring-1 ring-ink"
     ></span>
     <span
-      class="absolute -bottom-[7.5px] -left-[7px] hidden size-3.5 rounded-full bg-stone ring-1 ring-ink group-last/row:block"
+      class="absolute -bottom-[7.5px] -left-1.75 hidden size-3.5 rounded-full bg-stone ring-1 ring-ink group-last/row:block"
     ></span>
   </span>
   <p

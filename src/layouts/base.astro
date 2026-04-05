@@ -13,9 +13,11 @@ interface Props {
   title?: string;
   /** Overrides the site's default meta description. */
   description?: string;
+  /** Plays the first-visit loader, which error pages turn off so a broken link answers at once. */
+  loader?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, loader = true } = Astro.props;
 const concerts = await getCollection("concerts");
 // The earliest concert date, which the page carries so the browser can roll every date forward from it.
 const opening = Math.min(...concerts.map((entry) => entry.data.date.getTime()));
@@ -32,7 +34,7 @@ const opening = Math.min(...concerts.map((entry) => entry.data.date.getTime()));
   </head>
   <body>
     <!-- The first-visit loader comes first, so it can cover the page from the first paint. -->
-    <Loader />
+    {loader && <Loader />}
     <!-- Lets keyboard users jump past the header, and shows only while focused. -->
     <a
       href="#content"

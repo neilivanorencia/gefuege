@@ -9,7 +9,6 @@ import {
 import { withMotion } from "@/lib/reduced-motion";
 import { revealOnScroll } from "@/lib/reveal";
 
-// Motion Map 04, plan morph: picking an evening re-heights all 64 platforms from the centre out, and the stage turns citron last.
 /** The Fugenraum section. */
 const section = document.querySelector<HTMLElement>("[data-fugenraum]");
 /** The isometric plan that morphs between layouts. */

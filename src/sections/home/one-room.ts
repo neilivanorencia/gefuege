@@ -3,7 +3,6 @@ import { withMotion } from "@/lib/reduced-motion";
 import { buildReveal, revealOnScroll } from "@/lib/reveal";
 import { lockScroll } from "@/lib/smooth-scroll";
 
-// Motion Map 02, layout ticker: the lit tile steps along every 2.4s, its platforms rise, and the stat rolls to its layout.
 /** The One Room section. */
 const section = document.querySelector<HTMLElement>("[data-one-room]");
 /** The row of layout tiles that steps along. */
@@ -118,12 +117,10 @@ if (section && ticker && value && label) {
         step.restart(true);
       })
       .pause();
-    /** Stops the timer. */
     // Block bodies, because a tween is thenable and would read as a returned promise.
     const pause = () => {
       step.pause();
     };
-    /** Restarts the timer while the ticker is on screen and the rail is not pinned. */
     // The pinned rail lights tiles from the scroll, so the timer waits until it lets go.
     const resume = () => {
       if (inView && !railPinned) step.restart(true);
@@ -184,7 +181,6 @@ if (section && ticker && value && label) {
   );
 
   // Smaller screens scroll straight on from the stacked hero, so the section enters as it comes into view.
-  // Then the layouts rail pins mid-screen: scrolling walks it sideways, lighting each layout as it passes, and holds a beat at the end before the page moves on.
   withMotion(
     () => {
       revealOnScroll(section);
@@ -193,8 +189,6 @@ if (section && ticker && value && label) {
       const last = tiles.at(-1);
       if (!track || !rail || !last) return;
 
-      // The rail sticks with CSS rather than a ScrollTrigger pin: sticky is held by the browser as it scrolls, so a fast flick never lets the page run ahead of it.
-      // The track is made tall enough for the sideways travel plus the pause, and the rail sticks with its centre on the screen's.
       /** Pixels the rail travels sideways. */
       let distance = 0;
       /** Where the rail sticks, in pixels from the top of the screen. */

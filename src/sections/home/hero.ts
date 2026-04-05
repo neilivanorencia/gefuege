@@ -3,7 +3,6 @@ import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 import { withMotion } from "@/lib/reduced-motion";
 import { loosen } from "@/lib/reveal";
 
-// Motion Map 01, the opening scene: the two pieces close over the photo with their outer corners flattening, the content leaves through masks, the page turns plain and fades, leaving a blank canvas for the next section.
 /** The hero section. */
 const hero = document.querySelector<HTMLElement>("[data-hero]");
 /** The block holding the headline, lede and buttons, which moves as one. */

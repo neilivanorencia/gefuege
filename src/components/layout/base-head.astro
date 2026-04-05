@@ -15,7 +15,7 @@ interface Props {
 const { title, description = site.description } = Astro.props;
 // A page without a title, such as the home page, gets the site name and its tagline.
 const fullTitle = title
-  ? `${title} · ${site.name}`
+  ? `${title} • ${site.name}`
   : `${site.name} — Built to be rebuilt`;
 ---
 

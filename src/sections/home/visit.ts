@@ -1,7 +1,6 @@
 import { withMotion } from "@/lib/reduced-motion";
 import { revealOnScroll } from "@/lib/reveal";
 
-// Motion Map 07, arrival: the section enters in reading order, then the tram wire and ferry line draw and the directions button pulses once.
 /** The visit section. */
 const section = document.querySelector<HTMLElement>("[data-visit]");
 

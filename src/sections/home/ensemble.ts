@@ -2,7 +2,6 @@ import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { withMotion } from "@/lib/reduced-motion";
 import { playOnScroll, revealOnScroll } from "@/lib/reveal";
 
-// Motion Map 05, fan: the players open out from the centre one after another, then sway gently out of phase while in view.
 /** The ensemble section. */
 const section = document.querySelector<HTMLElement>("[data-ensemble]");
 /** The arc of portraits that opens out and sways. */
@@ -29,7 +28,6 @@ if (section && fan) {
       .pause();
 
     // Rotates each player up from upright to its own angle, which the inline style already holds.
-    // The fade runs on its own gentler curve, shorter than the swing, so a pill never pops to full strength in the first frames.
     const stagger = { each: 0.07, from: "center" } as const;
     const fanIn = gsap
       .timeline({

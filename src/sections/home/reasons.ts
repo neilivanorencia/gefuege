@@ -2,7 +2,6 @@ import { gsap } from "@/lib/gsap";
 import { withMotion } from "@/lib/reduced-motion";
 import { revealOnScroll } from "@/lib/reveal";
 
-// Motion Map 06, index: opening a reason closes the others, wipes its photo in on a slope while the badge and caption swap out and back in.
 /** The Why Come section. */
 const section = document.querySelector<HTMLElement>("[data-reasons]");
 /** Matches visitors who have not asked their system for reduced motion. */
