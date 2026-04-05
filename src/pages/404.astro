@@ -1,0 +1,46 @@
+---
+import Button from "@/components/ui/button.astro";
+import Base from "@/layouts/base.astro";
+import ErrorHero from "@/sections/error/hero.astro";
+---
+
+<!-- The room is the design's 3 by 3 with its centre platform gone, and the empty cell is also your seat. -->
+<Base
+  title="Page not found"
+  description="This page was not part of tonight's layout. Find the programme, tickets and directions from here."
+  loader={false}
+>
+  <ErrorHero
+    label="Error 404 • Page not found"
+    code="L07 • Centre platform missing"
+    grid={{
+      heights: [
+        [36, 36, 36],
+        [36, 0, 36],
+        [36, 36, 36],
+      ],
+      stage: [[0, 0]],
+      seat: [1, 1],
+    }}
+  >
+    <Fragment slot="title">
+      <span class="block">Nothing built</span>
+      <span class="block"
+        >here <span class="accent text-citron">yet.</span></span
+      >
+    </Fragment>
+    The crew rebuilds the Fugenraum for every concert. This page was not part of tonight's
+    layout: it may have moved, or it never existed.
+    <Fragment slot="actions">
+      <Button href="/" tone="citron">Back to Home</Button>
+      <!-- The outlined button is drawn for paper, so on ink its ring and label switch to paper. -->
+      <Button
+        href="/programme"
+        tone="secondary"
+        class="text-paper ring-paper/30"
+      >
+        See the programme
+      </Button>
+    </Fragment>
+  </ErrorHero>
+</Base>
