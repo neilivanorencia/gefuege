@@ -1,0 +1,55 @@
+---
+import { builtDay } from "@/lib/season";
+
+/** The props of one month on the season rail, a card with the month's count and a bar per evening. */
+interface Props {
+  /** The season month, which names the list panel the card jumps to. */
+  month: number;
+  /** A concert in the month, which the browser rolls forward to name the month. */
+  date: Date;
+  /** How many works each evening premieres, one entry per evening in date order. */
+  premieres: number[];
+  /** Marks the month the list opens on, which the card shows in citron. */
+  current?: boolean;
+}
+
+const { month, date, premieres, current = false } = Astro.props;
+const count = premieres.length;
+---
+
+<!-- The card in citron is the month the list shows, and its bars switch to ink so they stay visible. -->
+<a
+  href={`#month-${String(month)}`}
+  data-month-card={month}
+  aria-current={current ? "true" : undefined}
+  class="group/card relative flex h-42.5 w-37.5 shrink-0 snap-start flex-col justify-between rounded-tile bg-ink-2 p-4.5 text-paper hover:-translate-y-0.5 aria-current:bg-citron aria-current:text-ink motion-safe:transition-[translate,background-color,color] motion-safe:duration-500 motion-safe:ease-glide md:w-auto"
+>
+  <span class="flex items-start justify-between">
+    <span
+      class="mt-2 font-mono text-[0.875rem] uppercase"
+      data-date={date.toISOString()}
+      data-date-format="month-short">{builtDay(date, "month-short")}</span
+    >
+    <span class="text-[2.75rem] leading-none font-medium" data-count={count}
+      >{count}</span
+    >
+    <span class="sr-only">evenings</span>
+  </span>
+  <!-- One bar per evening, and a premiere stands taller in citron, or in ink on the current card. -->
+  <span class="flex h-11.5 items-end gap-1.5" aria-hidden="true">
+    {
+      premieres.map((works, index) => (
+        <span
+          data-bar
+          style={`--i: ${String(index)}`}
+          class:list={[
+            "w-2.25 origin-bottom rounded-full group-hover/card:scale-y-125 motion-safe:transition-transform motion-safe:delay-[calc(var(--i)*40ms)] motion-safe:duration-500 motion-safe:ease-glide",
+            works > 0
+              ? "h-11.5 bg-citron group-aria-current/card:bg-ink"
+              : "h-7.5 bg-ink-4 group-aria-current/card:bg-ink/40",
+          ]}
+        />
+      ))
+    }
+  </span>
+</a>
