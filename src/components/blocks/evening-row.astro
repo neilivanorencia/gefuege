@@ -1,0 +1,155 @@
+---
+import { getCollection } from "astro:content";
+
+import Mark from "@/components/brand/mark.astro";
+import Button from "@/components/ui/button.astro";
+import Photo from "@/components/ui/photo.astro";
+import { priceRange } from "@/lib/format";
+import type { Concert } from "@/lib/programme";
+import { builtDay } from "@/lib/season";
+
+/** The props of one evening in the programme list, a full row on large screens and a ticket on small ones. */
+interface Props {
+  concert: Concert;
+}
+
+const { concert } = Astro.props;
+const {
+  title,
+  date,
+  room,
+  layout,
+  series,
+  summary,
+  premieres,
+  family,
+  price,
+  cover,
+} = concert.data;
+const href = `/programme/${concert.id}`;
+const iso = date.toISOString();
+const layouts = await getCollection("layouts");
+const layoutName = layouts.find((entry) => entry.data.code === layout)?.data
+  .name;
+// A free evening needs no seat, so its action is to note the date instead of booking.
+const free = price.from === 0;
+// The start time stays as written, since rolling the date moves only the day.
+const time = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Zurich",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+}).format(date);
+---
+
+<!-- Phones show a photo ticket, the date torn into the photo's corner as a stub, and larger screens a row of cells. Each cell is a `data-cell` that month.ts builds in reading order after the rule draws. -->
+<li
+  data-evening
+  data-room={room}
+  data-series={series}
+  class="group/row relative flex flex-col gap-5 py-6 md:grid md:grid-cols-[6rem_10rem_minmax(0,1fr)] md:items-start md:gap-x-6 md:gap-y-5 lg:grid-cols-[7.5rem_13.125rem_minmax(0,1fr)_9.375rem_12.5rem] lg:items-center lg:gap-x-8 lg:py-7.5"
+>
+  <span
+    data-rule
+    class="absolute inset-x-0 top-0 h-px origin-left bg-ink"
+    aria-hidden="true"></span>
+  <!-- On phones the date sits over the photo's lower corner on a paper stub, and from medium screens up the wrapper drops out so both are cells of the row. -->
+  <div class="relative md:contents">
+    <p
+      data-cell
+      class="z-10 flex gap-1.5 max-md:absolute max-md:bottom-0 max-md:left-0 max-md:items-end max-md:gap-3 max-md:rounded-tr-tile max-md:bg-paper max-md:pt-3 max-md:pr-4 md:flex-col"
+    >
+      <span
+        class="text-[3rem] leading-[0.85] font-light tracking-[-0.04em] group-hover/row:translate-x-1.5 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-glide md:text-[4rem] md:leading-[0.9] lg:text-[5.25rem]"
+        data-date={iso}
+        data-date-format="day">{builtDay(date, "day")}</span
+      >
+      <!-- Phones stack the weekday over the time beside the day, and larger screens set them on one line under it. -->
+      <span
+        class="flex flex-col font-mono text-label-sm whitespace-nowrap uppercase md:flex-row md:gap-1.5"
+        ><span data-date={iso} data-date-format="weekday"
+          >{builtDay(date, "weekday")}</span
+        ><span
+          ><span class="max-md:hidden" aria-hidden="true">•</span> {time}</span
+        ></span
+      >
+    </p>
+    <Photo
+      data-cell
+      src={cover}
+      sizes="(min-width: 64rem) 210px, (min-width: 48rem) 160px, 100vw"
+      class="aspect-video w-full rounded-photo md:aspect-7/5 md:rounded-tile"
+      imageClass="group-hover/row:scale-[1.03] motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-glide"
+    />
+  </div>
+
+  <div data-cell class="flex min-w-0 flex-col gap-2.5">
+    <p class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+      <span class="font-mono text-label-sm text-muted uppercase"
+        >{family ? "Family" : series}</span
+      >
+      {
+        premieres > 0 && (
+          <span class="rounded-full bg-citron px-2.5 py-1 font-mono text-label-xs text-ink uppercase">
+            {premieres > 1 ? `${String(premieres)} × ` : ""}Uraufführung
+          </span>
+        )
+      }
+    </p>
+    <h3 class="text-title-lg font-medium md:text-heading-sm">
+      <!-- The link stretches over the whole row, so the full evening is one tap target. -->
+      <a href={href} class="after:absolute after:inset-0">
+        <span class="relative">
+          {title}
+          <span
+            class="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-current group-hover/row:scale-x-100 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-glide"
+            aria-hidden="true"></span>
+        </span>
+      </a>
+    </h3>
+    <p class="max-w-118 text-body-sm text-muted md:text-body">{summary}</p>
+  </div>
+
+  <!-- Large screens only: the layout the room is built in, or the fixed stage of the Grosser Saal. -->
+  <div data-cell class="hidden flex-col items-center gap-1 lg:flex">
+    {
+      layout && layoutName ? (
+        <>
+          <Mark
+            code={layout}
+            class="size-29.5"
+            label={`Layout ${layout}, ${layoutName}`}
+            data-evening-mark
+          />
+          <span class="font-mono text-label-xs text-muted uppercase">
+            {layout} • {layoutName}
+          </span>
+        </>
+      ) : (
+        <span class="font-mono text-label-xs text-muted uppercase">
+          {room} • Fixed stage
+        </span>
+      )
+    }
+  </div>
+
+  <div
+    data-cell
+    class="flex items-center justify-between gap-4 md:col-span-2 md:col-start-2 lg:col-span-1 lg:col-start-auto lg:flex-col lg:items-end"
+  >
+    <p class="text-body-lg font-medium whitespace-nowrap lg:text-title-lg">
+      {free ? "Free" : priceRange(price.from, price.to)}
+    </p>
+    <!-- The button sits above the stretched row link, so it can be tapped on its own. -->
+    <Button
+      href={`${href}#${free ? "calendar" : "tickets"}`}
+      tone={free ? "secondary" : "primary"}
+      icon={free ? "calendar" : "arrow-up-right"}
+      class="relative z-10"
+    >
+      {free ? "Add to calendar" : "Book seats"}<span class="sr-only"
+        >: {title}</span
+      >
+    </Button>
+  </div>
+</li>
