@@ -1,0 +1,118 @@
+---
+import MonthCard from "@/components/blocks/month-card.astro";
+import Button from "@/components/ui/button.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { monthDate, seasonByMonth } from "@/lib/programme";
+import { builtDay } from "@/lib/season";
+
+const months = await seasonByMonth();
+const evenings = months.flat();
+const premieres = evenings.reduce(
+  (total, concert) => total + concert.data.premieres,
+  0,
+);
+const opening = monthDate(months[0] ?? []);
+const closing = monthDate(months.at(-1) ?? []);
+---
+
+<section
+  data-season
+  aria-labelledby="season-title"
+  class="bg-paper pt-22 lg:pt-27.5 [&[data-pending]_:is([data-reveal],[data-rail])]:invisible"
+>
+  <!-- Holds the copy and rail back until season.ts has set their starting states, and lets them show after three seconds whatever happens. -->
+  <script is:inline>
+    {
+      const section = document.currentScript?.parentElement;
+      if (
+        section &&
+        matchMedia("(prefers-reduced-motion: no-preference)").matches
+      ) {
+        section.dataset.pending = "";
+        setTimeout(() => {
+          delete section.dataset.pending;
+        }, 3000);
+      }
+    }
+  </script>
+  <div class="bg-ink text-paper">
+    <div
+      class="mx-auto grid max-w-page grid-cols-1 gap-y-8 px-gutter pt-14 pb-10 md:grid-cols-[minmax(0,1fr)_18rem] md:items-end md:gap-x-10 lg:grid-cols-[minmax(0,1fr)_23.75rem] lg:pt-17 lg:pb-12"
+    >
+      <div>
+        <p
+          class="font-mono text-label text-citron uppercase"
+          data-reveal="build"
+        >
+          Programme • Season <span
+            data-date={opening.toISOString()}
+            data-date-format="season">{builtDay(opening, "season")}</span
+          >
+        </p>
+        <h1
+          id="season-title"
+          data-reveal="lines"
+          class="mt-5 text-display-2xl font-medium"
+        >
+          <span class="block">The season,</span>
+          <span class="block"
+            ><span class="accent text-citron">night</span> by night.</span
+          >
+        </h1>
+      </div>
+      <div class="flex flex-col items-start gap-8">
+        <!-- Both months roll forward with the season, so the span is always the one on sale. -->
+        <p class="text-lede text-mist" data-reveal="lines">
+          {evenings.length} evenings from
+          <span data-date={opening.toISOString()} data-date-format="month"
+            >{builtDay(opening, "month")}</span
+          >
+          to
+          <span data-date={closing.toISOString()} data-date-format="month"
+            >{builtDay(closing, "month")}</span
+          >. Each has its own room layout, and its page shows it before you
+          book.
+        </p>
+        <Button href="#abo" tone="citron" data-reveal="build"
+          >Get the season Abo</Button
+        >
+      </div>
+
+      <div class="md:col-span-2 md:mt-6">
+        <p
+          class="font-mono text-label-sm text-mist uppercase"
+          data-reveal="build"
+        >
+          {evenings.length} evenings • {premieres} premieres • Citron marks a premiere
+        </p>
+        <!-- Phones slide the rail with the scroll while the hero holds, or scroll it sideways under reduced motion, and medium screens wrap it in two rows of four. -->
+        <nav aria-label="Months of the season" class="-mx-gutter mt-4.5">
+          <ul
+            data-rail
+            class="flex snap-x snap-mandatory scroll-px-gutter gap-3 overflow-x-auto px-gutter pt-1 pb-2 [scrollbar-width:none] motion-safe:overflow-visible md:grid md:grid-cols-4 md:overflow-visible lg:grid-cols-8"
+          >
+            {
+              months.map((concerts, month) => (
+                <li class="shrink-0">
+                  <MonthCard
+                    month={month}
+                    date={monthDate(concerts)}
+                    premieres={concerts.map(
+                      (concert) => concert.data.premieres,
+                    )}
+                    current={month === 0}
+                  />
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <SectionEdge shape="hang-right" class="text-ink" />
+</section>
+
+<script>
+  import "@/sections/programme/season.ts";
+</script>
