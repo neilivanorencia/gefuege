@@ -1,0 +1,66 @@
+---
+/** The props of one Abo offer, drawn as an ink ticket with its price on a torn-off stub. */
+interface Props {
+  /** The offer's short name, such as `Abo 6`. */
+  code: string;
+  /** What the offer covers. */
+  title: string;
+  /** One line on how it works. */
+  detail: string;
+  /** The price in francs, which abo.ts counts up to. */
+  price: number;
+  /** Where booking this offer starts. */
+  href: string;
+}
+
+const { code, title, detail, price, href } = Astro.props;
+---
+
+<!-- The body and the stub are two ink pieces, so on hover the stub can slide away along the perforation while the ticket lifts. -->
+<li
+  data-ticket
+  class="group/ticket relative grid grid-cols-[minmax(0,1fr)_6.5rem] hover:-translate-y-0.5 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-glide sm:grid-cols-[minmax(0,1fr)_12rem]"
+>
+  <div
+    class="flex flex-col justify-center gap-1 rounded-l-tile bg-ink py-4.5 pr-3 pl-6 text-paper sm:gap-2 sm:py-7.5 sm:pr-4 sm:pl-9"
+  >
+    <p class="font-mono text-label-sm text-citron uppercase sm:text-label">
+      {code}
+    </p>
+    <h3
+      class="text-body-lg font-medium sm:text-[1.875rem] sm:leading-tight sm:tracking-[-0.02em]"
+    >
+      <!-- The link stretches over the whole ticket, so the offer is one tap target. -->
+      <a href={href} class="after:absolute after:inset-0">{title}</a>
+    </h3>
+    <p class="text-caption text-mist sm:text-body-sm">{detail}</p>
+  </div>
+  <!-- The notches are cut from the citron panel behind the ticket, one on the body and one on the stub. -->
+  <div
+    class="relative rounded-r-tile bg-ink pr-5 pl-4 group-hover/ticket:translate-x-1.5 motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-glide sm:pr-6 sm:pl-6"
+  >
+    <span
+      data-perforation
+      class="absolute inset-y-3 left-0 border-l-2 border-dashed border-ink-4 group-hover/ticket:border-citron/60 motion-safe:transition-colors motion-safe:duration-500 sm:inset-y-4"
+      aria-hidden="true"></span>
+    <!-- Phones stack the currency over the figure so the stub stays narrow, and larger screens set them on one line. -->
+    <p
+      class="flex h-full flex-col justify-center font-medium whitespace-nowrap text-citron sm:flex-row sm:items-center sm:justify-start sm:gap-[0.25em] sm:text-[2.125rem]"
+    >
+      <span
+        class="font-mono text-label-sm font-normal sm:font-sans sm:text-[length:inherit] sm:font-medium"
+        >CHF</span
+      ><span
+        data-price={price}
+        class="text-[1.75rem] leading-none sm:text-[length:inherit] sm:leading-[inherit]"
+        >{price}</span
+      >
+    </p>
+    <span
+      class="absolute top-1/2 -right-3.5 size-7 -translate-y-1/2 rounded-full bg-citron"
+      aria-hidden="true"></span>
+  </div>
+  <span
+    class="absolute top-1/2 -left-3.5 size-7 -translate-y-1/2 rounded-full bg-citron"
+    aria-hidden="true"></span>
+</li>
