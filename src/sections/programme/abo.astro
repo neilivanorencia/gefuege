@@ -1,0 +1,77 @@
+---
+import AboTicket from "@/components/blocks/abo-ticket.astro";
+import Button from "@/components/ui/button.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { ticketsLink } from "@/config/navigation";
+
+/** The season tickets, in design order. */
+const TICKETS = [
+  {
+    code: "Abo 6",
+    title: "Any six evenings",
+    detail: "Pay for five.",
+    price: 225,
+  },
+  {
+    code: "Abo 12",
+    title: "Twelve evenings",
+    detail: "Your seat held all season.",
+    price: 420,
+  },
+  {
+    code: "Under 30",
+    title: "Any seat, any evening",
+    detail: "Bring ID to the door.",
+    price: 15,
+  },
+];
+---
+
+<section
+  id="abo"
+  data-abo
+  data-reveal-root
+  aria-labelledby="abo-title"
+  class="bg-stone"
+>
+  <SectionEdge shape="fall-right" class="text-citron" />
+  <div class="bg-citron text-ink">
+    <div
+      class="mx-auto grid max-w-page grid-cols-1 gap-x-16 gap-y-12 px-gutter pt-10 pb-20 lg:grid-cols-[minmax(0,30rem)_minmax(0,41.25rem)] lg:justify-between lg:pt-12 lg:pb-28"
+    >
+      <div class="flex flex-col items-start">
+        <p class="font-mono text-label uppercase" data-reveal="build">
+          The Abo
+        </p>
+        <h2
+          id="abo-title"
+          data-reveal="lines"
+          class="mt-5 text-display-lg font-medium text-balance"
+        >
+          <!-- The design's line break only holds beside the tickets, and a single column lets the heading run as wide as it fits. -->
+          <span class="lg:block">Six evenings,</span>
+          <span class="lg:block"><span class="accent">five</span> paid.</span>
+        </h2>
+        <p class="mt-5 text-lede lg:mt-7 lg:max-w-120" data-reveal="lines">
+          Choose any six evenings in the season and pay for five. Swap a date up
+          to 48 hours before, free.
+        </p>
+        <Button href={ticketsLink.href} class="mt-7 lg:mt-9" data-reveal="build"
+          >Build your Abo</Button
+        >
+      </div>
+      <!-- The tickets sit inside the side gutter on small screens, so their notches have room to cut into the citron. -->
+      <ul data-tickets class="flex flex-col gap-4.5 px-3.5 lg:px-0">
+        {
+          TICKETS.map((ticket) => (
+            <AboTicket {...ticket} href={ticketsLink.href} />
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/programme/abo.ts";
+</script>
