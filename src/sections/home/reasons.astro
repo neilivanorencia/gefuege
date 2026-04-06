@@ -23,7 +23,7 @@ const REASONS = [
     action: { label: "Browse the layouts", href: "/rooms" },
     image: hallStage,
     alt: "The Fugenraum's platforms raised into a stage at one end of the hall",
-    tag: "64 PLATFORMS · 12 LAYOUTS",
+    tag: "64 platforms • 12 layouts",
     badge: "L07",
   },
   {
@@ -34,8 +34,8 @@ const REASONS = [
     action: { label: "Join the next Probe", href: "/ensemble#probe" },
     image: probe,
     alt: "Ensemble Gefüge rehearsing in the Fugenraum with listeners seated close by",
-    tag: "THU 18:00 · FUGENRAUM",
-    badge: "OPEN",
+    tag: "Thu 18:00 • Fugenraum",
+    badge: "Open",
   },
   {
     id: "under-30",
@@ -45,7 +45,7 @@ const REASONS = [
     action: { label: "Get a CHF 15 ticket", href: "/tickets#under-30" },
     image: soloist,
     alt: "A young soloist bowing after a concert in the Fugenraum",
-    tag: "UNDER 30 · EVERY SEAT",
+    tag: "Under 30 • Every seat",
     badge: "CHF 15",
   },
   {
@@ -56,8 +56,8 @@ const REASONS = [
     action: { label: "See the bar", href: "/visit#bar" },
     image: foyer,
     alt: "The foyer bar at dusk, its windows looking out over the Rhine",
-    tag: "OPEN FROM 18:30 · KLYBECKQUAI",
-    badge: "BAR",
+    tag: "Open from 18:30 • Klybeckquai",
+    badge: "Bar",
   },
 ] as const;
 
@@ -72,7 +72,7 @@ const OPEN = "probe";
       class="mx-auto grid max-w-page gap-x-20 gap-y-12 px-gutter pt-10 pb-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-x-10 md:pb-20 lg:grid-cols-[minmax(0,43.75rem)_minmax(0,31.25rem)] lg:justify-between lg:gap-x-20 lg:pt-12 lg:pb-24"
     >
       <div>
-        <p data-reveal class="font-mono text-label">05 — WHY COME</p>
+        <p data-reveal class="font-mono text-label uppercase">05 — Why come</p>
         <!-- The index rows are the visible content, so this heading is for screen readers only. -->
         <h2 id="reasons-title" class="sr-only">Reasons to come</h2>
         <div data-reveal class="mt-8 border-b border-ink/20" data-index>
@@ -178,7 +178,7 @@ const OPEN = "probe";
                   name={reason.pictogram}
                   class="h-full w-auto shrink-0 [--picto-cut:var(--color-ink)]"
                 />
-                <span class="truncate font-mono text-label-sm">
+                <span class="truncate font-mono text-label-sm uppercase">
                   {reason.badge}
                 </span>
               </span>

@@ -17,12 +17,12 @@ if (!next) throw new Error("The season has no concerts to feature.");
 const parts = dateParts(next.data.date);
 // The card's meta line, with a missing layout left out.
 const meta = [
-  next.data.room.toUpperCase(),
-  next.data.layout && `LAYOUT ${next.data.layout.slice(1)}`,
+  next.data.room,
+  next.data.layout && `Layout ${next.data.layout.slice(1)}`,
   priceRange(next.data.price.from, next.data.price.to),
 ]
   .filter(Boolean)
-  .join(" · ");
+  .join(" • ");
 ---
 
 <!-- `--mix` blends the top piece from citron to paper, and hero.ts animates it as the scene plays. -->
@@ -99,19 +99,21 @@ const meta = [
     class="group/next relative z-20 order-3 block bg-paper px-gutter py-8 lg:absolute lg:bottom-8 lg:left-[66.67%] lg:w-[27.78%] lg:bg-transparent lg:p-0"
   >
     <Tag
-      >NEXT · <span
+      >Next • <span
         data-date={next.data.date.toISOString()}
         data-date-format="weekday-day-month"
         >{parts.weekday} {parts.day} {parts.month}</span
       >
-      · {parts.time}</Tag
+      • {parts.time}</Tag
     >
     <span
       class="mt-2 block text-heading-sm font-medium group-hover/next:underline"
     >
       {next.data.title}
     </span>
-    <span class="mt-1 block font-mono text-label-sm text-muted">{meta}</span>
+    <span class="mt-1 block font-mono text-label-sm text-muted uppercase"
+      >{meta}</span
+    >
     {
       next.data.layout && (
         <Mark

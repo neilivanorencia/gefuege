@@ -14,7 +14,7 @@ const label = section?.querySelector<HTMLElement>("[data-stat-label]");
 
 /** Seconds between automatic steps of the ticker. */
 const STEP = 2.4;
-/** The hold after the pinned rail's last tile, as a share of the screen height. */
+/** The hold after the rail's last tile, as a share of the screen height. */
 const PAUSE = 0.4;
 /** Whether the rail is pinned on smaller screens. */
 let railPinned = false;
@@ -180,31 +180,23 @@ if (section && ticker && value && label) {
     "(min-width: 64rem)",
   );
 
-  // Smaller screens scroll straight on from the stacked hero, so the section enters as it comes into view.
+  // Smaller screens scroll straight on from the stacked hero, so the section enters as it comes into view, then holds whole while the scroll walks the rail sideways.
   withMotion(
     () => {
       revealOnScroll(section);
-      const track = section.querySelector<HTMLElement>("[data-rail-track]");
-      const rail = section.querySelector<HTMLElement>("[data-rail]");
       const last = tiles.at(-1);
-      if (!track || !rail || !last) return;
+      if (!last) return;
 
       /** Pixels the rail travels sideways. */
       let distance = 0;
-      /** Where the rail sticks, in pixels from the top of the screen. */
-      let top = 0;
-      /** Sizes the track and sticks the rail, measured again on every refresh. */
+      /** Measures the travel, the same before and after the rail moves since both edges move with it. */
       const measure = () => {
         // Measured to the last tile plus the end padding, since Safari leaves a flex row's end padding out of scrollWidth.
         const end =
-          last.offsetLeft +
-          last.offsetWidth +
+          last.getBoundingClientRect().right -
+          ticker.getBoundingClientRect().left +
           Number.parseFloat(getComputedStyle(ticker).paddingRight);
         distance = Math.max(0, end - ticker.clientWidth);
-        top = Math.max(0, (innerHeight - rail.offsetHeight) / 2);
-        rail.style.position = "sticky";
-        rail.style.top = `${String(top)}px`;
-        track.style.height = `${String(rail.offsetHeight + distance + innerHeight * PAUSE)}px`;
       };
       measure();
       // Eases the sideways travel, so a quick scroll glides instead of jumping.
@@ -214,20 +206,24 @@ if (section && ticker && value && label) {
       });
 
       ScrollTrigger.create({
-        trigger: track,
-        // The range starts when the track's top reaches where the rail sticks.
-        start: () => `top ${String(top)}px`,
-        end: () => `bottom ${String(top + rail.offsetHeight)}px`,
+        trigger: section,
+        pin: true,
+        // The section holds once its bottom edge meets the screen's, or from its top when it is shorter than the screen.
+        start: () =>
+          section.offsetHeight > innerHeight ? "bottom bottom" : "top top",
+        end: () => `+=${String(distance + innerHeight * PAUSE)}`,
+        // Refreshed after the hero's pin above it and before the sections below, which sit lower by the length of this hold.
+        refreshPriority: 1,
         invalidateOnRefresh: true,
         onRefreshInit: measure,
         onToggle: (self) => {
-          // While the rail holds the screen, the ticker's timer stands down.
+          // While the section holds the screen, the ticker's timer stands down.
           railPinned = self.isActive;
           if (railPinned) stopStep?.();
           else startStep?.();
         },
         onUpdate: (self) => {
-          // The first share of the pin is the travel, the rest is the pause.
+          // The first share of the hold is the travel, the rest is the pause.
           const total = distance + innerHeight * PAUSE;
           const travel = gsap.utils.clamp(
             0,
@@ -241,9 +237,7 @@ if (section && ticker && value && label) {
       });
       // Large screens and reduced motion lay the rail out normally again.
       return () => {
-        rail.style.position = "";
-        rail.style.top = "";
-        track.style.height = "";
+        gsap.set(ticker, { clearProps: "transform" });
       };
     },
     section,

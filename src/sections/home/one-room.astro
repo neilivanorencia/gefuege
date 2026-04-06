@@ -24,7 +24,7 @@ const layouts = entries.toSorted((a, b) =>
   class="mx-auto grid max-w-page grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-10 px-gutter py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] md:py-20 lg:grid-cols-[minmax(0,1fr)_26.25rem] lg:gap-x-5 lg:pt-20 lg:pb-24"
 >
   <div class="flex flex-col items-start">
-    <p data-reveal class="font-mono text-label">01 — THE FUGENRAUM</p>
+    <p data-reveal class="font-mono text-label uppercase">01 — The Fugenraum</p>
     <h2
       id="one-room-title"
       data-reveal="lines"
@@ -61,63 +61,61 @@ const layouts = entries.toSorted((a, b) =>
     />
   </div>
 
-  <!-- Below large screens one-room.ts makes this track tall and the rail sticky inside it, so the rail holds mid-screen while the scroll walks it sideways. -->
-  <div data-rail-track class="md:col-span-2">
-    <div data-rail>
-      <p data-reveal class="font-mono text-label">
-        THE TWELVE LAYOUTS — A NEW ONE EVERY EVENING
-      </p>
-      <!-- The entrance moves this wrapper, so it never clears the sideways travel one-room.ts puts on the list. -->
-      <div data-reveal class="mt-4">
-        <ul
-          data-ticker
-          class="relative -mx-gutter flex gap-2.5 px-gutter will-change-transform max-lg:motion-reduce:overflow-x-auto max-lg:motion-reduce:pb-2 lg:mx-0 lg:px-0 lg:will-change-auto"
-        >
-          {
-            layouts.map(({ data }) => {
-              const lit = data.code === TONIGHT;
-              return (
-                <li
-                  data-tile
-                  data-code={data.code}
-                  data-name={data.name}
-                  data-lit={lit ? "" : undefined}
-                  class="group/tile relative h-44 w-[min(28vw,7.5rem)] shrink-0 md:h-52 md:w-36 lg:w-auto lg:min-w-24 lg:flex-1 lg:shrink"
+  <!-- Below large screens one-room.ts holds the whole section on screen while the scroll walks this rail sideways. -->
+  <div class="md:col-span-2">
+    <p data-reveal class="font-mono text-label uppercase">
+      The twelve layouts — a new one every evening
+    </p>
+    <!-- The entrance moves this wrapper, so it never clears the sideways travel one-room.ts puts on the list. -->
+    <div data-reveal class="mt-4">
+      <ul
+        data-ticker
+        class="relative -mx-gutter flex gap-2.5 px-gutter will-change-transform max-lg:motion-reduce:overflow-x-auto max-lg:motion-reduce:pb-2 lg:mx-0 lg:px-0 lg:will-change-auto"
+      >
+        {
+          layouts.map(({ data }) => {
+            const lit = data.code === TONIGHT;
+            return (
+              <li
+                data-tile
+                data-code={data.code}
+                data-name={data.name}
+                data-lit={lit ? "" : undefined}
+                class="group/tile relative h-44 w-[min(28vw,7.5rem)] shrink-0 md:h-52 md:w-36 lg:w-auto lg:min-w-24 lg:flex-1 lg:shrink"
+              >
+                <button
+                  type="button"
+                  aria-pressed={lit ? "true" : "false"}
+                  class="relative flex size-full flex-col items-center justify-between px-1 pt-2.5 pb-3.5"
                 >
-                  <button
-                    type="button"
-                    aria-pressed={lit ? "true" : "false"}
-                    class="relative flex size-full flex-col items-center justify-between px-1 pt-2.5 pb-3.5"
-                  >
-                    <span
-                      class="absolute inset-0 rounded-tile bg-stone [clip-path:inset(2rem_0_0_0_round_1.125rem)] group-hover/tile:bg-line group-data-lit/tile:bg-citron group-data-lit/tile:[clip-path:inset(0_round_1.125rem)] motion-safe:transition-[clip-path,background-color] motion-safe:duration-900 motion-safe:ease-glide"
-                      aria-hidden="true"
-                    />
-                    <Mark
-                      code={data.code}
-                      data-tile-mark
-                      class="relative size-22 translate-y-8 group-data-lit/tile:translate-y-0 motion-safe:transition-transform motion-safe:duration-900 motion-safe:ease-glide"
-                    />
-                    {data.code === TONIGHT && (
-                      <span class="relative flex items-center gap-1.5 font-mono text-label-sm tracking-[0.06em] lg:text-[0.625rem]">
-                        <span
-                          class="size-1.75 rounded-full bg-vermilion"
-                          aria-hidden="true"
-                        />
-                        TONIGHT
-                      </span>
-                    )}
-                    <span class="relative font-mono text-label-sm">
-                      {data.code}
-                      <span class="sr-only">: {data.name}</span>
+                  <span
+                    class="absolute inset-0 rounded-tile bg-stone [clip-path:inset(2rem_0_0_0_round_1.125rem)] group-hover/tile:bg-line group-data-lit/tile:bg-citron group-data-lit/tile:[clip-path:inset(0_round_1.125rem)] motion-safe:transition-[clip-path,background-color] motion-safe:duration-900 motion-safe:ease-glide"
+                    aria-hidden="true"
+                  />
+                  <Mark
+                    code={data.code}
+                    data-tile-mark
+                    class="relative size-22 translate-y-8 group-data-lit/tile:translate-y-0 motion-safe:transition-transform motion-safe:duration-900 motion-safe:ease-glide"
+                  />
+                  {data.code === TONIGHT && (
+                    <span class="relative flex items-center gap-1.5 font-mono text-label-sm tracking-[0.06em] uppercase lg:text-[0.625rem]">
+                      <span
+                        class="size-1.75 rounded-full bg-vermilion"
+                        aria-hidden="true"
+                      />
+                      Tonight
                     </span>
-                  </button>
-                </li>
-              );
-            })
-          }
-        </ul>
-      </div>
+                  )}
+                  <span class="relative font-mono text-label-sm">
+                    {data.code}
+                    <span class="sr-only">: {data.name}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })
+        }
+      </ul>
     </div>
   </div>
 </section>
