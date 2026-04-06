@@ -1,0 +1,127 @@
+---
+import EveningRow from "@/components/blocks/evening-row.astro";
+import Button from "@/components/ui/button.astro";
+import { monthDate, seasonByMonth } from "@/lib/programme";
+import { builtDay } from "@/lib/season";
+
+/** The filters in design order, where the first clears the others and the rest match a room or a series. */
+const FILTERS = [
+  { label: "All" },
+  { label: "Grosser Saal", room: "Grosser Saal" },
+  { label: "Fugenraum", room: "Fugenraum" },
+  { label: "Ensemble", series: "Ensemble" },
+  { label: "Late", series: "Late" },
+  { label: "Guests", series: "Guests" },
+  { label: "Probe", series: "Probe" },
+];
+
+const months = await seasonByMonth();
+---
+
+<!-- Opens on the first month of the season, and each month's button shows the next one below it. -->
+<section
+  id="programme-list"
+  data-months
+  data-reveal-root
+  aria-labelledby="month-0-title"
+  class="scroll-mt-6 bg-paper"
+>
+  <div
+    class="mx-auto max-w-page px-gutter pt-12 pb-20 md:pt-16 lg:pt-20 lg:pb-28"
+  >
+    <div
+      role="group"
+      aria-label="Filter the evenings"
+      data-reveal="build"
+      class="-mx-gutter flex gap-2 overflow-x-auto px-gutter pb-1 [scrollbar-width:none] lg:justify-end"
+    >
+      {
+        FILTERS.map((filter, index) => (
+          <button
+            type="button"
+            data-filter
+            data-room={filter.room}
+            data-series={filter.series}
+            aria-pressed={index === 0 ? "true" : "false"}
+            class="h-10 shrink-0 rounded-full px-4 text-caption whitespace-nowrap ring-1 ring-ink ring-inset hover:bg-ink/8 active:scale-[0.97] aria-pressed:bg-ink aria-pressed:text-paper motion-safe:transition-[background-color,color,scale] motion-safe:duration-300"
+          >
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      months.map((concerts, month) => {
+        const date = monthDate(concerts);
+        const next = months[month + 1];
+        return (
+          <div
+            id={`month-${String(month)}`}
+            data-month={month}
+            data-reveal-root
+            hidden={month === 0 ? undefined : "until-found"}
+            class:list={[
+              // A month still hidden until found keeps its box, so its padding is dropped to leave no gap below the list.
+              "scroll-mt-6 [[hidden]]:pt-0",
+              month === 0 ? "pt-6 lg:pt-10" : "pt-14 lg:pt-20",
+            ]}
+          >
+            <p class="font-mono text-label uppercase" data-reveal="build">
+              <span
+                data-date={date.toISOString()}
+                data-date-format="month-year"
+              >
+                {builtDay(date, "month-year")}
+              </span>{" "}
+              • {concerts.length} evenings
+            </p>
+            <h2
+              id={`month-${String(month)}-title`}
+              data-reveal="lines"
+              class:list={[
+                "mt-3 font-medium",
+                month === 0 ? "text-display-2xl" : "text-display-lg",
+              ]}
+            >
+              <span data-date={date.toISOString()} data-date-format="month">
+                {builtDay(date, "month")}
+              </span>
+            </h2>
+            <ul class="mt-8 border-b border-ink lg:mt-12">
+              {concerts.map((concert) => (
+                <EveningRow concert={concert} />
+              ))}
+            </ul>
+            <p data-empty data-chrome hidden class="mt-6 text-body text-muted">
+              No evenings in this month match the filter.
+            </p>
+            {/* The wrapper is what rises and sinks, since the button keeps its own transform for the press. */}
+            {next && (
+              <div data-chrome class="mt-10 w-fit lg:mt-12">
+                <Button
+                  type="button"
+                  tone="secondary"
+                  icon="arrow-down"
+                  data-show={String(month + 1)}
+                >
+                  Show{" "}
+                  <span
+                    data-date={monthDate(next).toISOString()}
+                    data-date-format="month"
+                  >
+                    {builtDay(monthDate(next), "month")}
+                  </span>
+                </Button>
+              </div>
+            )}
+          </div>
+        );
+      })
+    }
+  </div>
+</section>
+
+<script>
+  import "@/sections/programme/month.ts";
+</script>
