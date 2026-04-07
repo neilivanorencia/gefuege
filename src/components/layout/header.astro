@@ -5,10 +5,21 @@ import HeaderLink from "@/components/layout/header-link.astro";
 import NavigationMenu from "@/components/layout/navigation-menu.astro";
 import Button from "@/components/ui/button.astro";
 import { primaryNav, ticketsLink } from "@/config/navigation";
+
+/** The props of the site header. */
+interface Props {
+  /** Sets the header in paper and citron for a page whose first screen is ink, such as a Late. */
+  dark?: boolean;
+}
+
+const { dark = false } = Astro.props;
 ---
 
 <!-- The header floats over the hero instead of pushing it down, its content centred in its own height, and `#top` is where the footer's back to top link lands. -->
-<header id="top" class="absolute inset-x-0 top-0 z-30">
+<header
+  id="top"
+  class:list={["absolute inset-x-0 top-0 z-30", dark && "text-paper"]}
+>
   <div
     class="mx-auto flex h-22 max-w-page items-center justify-between gap-6 px-gutter lg:h-27"
   >
@@ -40,10 +51,14 @@ import { primaryNav, ticketsLink } from "@/config/navigation";
     </nav>
     <div class="flex items-center gap-3">
       <!-- The smallest screens leave the tickets button to the menu. -->
-      <Button href={ticketsLink.href} class="hidden sm:inline-flex"
-        >{ticketsLink.label}</Button
+      <Button
+        href={ticketsLink.href}
+        tone={dark ? "citron" : "primary"}
+        class="hidden sm:inline-flex">{ticketsLink.label}</Button
       >
-      <NavigationMenu class="lg:hidden" />
+      <NavigationMenu
+        class:list={["lg:hidden", dark && "bg-citron! text-ink!"]}
+      />
     </div>
   </div>
 </header>

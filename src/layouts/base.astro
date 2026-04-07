@@ -15,9 +15,11 @@ interface Props {
   description?: string;
   /** Plays the first-visit loader, which error pages turn off so a broken link answers at once. */
   loader?: boolean;
+  /** Sets the header for a page whose first screen is ink. */
+  dark?: boolean;
 }
 
-const { title, description, loader = true } = Astro.props;
+const { title, description, loader = true, dark = false } = Astro.props;
 const concerts = await getCollection("concerts");
 // The earliest concert date, which the page carries so the browser can roll every date forward from it.
 const opening = Math.min(...concerts.map((entry) => entry.data.date.getTime()));
@@ -41,7 +43,7 @@ const opening = Math.min(...concerts.map((entry) => entry.data.date.getTime()));
       class="sr-only z-50 rounded-full bg-ink px-5 py-3 text-paper focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
       >Skip to content</a
     >
-    <Header />
+    <Header dark={dark} />
     <!-- Clipping the sideways overflow, rather than hiding it, keeps decorative bleeds from scrolling the page without breaking sticky children. -->
     <main id="content" class="overflow-x-clip">
       <slot />
