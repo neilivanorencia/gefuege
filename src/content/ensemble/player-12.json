@@ -1,5 +1,6 @@
 {
   "order": 12,
+  "name": "Rahel Iten",
   "instrument": "Cello",
   "portrait": "@/assets/ensemble/player-12.jpg"
 }

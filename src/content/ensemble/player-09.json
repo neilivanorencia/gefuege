@@ -1,5 +1,6 @@
 {
   "order": 9,
-  "instrument": "Violin",
+  "name": "Johanna Frei",
+  "instrument": "Viola",
   "portrait": "@/assets/ensemble/player-09.jpg"
 }

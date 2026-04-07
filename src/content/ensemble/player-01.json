@@ -1,5 +1,6 @@
 {
   "order": 1,
+  "name": "Clara Wyss",
   "instrument": "Violin",
   "portrait": "@/assets/ensemble/player-01.jpg"
 }

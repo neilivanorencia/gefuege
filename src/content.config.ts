@@ -32,6 +32,23 @@ const layouts = defineCollection({
   }),
 });
 
+/** One item of an evening's running order: a work, a set or a stretch of rehearsal. */
+const work = z.object({
+  // The composer, or for a set the artist, or for a rehearsal who leads it.
+  by: z.string(),
+  title: z.string(),
+  // The year the work was finished, left out for sets and rehearsals.
+  year: z.number().int().optional(),
+  minutes: z.number().int().positive(),
+  // The instruments that play it, as the programme prints them.
+  forces: z.string(),
+  // Marks a first performance anywhere.
+  premiere: z.boolean().default(false),
+});
+
+/** A named musician and what they play. */
+const musician = z.object({ name: z.string(), instrument: z.string() });
+
 /** Concerts in the current season, written as a season month, a day of the month and a time, and placed from the month after the build. */
 const concerts = defineCollection({
   loader: glob({ pattern: "*.md", base: "src/content/concerts" }),
@@ -61,6 +78,31 @@ const concerts = defineCollection({
         series: z.enum(["Ensemble", "Late", "Guests", "Probe"]),
         // One sentence for the programme row.
         summary: z.string(),
+        // The line under the title on the concert page, as plain text and the italic words that end it.
+        strap: z.tuple([z.string(), z.string()]),
+        // The evening in playing order.
+        programme: z.array(work).min(1),
+        // The interval, given as the number of items played before it.
+        interval: z
+          .object({
+            after: z.number().int().positive(),
+            minutes: z.number().int().positive(),
+          })
+          .optional(),
+        // The ensemble players on stage by entry id, left out when all twelve play.
+        players: z.array(z.string()).optional(),
+        // Musicians who join the ensemble for the evening.
+        guests: z.array(musician).default([]),
+        // The visiting group of a Guests evening.
+        visiting: z
+          .object({
+            name: z.string(),
+            from: z.string(),
+            founded: z.number().int(),
+            members: z.array(musician).min(1),
+            about: z.string(),
+          })
+          .optional(),
         // How many works have their first performance that evening.
         premieres: z.number().int().nonnegative().default(0),
         // Marks a morning made for children and their families.
@@ -82,6 +124,7 @@ const ensemble = defineCollection({
     z.object({
       // The player's seat in the fan, counted from 1.
       order: z.number().int().positive(),
+      name: z.string(),
       instrument: z.string(),
       portrait: image(),
     }),
