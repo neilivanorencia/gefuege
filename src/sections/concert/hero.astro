@@ -1,0 +1,363 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import Mark from "@/components/brand/mark.astro";
+import Button from "@/components/ui/button.astro";
+import Icon from "@/components/ui/icon.astro";
+import Photo from "@/components/ui/photo.astro";
+import Tag from "@/components/ui/tag.astro";
+import {
+  FLOOR_CAPACITY,
+  floorLeftOf,
+  HALL_SEATS,
+  seatPlanOf,
+  timingsOf,
+  zonesOf,
+  type EveningKind,
+} from "@/lib/concert";
+import { dateParts, priceRange } from "@/lib/format";
+import type { Concert } from "@/lib/programme";
+import { builtDay } from "@/lib/season";
+
+/** The props of a concert page's first screen. */
+interface Props {
+  concert: Concert;
+  kind: EveningKind;
+  /** The layout the Fugenraum is set to, left out in the Grosser Saal. */
+  layout?: CollectionEntry<"layouts"> | undefined;
+}
+
+const { concert, kind, layout } = Astro.props;
+const { title, strap, date, room, price, premieres, series, visiting, cover } =
+  concert.data;
+const iso = date.toISOString();
+const parts = dateParts(date);
+const timings = timingsOf(concert);
+const dark = kind === "late";
+const standing = kind === "late" || kind === "probe";
+const seats = layout?.data.plan && seatPlanOf(concert, layout.data.plan);
+
+// What is left to sell, worded for how the evening is sold.
+let left = "On sale";
+if (kind === "probe") left = "Free, no ticket";
+else if (kind === "late") left = `${String(floorLeftOf(concert))} tickets left`;
+else if (room === "Grosser Saal") {
+  const free = zonesOf(concert).reduce((sum, zone) => sum + zone.free, 0);
+  left = `${String(free)} seats left`;
+} else if (seats) left = `${String(seats.free)} seats left`;
+
+// Who is playing, as the series pill names them.
+const SERIES: Record<EveningKind, string> = {
+  ensemble: "Ensemble Gefüge",
+  family: "Family • Ages 4 to 10",
+  guests: visiting?.name ?? series,
+  late: "Late",
+  probe: "Open Probe",
+};
+
+/** One fact in the grid under the title. */
+interface Fact {
+  label: string;
+  value: string;
+  /** Leads the value with the concert's day, rolled forward with the season. */
+  dated?: boolean;
+}
+
+const hasInterval = timings.slots.some((slot) => !slot.work);
+let length = `${String(timings.length)} min, ${hasInterval ? "one interval" : "no interval"}`;
+if (kind === "probe") length = "Two hours, come and go";
+if (kind === "late") length = `Until ${timings.end}`;
+/** The sixth fact, which says who gets in cheaper or where to sit. */
+const LAST: Record<EveningKind, Fact> = {
+  ensemble: { label: "Under 30", value: "CHF 15, any seat" },
+  guests: { label: "Under 30", value: "CHF 15, any seat" },
+  late: { label: "Under 30", value: "CHF 15 on the door" },
+  family: { label: "Under 16", value: "Free with an adult" },
+  probe: { label: "Seating", value: "On the floor, anywhere" },
+};
+const facts: Fact[] = [
+  { label: "Date", value: timings.start, dated: true },
+  {
+    label: "Doors",
+    value: kind === "probe" ? `Open from ${timings.doors}` : timings.doors,
+  },
+  {
+    label: "Room",
+    value: layout ? `${room} • Layout ${layout.data.code.slice(1)}` : room,
+  },
+  { label: kind === "late" ? "Sets" : "Length", value: length },
+  {
+    label: "Price",
+    value: price.from === 0 ? "Free" : priceRange(price.from, price.to),
+  },
+  LAST[kind],
+];
+
+// The first action books, and a free evening leads with saving the date instead.
+let book: string | undefined = "Choose your seat";
+if (kind === "probe") book = undefined;
+else if (kind === "late") book = "Get tickets";
+else if (room === "Grosser Saal") book = "Choose your zone";
+
+// The corner card's label says what the visitor walks into.
+let label = "Tonight's room";
+if (kind === "probe") label = "Tonight's floor";
+else if (layout) label = "Tonight's layout";
+
+// The corner card names the room the evening is set in and how many it holds.
+let capacity = `${String(HALL_SEATS)} seats`;
+if (standing) capacity = `Standing • ${String(FLOOR_CAPACITY)}`;
+else if (seats) capacity = `${String(seats.total)} seats`;
+---
+
+<section
+  data-concert-hero
+  data-reveal-root
+  aria-labelledby="concert-title"
+  class:list={[
+    "relative pt-28 pb-14 md:pb-18 lg:pt-31 lg:pb-12 short:pt-27 [&[data-pending]_[data-reveal]]:invisible",
+    dark ? "bg-ink text-paper" : "bg-paper",
+  ]}
+>
+  <!-- Holds the copy back until hero.ts has set its starting states, and lets it show after three seconds whatever happens. -->
+  <script is:inline>
+    {
+      const section = document.currentScript?.parentElement;
+      if (
+        section &&
+        matchMedia("(prefers-reduced-motion: no-preference)").matches
+      ) {
+        section.dataset.pending = "";
+        setTimeout(() => {
+          delete section.dataset.pending;
+        }, 3000);
+      }
+    }
+  </script>
+  <div
+    class="mx-auto grid max-w-page gap-x-16 gap-y-12 px-gutter md:grid-cols-[minmax(0,1fr)_minmax(0,42%)] md:grid-rows-[1fr_repeat(6,auto)_1fr] md:gap-x-10 md:gap-y-0 lg:grid-cols-[minmax(0,1fr)_auto] lg:grid-rows-none lg:gap-x-16"
+  >
+    <!-- On tablets the column dissolves into the grid, so the text sits beside the cover, and the empty first and last rows centre whichever side is shorter. -->
+    <div class="flex min-w-0 flex-col md:contents lg:flex">
+      <nav
+        aria-label="Breadcrumb"
+        data-reveal="build"
+        class="md:col-start-1 md:row-start-2"
+      >
+        <ol
+          class:list={[
+            "flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-label-sm uppercase",
+            dark ? "text-mist" : "text-muted",
+          ]}
+        >
+          <li>
+            <a
+              href="/programme"
+              class="group/back grid size-11 place-items-center rounded-full ring-1 ring-current ring-inset hover:bg-ink hover:text-paper motion-safe:transition-colors motion-safe:duration-500"
+            >
+              <Icon
+                name="arrow-left"
+                class="size-4 group-hover/back:-translate-x-0.5 motion-safe:transition-transform motion-safe:duration-500"
+              />
+              <span class="sr-only">Back to the programme</span>
+            </a>
+          </li>
+          <li class="flex items-center gap-3 max-lg:hidden">
+            <a href="/programme" class="underline-offset-4 hover:underline"
+              >Programme</a
+            >
+            <Icon name="nav-arrow-right" class="size-3.5" />
+          </li>
+          <li class="flex items-center gap-3">
+            <a
+              href={`/programme#month-${String(concert.data.month)}`}
+              class="underline-offset-4 hover:underline"
+              ><span data-date={iso} data-date-format="month"
+                >{builtDay(date, "month")}</span
+              ></a
+            >
+            <Icon name="nav-arrow-right" class="size-3.5" />
+          </li>
+          <li>
+            <span
+              aria-current="page"
+              class:list={[
+                "inline-flex rounded-full px-3.5 py-2",
+                dark ? "bg-ink-3 text-paper" : "bg-stone text-ink",
+              ]}
+              data-date={iso}
+              data-date-format="weekday-day-month"
+              >{parts.weekday} {parts.day} {parts.month}</span
+            >
+          </li>
+        </ol>
+      </nav>
+
+      <ul
+        class="mt-5 flex flex-wrap gap-2 md:col-start-1 md:row-start-3"
+        data-reveal="build"
+      >
+        {
+          premieres > 0 && (
+            <li class="inline-flex items-center gap-2 rounded-full bg-citron px-3.5 py-2 font-mono text-label-sm text-ink uppercase">
+              <Icon name="sparks-solid" class="size-3.5" />
+              {premieres} × Uraufführung
+            </li>
+          )
+        }
+        <li
+          class="inline-flex items-center rounded-full px-3.5 py-2 font-mono text-label-sm uppercase ring-1 ring-current ring-inset"
+        >
+          {SERIES[kind]}
+        </li>
+        <li>
+          <Tag class={dark ? "bg-ink-3" : ""}>{left}</Tag>
+        </li>
+      </ul>
+
+      <h1
+        id="concert-title"
+        data-reveal="lines"
+        class="mt-8 text-display-2xl font-medium text-balance md:col-start-1 md:row-start-4 md:max-lg:text-display-lg short:mt-5 short:text-display-lg"
+      >
+        {title}
+      </h1>
+      <p
+        data-reveal="lines"
+        class="mt-4 text-heading-sm font-medium text-balance md:col-start-1 md:row-start-5 lg:mt-5"
+      >
+        {strap[0]}
+        <span class:list={["accent", dark && "text-citron"]}>{strap[1]}</span>
+      </p>
+
+      <dl
+        class="mt-10 grid grid-cols-2 gap-x-6 sm:grid-cols-3 md:col-start-1 md:row-start-6 md:grid-cols-2 lg:mt-10 lg:max-w-175 lg:grid-cols-3 short:mt-6"
+      >
+        {
+          facts.map((fact) => (
+            <div
+              data-reveal="build"
+              class:list={[
+                "flex flex-col gap-2 border-t py-4",
+                dark ? "border-ink-4" : "border-ink",
+              ]}
+            >
+              <dt
+                class:list={[
+                  "font-mono text-label-xs uppercase",
+                  dark ? "text-mist" : "text-muted",
+                ]}
+              >
+                {fact.label}
+              </dt>
+              <dd class="text-body-lg font-medium tracking-[-0.018em]">
+                {fact.dated && (
+                  <span data-date={iso} data-date-format="weekday-day-month">
+                    {parts.weekday} {parts.day} {parts.month}
+                  </span>
+                )}
+                {fact.dated ? `• ${fact.value}` : fact.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div
+        class="mt-8 flex flex-wrap gap-3 md:col-start-1 md:row-start-7 lg:mt-auto lg:pt-10 short:pt-6"
+        data-reveal="build"
+      >
+        {
+          book && (
+            <Button href="#tickets" tone={dark ? "citron" : "primary"}>
+              {book}
+            </Button>
+          )
+        }
+        <Button
+          tone={kind === "probe" ? "primary" : "secondary"}
+          icon="calendar-plus"
+          class={dark ? "text-paper ring-paper" : ""}
+          data-calendar=""
+          data-start={iso}
+          data-time={timings.start}
+          data-minutes={String(timings.length)}
+          data-title={title}
+          data-place={room}
+          data-slug={concert.id}
+        >
+          Add to calendar
+        </Button>
+      </div>
+    </div>
+
+    <!-- The cover, cut at its lower corner around a card that names the room the evening is set in, as the design draws it. -->
+    <div
+      class="@container relative mx-auto aspect-600/750 w-full max-w-150 md:col-start-2 md:row-span-8 md:row-start-1 md:mx-0 md:self-center lg:row-auto lg:mt-0 lg:h-[min(46.875rem,calc(100svh-10.75rem))] lg:w-auto lg:max-w-none"
+    >
+      <div class="absolute inset-0">
+        <Photo
+          src={cover}
+          shape="concert"
+          sizes="(min-width: 64rem) 600px, (min-width: 48rem) 42vw, 100vw"
+          loading="eager"
+          data-reveal="media"
+          class="size-full"
+        />
+      </div>
+      <div data-reveal="build" class="absolute inset-0">
+        <svg
+          viewBox="0 0 600 750"
+          class="absolute inset-0 size-full"
+          aria-hidden="true"
+        >
+          <path
+            d="M0 582q0-24 24-24h196.4q34 0 45.2 32.1l44.8 127.8q11.2 32.1-22.8 32.1h-263.6q-24 0-24-24z"
+            class={dark ? "fill-ink-2" : "fill-ink"}></path>
+        </svg>
+        <p
+          class="absolute top-[77.3%] left-[4.33%] font-mono text-[clamp(0.5625rem,1.83cqw,0.6875rem)] tracking-[0.07em] text-citron uppercase"
+        >
+          {label}
+        </p>
+        <div
+          class:list={[
+            "absolute top-[80%] flex items-center text-paper",
+            layout ? "left-[1.33%]" : "top-[84%] left-[4.33%]",
+          ]}
+        >
+          {
+            layout && (
+              <Mark
+                data-hero-mark
+                code={layout.data.code}
+                class="size-[18.67cqw] shrink-0"
+              />
+            )
+          }
+          <p class:list={["flex flex-col", layout && "ml-[2.33cqw] pt-[5cqw]"]}>
+            <span
+              class="text-[5.67cqw] leading-none font-light tracking-[-0.035em]"
+            >
+              {layout ? layout.data.code : room}
+            </span>
+            <span
+              class="mt-[0.67cqw] accent text-[3.17cqw]! leading-none whitespace-nowrap text-citron"
+            >
+              {layout ? layout.data.name : "Fixed stage"}
+            </span>
+            <span
+              class="mt-[1.33cqw] font-mono text-[clamp(0.5rem,1.67cqw,0.625rem)] tracking-[0.08em] text-mist uppercase"
+            >
+              {capacity}
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/concert/hero.ts";
+</script>
