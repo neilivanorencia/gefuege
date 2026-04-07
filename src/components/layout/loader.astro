@@ -36,7 +36,7 @@ const platforms = platformsOf(plan, PLAN_PROJECTION).map((platform) => {
   };
 });
 // The caption under the name, which says which layout the room is building.
-const label = `NEXT · ${layout.data.code} ${layout.data.name.toUpperCase()}`;
+const label = `Next • ${layout.data.code} ${layout.data.name}`;
 ---
 
 <!-- Decides before anything paints: the loader plays on every full page load, never for reduced motion or a deep link. -->
@@ -108,7 +108,7 @@ const label = `NEXT · ${layout.data.code} ${layout.data.name.toUpperCase()}`;
       <span class="block overflow-hidden">
         <span
           data-loader-line
-          class="block font-mono text-label-sm tracking-wide text-muted"
+          class="block font-mono text-label-sm tracking-wide text-muted uppercase"
           >{label}</span
         >
       </span>

@@ -7,10 +7,10 @@ import Button from "@/components/ui/button.astro";
 import { primaryNav, ticketsLink } from "@/config/navigation";
 ---
 
-<!-- The header floats over the hero instead of pushing it down, and `#top` is where the footer's back to top link lands. -->
+<!-- The header floats over the hero instead of pushing it down, its content centred in its own height, and `#top` is where the footer's back to top link lands. -->
 <header id="top" class="absolute inset-x-0 top-0 z-30">
   <div
-    class="mx-auto flex h-22 max-w-page items-center justify-between gap-6 px-gutter pt-5 lg:h-27"
+    class="mx-auto flex h-22 max-w-page items-center justify-between gap-6 px-gutter lg:h-27"
   >
     <div class="flex items-center gap-12">
       <a href="/" class="flex items-center gap-2">
@@ -18,10 +18,12 @@ import { primaryNav, ticketsLink } from "@/config/navigation";
         <Wordmark class="text-[1.375rem] md:text-title-lg" />
       </a>
       <!-- The clock shows Basel time, which the script below ticks. -->
-      <p class="hidden items-center gap-2.5 font-mono text-label md:flex">
+      <p
+        class="hidden items-center gap-2.5 font-mono text-label uppercase md:flex"
+      >
         <span class="size-1.75 rounded-full bg-vermilion" aria-hidden="true"
         ></span>
-        <span><time data-clock>19:30:00</time> BASEL</span>
+        <span><time data-clock>19:30:00</time> Basel</span>
       </p>
     </div>
     <!-- Below large screens the links move into the menu. -->
