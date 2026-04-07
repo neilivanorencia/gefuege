@@ -1,9 +1,14 @@
-/* Tailwind first, then the self-hosted fonts that the theme names below. */
 @import "tailwindcss";
 @import "@fontsource-variable/host-grotesk";
 @import "@fontsource-variable/geist-mono";
-/* Bodoni Moda loads in italic only, because the accent style is the one place it is used. */
 @import "@fontsource-variable/bodoni-moda/wght-italic.css";
+
+/* A laptop screen too short for the hero at full size, so its type and gaps tighten to keep the buttons in view. */
+@custom-variant short {
+  @media (min-width: 64rem) and (max-height: 50rem) {
+    @slot;
+  }
+}
 
 @theme {
   /* Clears Tailwind's default palette, so the brand colours below are the only ones available. */
@@ -131,6 +136,11 @@
   [data-cursor="platform"],
   [data-cursor="platform"] :where(a, button, label, summary) {
     cursor: none;
+  }
+
+  /* A disabled control keeps the native not-allowed cursor, which shows instead of the platform. */
+  [data-cursor="platform"] :where(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
   }
 }
 

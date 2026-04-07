@@ -64,6 +64,11 @@
             event.target instanceof Element ? event.target : undefined;
           // Links, buttons, and labels are what can be clicked, so the platform grows over them.
           lift(target?.closest("a, button, label") ? 1.35 : 1);
+          // A disabled control shows the native not-allowed cursor alone, so the platform steps aside over it.
+          cursor.classList.toggle(
+            "opacity-0",
+            Boolean(target?.closest(":disabled, [aria-disabled='true']")),
+          );
         };
         /** Hides the platform when the pointer leaves the window. */
         const onLeave = () => cursor.classList.add("hidden");

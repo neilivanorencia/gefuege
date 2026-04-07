@@ -37,6 +37,8 @@ interface Props extends VariantProps<typeof button> {
   class?: string;
   /** Data attributes forwarded to the root element. */
   [data: `data-${string}`]: string | undefined;
+  /** Aria attributes forwarded to the root element, such as `aria-disabled` on a link that waits for a choice. */
+  [aria: `aria-${string}`]: string | undefined;
 }
 
 const {
