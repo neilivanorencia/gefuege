@@ -28,9 +28,9 @@ const clock = new Intl.DateTimeFormat("en-GB", {
 interface DateParts {
   /** The day of the month. */
   day: string;
-  /** The upper-case short weekday. */
+  /** The short weekday, which the design sets in capitals with the `uppercase` class. */
   weekday: string;
-  /** The upper-case short month. */
+  /** The short month, which the design sets in capitals with the `uppercase` class. */
   month: string;
   /** The 24-hour start time. */
   time: string;
@@ -39,13 +39,13 @@ interface DateParts {
 /**
  * Splits a concert date into the parts the design shows, in Basel time.
  * @param date - Start of the concert.
- * @returns Day of the month, upper-case weekday and month, and the 24-hour start time.
+ * @returns Day of the month, short weekday and month, and the 24-hour start time.
  */
 export function dateParts(date: Date): DateParts {
   return {
     day: day.format(date),
-    weekday: weekday.format(date).toUpperCase(),
-    month: month.format(date).toUpperCase(),
+    weekday: weekday.format(date),
+    month: month.format(date),
     time: clock.format(date),
   };
 }
