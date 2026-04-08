@@ -1,0 +1,262 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import Pictogram from "@/components/brand/pictogram.astro";
+import Button from "@/components/ui/button.astro";
+import Icon from "@/components/ui/icon.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { FLOOR_CAPACITY, floorLeftOf, timingsOf } from "@/lib/concert";
+import { PLAN_PROJECTION, platformsOf } from "@/lib/isometric";
+import type { Concert } from "@/lib/programme";
+
+/** The props of the standing floor, sold at the door for a Late and free for an Open Probe. */
+interface Props {
+  concert: Concert;
+  /** Whether the evening is an Open Probe, which needs no ticket. */
+  free: boolean;
+  layout: CollectionEntry<"layouts">;
+}
+
+const { concert, free, layout } = Astro.props;
+const plan = layout.data.plan;
+if (!plan)
+  throw new Error(`Layout ${layout.data.code} needs a plan for the floor.`);
+
+// The floor has no seats, so the layout's seat cell is drawn as plain floor.
+const platforms = platformsOf({ ...plan, seat: [-1, -1] }, PLAN_PROJECTION);
+const left = floorLeftOf(concert);
+const timings = timingsOf(concert);
+const { title, date, room } = concert.data;
+
+/** What a visitor to an Open Probe should know before turning up. */
+const NOTES = [
+  {
+    icon: "time",
+    title: "Come and go",
+    text: `Walk in any time from ${timings.doors}. The players will not stop for you, and nobody minds.`,
+  },
+  {
+    icon: "probe",
+    title: "It is a rehearsal",
+    text: "Passages are played again and again, and the composer may stop the room to change a bar.",
+  },
+  {
+    icon: "access",
+    title: "On the floor, anywhere",
+    text: "Cushions and stools along the walls. Phones on silent, and no photos while they play.",
+  },
+] as const;
+---
+
+<section
+  id="tickets"
+  data-floor
+  data-reveal-root
+  aria-labelledby="floor-title"
+  class="text-paper"
+>
+  <SectionEdge shape="rise-right" class="bg-stone text-ink" />
+  <div class="bg-ink">
+    <div
+      data-booking
+      data-slug={concert.id}
+      data-max="8"
+      data-left={left}
+      class="mx-auto max-w-page px-gutter pt-10 pb-20 lg:pt-12 lg:pb-24"
+    >
+      <p data-reveal="build" class="font-mono text-label text-citron uppercase">
+        {
+          free
+            ? "Free • no ticket"
+            : `Standing • Layout ${layout.data.code.slice(1)}`
+        }
+      </p>
+      <h2
+        id="floor-title"
+        data-reveal="lines"
+        class="mt-6 text-display-md font-medium"
+      >
+        {free ? "No ticket." : "No seats,"}
+        <span class="accent text-citron"
+          >{free ? "Come and go." : "the floor is yours."}</span
+        >
+      </h2>
+
+      <div
+        class="mt-12 grid gap-x-12 gap-y-10 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,31.25rem)] lg:items-center"
+      >
+        <!-- The floor from the corner: the stage platforms in citron, everything else open floor. -->
+        <div
+          data-reveal="build"
+          class="rounded-panel bg-paper p-6 text-ink lg:p-10"
+        >
+          <svg
+            data-floor-plan
+            viewBox="30 80 660 400"
+            class="w-full overflow-visible"
+            aria-hidden="true"
+          >
+            {
+              platforms.map((platform) => (
+                <g data-platform data-role={platform.role}>
+                  <path
+                    d={platform.faces.left}
+                    class:list={
+                      platform.role === "stage" ? "fill-citron-2" : "fill-ink-4"
+                    }
+                  />
+                  <path
+                    d={platform.faces.right}
+                    class:list={
+                      platform.role === "stage" ? "fill-citron-3" : "fill-ink"
+                    }
+                  />
+                  <path
+                    d={platform.faces.top}
+                    class:list={[
+                      "stroke-ink stroke-[2.2] [stroke-linejoin:round]",
+                      platform.role === "stage" ? "fill-citron" : "fill-paper",
+                    ]}
+                  />
+                </g>
+              ))
+            }
+          </svg>
+          <p
+            class="mt-4 flex flex-wrap justify-between gap-3 font-mono text-label-xs text-muted uppercase"
+          >
+            <span>{layout.data.code} • {layout.data.name}</span>
+            <span>
+              {FLOOR_CAPACITY} on the floor{!free && ` • ${String(left)} left`}
+            </span>
+          </p>
+        </div>
+
+        {
+          free ? (
+            <div
+              data-reveal="build"
+              class="flex flex-col rounded-panel bg-ink-2 p-7 lg:p-8"
+            >
+              {/* On tablets the three notes sit side by side, each stacked under its pictogram. */}
+              <ul class="flex flex-col md:grid md:grid-cols-3 md:gap-x-6 md:border-b md:border-ink-3 md:pb-7 lg:flex lg:border-b-0 lg:pb-0">
+                {NOTES.map((note) => (
+                  <li class="flex gap-5 border-b border-ink-3 py-5 [--picto-cut:var(--color-ink-2)] first:pt-0 md:flex-col md:gap-4 md:border-b-0 md:py-0 lg:flex-row lg:gap-5 lg:border-b lg:py-5">
+                    <Pictogram name={note.icon} class="size-10 text-citron" />
+                    <span class="flex flex-col gap-1">
+                      <span class="text-title-sm font-medium">
+                        {note.title}
+                      </span>
+                      <span class="text-body text-mist">{note.text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <Button
+                tone="citron"
+                icon="calendar-plus"
+                class="mt-7 w-full justify-between"
+                data-calendar=""
+                data-start={date.toISOString()}
+                data-time={timings.start}
+                data-minutes={String(timings.length)}
+                data-title={title}
+                data-place={room}
+                data-slug={concert.id}
+              >
+                Add to calendar
+              </Button>
+              <p class="mt-4 font-mono text-label-xs text-mist uppercase">
+                {timings.start}–{timings.end} • bar open throughout
+              </p>
+            </div>
+          ) : (
+            <div
+              data-reveal="build"
+              class="flex flex-col rounded-panel bg-ink-2 p-7 lg:p-8"
+            >
+              <h3 class="font-mono text-label-xs text-citron uppercase">
+                Tickets
+              </h3>
+              <div class="mt-4 flex flex-col">
+                {[
+                  {
+                    key: "standard",
+                    label: "Standard",
+                    note: "Standing, bar open",
+                    price: concert.data.price.from,
+                  },
+                  {
+                    key: "under-30",
+                    label: "Under 30",
+                    note: "Show ID at the door",
+                    price: 15,
+                  },
+                ].map((kind) => (
+                  <div
+                    data-stepper={kind.key}
+                    data-price={kind.price}
+                    class="flex items-center gap-4 border-t border-ink-3 py-4"
+                  >
+                    <span class="flex grow flex-col">
+                      <span class="text-body font-medium">{kind.label}</span>
+                      <span class="text-body-sm text-mist">
+                        <span data-each>CHF {kind.price}</span> • {kind.note}
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      data-step="-1"
+                      aria-label={`One fewer ${kind.label} ticket`}
+                      class="grid size-10 place-items-center rounded-full ring-1 ring-ink-4 hover:bg-ink-3 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+                    >
+                      <Icon name="minus" class="size-4" />
+                    </button>
+                    <output
+                      data-count
+                      aria-live="polite"
+                      class="w-6 text-center text-title-sm font-medium"
+                    >
+                      0
+                    </output>
+                    <button
+                      type="button"
+                      data-step="1"
+                      aria-label={`One more ${kind.label} ticket`}
+                      class="grid size-10 place-items-center rounded-full bg-paper text-ink hover:bg-citron disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-paper"
+                    >
+                      <Icon name="plus" class="size-4" />
+                    </button>
+                  </div>
+                ))}
+                <div class="flex items-baseline justify-between gap-4 border-t border-ink-3 pt-4">
+                  <span class="text-title-sm font-medium">Total</span>
+                  <span class="text-heading-sm font-light">
+                    CHF <span data-total>0</span>
+                  </span>
+                </div>
+              </div>
+              <Button
+                href={`/tickets?evening=${concert.id}`}
+                tone="citron"
+                class="mt-7 w-full justify-between aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:active:scale-100"
+                data-add
+                aria-disabled="true"
+              >
+                <span data-add-label>Choose your tickets</span>
+              </Button>
+              <p class="mt-4 font-mono text-label-xs text-mist uppercase">
+                Doors {timings.doors} • last entry {timings.slots.at(-1)?.start}
+              </p>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/concert/booking.ts";
+  import "@/sections/concert/floor.ts";
+</script>
