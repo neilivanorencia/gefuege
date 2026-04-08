@@ -1,0 +1,426 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import Button from "@/components/ui/button.astro";
+import Icon from "@/components/ui/icon.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { seatPlanOf } from "@/lib/concert";
+import type { Concert } from "@/lib/programme";
+
+/** The props of the Fugenraum seat plan, where every seat is picked on its platform. */
+interface Props {
+  concert: Concert;
+  /** A family morning lets children in free, where every other evening has the Under 30 price. */
+  family: boolean;
+  layout: CollectionEntry<"layouts">;
+}
+
+const { concert, family, layout } = Astro.props;
+const plan = layout.data.plan;
+if (!plan)
+  throw new Error(`Layout ${layout.data.code} needs a plan for its seat map.`);
+const { platforms, prices } = seatPlanOf(concert, plan);
+
+/** The heading for each layout, its last words set in the accent. */
+const HEADINGS: Record<string, [string, string]> = {
+  L01: ["Every row", "looks down on the stage."],
+  L02: ["The stage is", "the width of the room."],
+  L03: ["The stage runs", "into the room."],
+  L04: ["Sit facing", "the corner."],
+  L05: ["Sit between", "the islands."],
+  L06: ["The stage cuts", "corner to corner."],
+  L07: ["Every seat is", "front row."],
+  L08: ["Sit inside", "the ring."],
+  L10: ["Sit between", "two stages."],
+  L11: ["The players walk", "the corridor."],
+  L12: ["Look down", "the terrace."],
+};
+const [plain, accent] = HEADINGS[layout.data.code] ?? ["Choose", "your seat."];
+
+// The tile shade for each price band, lighter nearer the stage.
+const SHADES = [
+  "bg-ink-4",
+  "bg-ink-3",
+  "bg-ink-2",
+  "bg-ink-2/40 ring-1 ring-inset ring-ink-3",
+];
+
+/** Stage platforms grouped by touching edges, so a block of them can be drawn as one piece with its name on it. */
+const stageCells = platforms.filter((platform) => platform.stage);
+const groups: (typeof stageCells)[] = [];
+for (const cell of stageCells) {
+  const touching = groups.filter((group) =>
+    group.some(
+      (other) =>
+        Math.abs(other.row - cell.row) +
+          Math.abs(other.column - cell.column) ===
+        1,
+    ),
+  );
+  const merged = [cell, ...touching.flat()];
+  for (const group of touching) groups.splice(groups.indexOf(group), 1);
+  groups.push(merged);
+}
+
+/** Each stage group as one rectangle when it fills its bounds, otherwise as its single cells. */
+const stages = groups.flatMap((group) => {
+  const rows = group.map((cell) => cell.row);
+  const columns = group.map((cell) => cell.column);
+  const top = Math.min(...rows);
+  const bottom = Math.max(...rows);
+  const left = Math.min(...columns);
+  const right = Math.max(...columns);
+  const filled = group.length === (bottom - top + 1) * (right - left + 1);
+  return filled
+    ? [{ top, bottom, left, right, label: true }]
+    : group.map((cell) => ({
+        top: cell.row,
+        bottom: cell.row,
+        left: cell.column,
+        right: cell.column,
+        label: false,
+      }));
+});
+const seatsPlatforms = platforms.filter((platform) => !platform.stage);
+// The row letters, A at the back of the plan.
+const letters = Array.from({ length: 8 }, (_, row) =>
+  String.fromCodePoint(65 + row),
+);
+---
+
+<section
+  id="tickets"
+  data-seats
+  data-reveal-root
+  data-slug={concert.id}
+  aria-labelledby="seats-title"
+  class="text-paper"
+>
+  <SectionEdge shape="rise-right" class="bg-stone text-ink" />
+  <div class="bg-ink">
+    <div class="mx-auto max-w-page px-gutter pt-10 pb-20 lg:pt-12 lg:pb-24">
+      <p data-reveal="build" class="font-mono text-label text-citron uppercase">
+        Choose your seat • Layout {layout.data.code.slice(1)}
+      </p>
+      <h2
+        id="seats-title"
+        data-reveal="lines"
+        class="mt-6 text-display-md font-medium"
+      >
+        {plain}
+        <span class="accent text-citron">{accent}</span>
+      </h2>
+
+      <div
+        class="mt-12 grid gap-x-12 gap-y-8 lg:mt-14 lg:grid-cols-[minmax(0,38rem)_minmax(0,31.25rem)] lg:justify-between"
+      >
+        <!-- The map and its legend as one column, centred against the basket when the basket is taller, and held to the desktop width on tablets so the platforms don't balloon. -->
+        <div
+          class="flex flex-col gap-8 md:mx-auto md:w-full md:max-w-152 lg:mx-0 lg:max-w-none lg:self-center"
+        >
+          <!-- The plan: eight rows of eight platforms, four seats on each, the stage platforms in citron. -->
+          <div
+            role="group"
+            aria-label={`Platforms of layout ${layout.data.code}, ${layout.data.name}`}
+            class="grid grid-cols-[1.25rem_repeat(8,minmax(0,1fr))] content-start gap-1.5 sm:gap-2"
+          >
+            {
+              Array.from({ length: 8 }, (_, column) => (
+                <span
+                  data-axis
+                  class="pb-1 text-center font-mono text-label-xs text-mist"
+                  style={`grid-row: 1; grid-column: ${String(column + 2)}`}
+                  aria-hidden="true"
+                >
+                  {column + 1}
+                </span>
+              ))
+            }
+            {
+              letters.map((letter, row) => (
+                <span
+                  data-axis
+                  class="self-center font-mono text-label-xs text-mist"
+                  style={`grid-row: ${String(row + 2)}; grid-column: 1`}
+                  aria-hidden="true"
+                >
+                  {letter}
+                </span>
+              ))
+            }
+            {
+              // The aspect ratio keeps a stage that fills a whole row as tall as the platforms around it.
+              stages.map((stage) => (
+                <span
+                  data-tile
+                  data-ring="0"
+                  class="grid place-items-center rounded-tile bg-citron font-mono text-label-xs text-ink uppercase"
+                  style={`grid-row: ${String(stage.top + 2)} / ${String(stage.bottom + 3)}; grid-column: ${String(stage.left + 2)} / ${String(stage.right + 3)}; aspect-ratio: ${String(stage.right - stage.left + 1)} / ${String(stage.bottom - stage.top + 1)}`}
+                  aria-hidden="true"
+                >
+                  {stage.label && "Stage"}
+                </span>
+              ))
+            }
+            {
+              seatsPlatforms.map((platform) => {
+                const free = platform.taken.filter((taken) => !taken).length;
+                return (
+                  <button
+                    type="button"
+                    data-tile
+                    data-platform={platform.code}
+                    data-ring={platform.ring}
+                    data-band={platform.band}
+                    data-price={platform.price}
+                    data-taken={platform.taken
+                      .map((taken) => (taken ? 1 : 0))
+                      .join("")}
+                    data-row={platform.row}
+                    data-column={platform.column}
+                    tabindex={
+                      platform.code === seatsPlatforms[0]?.code ? 0 : -1
+                    }
+                    disabled={free === 0}
+                    aria-pressed="false"
+                    aria-label={`Platform ${platform.code}, ring ${String(platform.band)}, CHF ${String(platform.price)}, ${free === 0 ? "sold out" : `${String(free)} of 4 seats free`}`}
+                    class:list={[
+                      "grid aspect-square grid-cols-2 place-content-center place-items-center gap-[18%] rounded-tile p-[18%] outline-offset-2 hover:ring-2 hover:ring-paper/60 active:scale-95 disabled:cursor-not-allowed disabled:hover:ring-0 aria-pressed:ring-2 aria-pressed:ring-citron! data-hot:ring-2 data-hot:ring-paper data-mine:ring-2 data-mine:ring-vermilion motion-safe:transition-[box-shadow,scale]",
+                      SHADES[platform.band - 1],
+                    ]}
+                    style={`grid-row: ${String(platform.row + 2)}; grid-column: ${String(platform.column + 2)}`}
+                  >
+                    {platform.taken.map((taken) => (
+                      <span
+                        data-seat
+                        data-state={taken ? "taken" : "free"}
+                        class="size-1.5 rounded-full bg-paper data-[state=taken]:bg-ink data-[state=yours]:bg-vermilion motion-safe:transition-colors sm:size-2.5 lg:size-3"
+                      />
+                    ))}
+                  </button>
+                );
+              })
+            }
+          </div>
+
+          <!-- Under the map: the price of each ring as a swatch matching its platforms, and what the dots and outlines mean. -->
+          <div
+            class="flex flex-col gap-5 border-t border-ink-3 pt-6"
+            data-reveal="build"
+          >
+            <!-- The rings sit two by two, so they never stack four deep on phones or leave an orphan on a wider column. Phones set each as a small card, its ring named in mono over the price, and wider screens as a pill with the price pushed to its end. -->
+            <ul class="grid grid-cols-2 gap-2" aria-label="Price by ring">
+              {
+                prices.map((price, index) => (
+                  <li class="flex items-center gap-3 rounded-tile bg-ink-2 p-2.5 text-body-sm whitespace-nowrap sm:gap-2.5 sm:rounded-full sm:py-1.5 sm:pr-3.5 sm:pl-1.5">
+                    <span
+                      class:list={[
+                        "size-8 shrink-0 rounded-full ring-1 ring-paper/25 ring-inset sm:size-7",
+                        SHADES[index],
+                      ]}
+                      aria-hidden="true"
+                    />
+                    <span class="flex min-w-0 grow flex-col gap-0.5 sm:contents">
+                      <span class="font-mono text-label-xs text-mist uppercase sm:hidden">
+                        Ring {index + 1}
+                      </span>
+                      <span class="text-mist max-sm:hidden">
+                        Ring {index + 1}
+                      </span>
+                      <span class="font-medium tabular-nums sm:ml-auto">
+                        CHF {price}
+                      </span>
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+            <ul
+              class="grid grid-flow-col grid-cols-[auto_auto] grid-rows-3 justify-between gap-x-4 gap-y-2.5 font-mono text-label-xs text-mist uppercase sm:flex sm:flex-wrap sm:gap-x-6"
+            >
+              <li class="flex items-center gap-2.5">
+                <span
+                  class="mx-0.5 size-2.5 rounded-full bg-paper"
+                  aria-hidden="true"></span>Free
+              </li>
+              <li class="flex items-center gap-2.5 whitespace-nowrap">
+                <span
+                  class="mx-0.5 size-2.5 rounded-full bg-ink ring-1 ring-ink-4"
+                  aria-hidden="true"></span>Taken
+              </li>
+              <li class="flex items-center gap-2.5 whitespace-nowrap">
+                <span
+                  class="mx-0.5 size-2.5 rounded-full bg-vermilion"
+                  aria-hidden="true"></span>Your seat
+              </li>
+              <li class="flex items-center gap-2.5 whitespace-nowrap">
+                <span
+                  class="size-3.5 rounded-[0.3rem] ring-2 ring-vermilion"
+                  aria-hidden="true"></span>Holds your seats
+              </li>
+              <li class="flex items-center gap-2.5 whitespace-nowrap">
+                <span
+                  class="size-3.5 rounded-[0.3rem] ring-2 ring-citron"
+                  aria-hidden="true"></span>Open in the basket
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- The basket: the seats picked so far, the platform being looked at with its four seats, and the total. -->
+        <div
+          data-basket
+          data-reveal="build"
+          class="flex flex-col rounded-panel bg-ink-2 p-5 sm:p-7 md:grid md:grid-cols-2 md:grid-rows-[auto_auto_auto_auto_1fr] md:gap-x-8 lg:flex lg:self-center lg:p-8"
+        >
+          <div class="flex items-center justify-between gap-4 md:col-span-2">
+            <h3 class="font-mono text-label-xs text-citron uppercase">
+              Your seats
+            </h3>
+            <p
+              class="flex items-center gap-3 font-mono text-label-xs text-mist uppercase"
+            >
+              <span><span data-count>0</span> of 8</span>
+              <span class="flex gap-1" aria-hidden="true">
+                {
+                  Array.from({ length: 8 }, () => (
+                    <span
+                      data-slot
+                      class="h-1.5 w-3 rounded-full bg-ink-3 data-on:bg-vermilion motion-safe:transition-colors motion-safe:duration-300"
+                    />
+                  ))
+                }
+              </span>
+            </p>
+          </div>
+
+          <!-- One chip per seat, each a button that gives the seat back, the chips stretched to fill the basket's width. -->
+          <ul
+            data-chips
+            aria-live="polite"
+            aria-label="Seats picked"
+            class="relative mt-5 grid min-h-10 grid-cols-[repeat(auto-fill,minmax(5.75rem,1fr))] content-start gap-2 md:col-span-2"
+          >
+            <li data-empty class="col-span-full text-body text-mist">
+              No seats yet. Pick a platform on the plan.
+            </li>
+          </ul>
+          <template data-chip-template>
+            <li data-chip>
+              <button
+                type="button"
+                class="group/chip flex h-10 w-full items-center justify-between gap-2 rounded-full bg-vermilion py-1.5 pr-1.5 pl-4 font-mono text-label-sm text-paper hover:bg-paper hover:text-ink motion-safe:transition-colors"
+              >
+                <span data-chip-label></span>
+                <span
+                  class="grid size-7 place-items-center rounded-full bg-ink/20 group-hover/chip:bg-ink group-hover/chip:text-paper motion-safe:transition-colors"
+                >
+                  <Icon name="xmark" class="size-3.5" />
+                </span>
+              </button>
+            </li>
+          </template>
+
+          <!-- The platform being looked at, drawn large with its four seats to pick. On phones its text dissolves into the grid, so the name and price sit beside the platform and the note runs full width under both. -->
+          <fieldset
+            data-picker
+            class="mt-6 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 self-start rounded-card bg-ink p-4 sm:gap-6 md:col-start-1 md:row-span-3 md:row-start-3 md:grid-cols-1 md:gap-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-6"
+          >
+            <legend class="sr-only" data-picker-legend
+              >Seats on the platform</legend
+            >
+            <div
+              data-zoom
+              data-band="0"
+              class="grid size-24 grid-cols-2 gap-2 rounded-tile p-3 ring-1 ring-ink-3 ring-inset data-[band=1]:bg-ink-4 data-[band=1]:ring-0 data-[band=2]:bg-ink-3 data-[band=2]:ring-0 data-[band=3]:bg-ink-2 data-[band=3]:ring-0 data-[band=4]:bg-ink-2/40 max-sm:row-span-2 sm:size-32 sm:gap-2.5 sm:p-3.5"
+            >
+              {
+                [1, 2, 3, 4].map((seat) => (
+                  <button
+                    type="button"
+                    data-pick={seat - 1}
+                    aria-pressed="false"
+                    disabled
+                    class="grid aspect-square place-items-center rounded-full bg-paper font-mono text-label-xs text-ink outline-offset-2 hover:scale-110 disabled:cursor-not-allowed disabled:bg-ink disabled:text-ink-4 disabled:ring-1 disabled:ring-ink-4 disabled:hover:scale-100 aria-pressed:bg-vermilion aria-pressed:text-paper motion-safe:transition-[scale,background-color,color]"
+                  >
+                    <span class="sr-only">Seat</span>
+                    {seat}
+                  </button>
+                ))
+              }
+            </div>
+            <div
+              class="flex min-w-0 flex-col gap-1 max-sm:contents"
+              data-picker-text
+            >
+              <p
+                data-picker-code
+                class="text-title-sm font-medium max-sm:self-end sm:text-title-md"
+              >
+                No platform yet
+              </p>
+              <p
+                data-picker-meta
+                class="font-mono text-label-xs text-mist uppercase max-sm:self-start"
+              >
+                Price • seats free
+              </p>
+              <p
+                data-where
+                class="mt-1 text-body-sm text-mist max-sm:col-span-2 max-sm:mt-3"
+              >
+                Click a platform on the plan to see its four seats here.
+              </p>
+            </div>
+          </fieldset>
+
+          <dl
+            class="mt-6 flex flex-col text-body md:col-start-2 md:row-start-3 md:text-body-sm lg:text-body"
+          >
+            <div data-lines class="flex flex-col overflow-hidden"></div>
+            <div
+              class="flex justify-between gap-4 border-t border-ink-3 py-4 text-mist"
+            >
+              <dt>
+                {
+                  family
+                    ? "Under 16? Free with an adult"
+                    : "Under 30? Show ID at the door"
+                }
+              </dt>
+              <dd class="whitespace-nowrap">
+                {family ? "CHF 0" : "CHF 15 a seat"}
+              </dd>
+            </div>
+            <div
+              class="flex items-baseline justify-between gap-4 border-t border-ink-3 pt-4"
+            >
+              <dt class="text-title-sm font-medium">Total</dt>
+              <dd class="text-heading-sm font-light tabular-nums">
+                CHF <span data-total>0</span>
+              </dd>
+            </div>
+          </dl>
+          <Button
+            href={`/tickets?evening=${concert.id}`}
+            tone="citron"
+            class="mt-7 w-full justify-between aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:active:scale-100 md:col-start-2 md:row-start-4"
+            data-add
+            aria-disabled="true"
+          >
+            <span data-add-label>Pick a seat first</span>
+          </Button>
+          <p
+            class="mt-4 font-mono text-label-xs text-mist uppercase md:col-start-2 md:row-start-5"
+          >
+            Up to 8 seats • held for 10 minutes in your basket
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/concert/seats.ts";
+</script>
