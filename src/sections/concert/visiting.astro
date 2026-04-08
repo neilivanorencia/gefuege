@@ -1,0 +1,105 @@
+---
+import soloist from "@/assets/ensemble/soloist.jpg";
+import hall from "@/assets/rooms/hall.jpg";
+import Photo from "@/components/ui/photo.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import type { Concert } from "@/lib/programme";
+
+/** The props of the visiting group's page section. */
+interface Props {
+  concert: Concert;
+}
+
+const { concert } = Astro.props;
+const { visiting, cover } = concert.data;
+if (!visiting)
+  throw new Error(
+    `${concert.id} is a Guests evening without a visiting group.`,
+  );
+// Another photo than the cover, so the page never shows the same frame twice.
+const photo = cover.src === soloist.src ? hall : soloist;
+const facts = [
+  { label: "From", value: visiting.from },
+  { label: "Founded", value: String(visiting.founded) },
+  { label: "On stage", value: `${String(visiting.members.length)} musicians` },
+];
+---
+
+<section
+  data-visiting
+  data-reveal-root
+  aria-labelledby="visiting-title"
+  class="bg-paper"
+>
+  <SectionEdge shape="hang-left" class="bg-paper text-ink" />
+  <div class="mx-auto max-w-page px-gutter pt-14 pb-20 lg:pt-16 lg:pb-24">
+    <p data-reveal="build" class="font-mono text-label uppercase">
+      Visiting tonight
+    </p>
+    <h2
+      id="visiting-title"
+      data-reveal="lines"
+      class="mt-6 text-display-md font-medium"
+    >
+      {visiting.name}
+      <span class="accent">from {visiting.from}.</span>
+    </h2>
+
+    <div
+      class="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center lg:mt-14 lg:gap-x-16"
+    >
+      <Photo
+        src={photo}
+        alt=""
+        shape="room"
+        sizes="(min-width: 64rem) 480px, (min-width: 48rem) 40vw, 100vw"
+        data-reveal="media"
+        class="aspect-420/470 w-full lg:row-span-2"
+      />
+      <!-- On wide screens the facts sit at the foot of the first row and the members at the head of the second, so the pair stays centred against the photo. -->
+      <div class="flex flex-col lg:self-end">
+        <dl class="grid grid-cols-3 gap-x-6">
+          {
+            facts.map((fact) => (
+              <div
+                data-reveal="build"
+                class="flex flex-col gap-2 border-t border-ink py-4"
+              >
+                <dt class="font-mono text-label-xs text-muted uppercase">
+                  {fact.label}
+                </dt>
+                <dd class="text-body-lg font-medium">{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p data-reveal="lines" class="mt-8 max-w-160 text-lede">
+          {visiting.about}
+        </p>
+      </div>
+      <ul
+        class="grid gap-x-8 sm:grid-cols-2 md:col-span-2 lg:col-span-1 lg:col-start-2 lg:self-start"
+      >
+        {
+          visiting.members.map((member) => (
+            <li
+              data-reveal="build"
+              class="flex justify-between gap-4 border-t border-line py-3.5"
+            >
+              <span class="text-body font-medium">{member.name}</span>
+              <span class="text-body-sm text-muted">{member.instrument}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { withMotion } from "@/lib/reduced-motion";
+  import { revealOnScroll } from "@/lib/reveal";
+
+  const section = document.querySelector<HTMLElement>("[data-visiting]");
+  if (section) withMotion(() => revealOnScroll(section), section);
+</script>
