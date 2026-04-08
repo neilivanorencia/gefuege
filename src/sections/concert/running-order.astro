@@ -1,0 +1,297 @@
+---
+import type { ImageMetadata } from "astro";
+
+import Photo from "@/components/ui/photo.astro";
+import { seeded, timingsOf, type EveningKind } from "@/lib/concert";
+import type { Concert } from "@/lib/programme";
+
+/** The props of the running order, with the programme note in the slot. */
+interface Props {
+  concert: Concert;
+  kind: EveningKind;
+}
+
+const { concert, kind } = Astro.props;
+const { title, cover } = concert.data;
+const timings = timingsOf(concert);
+const works = timings.slots.filter((slot) => slot.work);
+/** The works alone, each with its slot, for the cards. */
+const cards = timings.slots.flatMap((slot) =>
+  slot.work ? [{ slot, work: slot.work }] : [],
+);
+
+/** The label and heading for each kind of evening, the heading's middle words set in the accent. */
+const HEADINGS: Record<EveningKind, { label: string; heading: string[] }> = {
+  ensemble: {
+    label: "Running order",
+    heading: ["Tonight's", "running", "order."],
+  },
+  guests: {
+    label: "Running order",
+    heading: ["Tonight's", "running", "order."],
+  },
+  family: {
+    label: "Running order",
+    heading: ["This morning,", "piece", "by piece."],
+  },
+  late: {
+    label: "The sets",
+    heading: ["Tonight's", "sets,", "start to finish."],
+  },
+  probe: {
+    label: "Rehearsal plan",
+    heading: ["Two hours", "in the", "rehearsal."],
+  },
+};
+const { label, heading } = HEADINGS[kind];
+
+// Ticks every quarter of an hour, or every half hour on a long night, and the ruler runs to the next tick after the end.
+const step = timings.length > 150 ? 30 : 15;
+const span = Math.ceil(timings.length / step) * step;
+const ticks = Array.from(
+  { length: span / step + 1 },
+  (_, index) => index * step,
+);
+const [startHours = 0, startMinutes = 0] = timings.start.split(":").map(Number);
+
+/**
+ * The clock time a tick stands for.
+ * @param minutes - Minutes after the first note.
+ * @returns A `HH:MM` time.
+ */
+function tickTime(minutes: number): string {
+  const total = (startHours * 60 + startMinutes + minutes) % 1440;
+  return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+}
+
+/**
+ * A share of the ruler as a CSS percentage.
+ * @param minutes - Minutes after the first note.
+ * @returns A percentage.
+ */
+const share = (minutes: number) => `${String((minutes / span) * 100)}%`;
+
+/**
+ * The surname that labels a block on the ruler.
+ * @param by - The composer, artist or rehearsal lead.
+ * @returns The last word of a single name, or the whole credit when several share it.
+ */
+const surname = (by: string) =>
+  by.includes(" and ") || by.includes(",") ? by : (by.split(" ").at(-1) ?? by);
+
+// The note's photo is another one of the ensemble, never the cover again.
+const photos = Object.values(
+  import.meta.glob<{ default: ImageMetadata }>("/src/assets/ensemble/*.jpg", {
+    eager: true,
+  }),
+)
+  .map((module) => module.default)
+  .filter((photo) => photo.src !== cover.src && photo.width > photo.height);
+const notePhoto =
+  photos[Math.floor(seeded(`${concert.id}-note`)() * photos.length)];
+---
+
+<section
+  id="running-order"
+  data-running-order
+  data-reveal-root
+  aria-labelledby="running-order-title"
+  class="bg-stone"
+>
+  <div class="mx-auto max-w-page px-gutter pt-18 pb-20 lg:pt-20 lg:pb-24">
+    <p data-reveal="build" class="font-mono text-label uppercase">{label}</p>
+    <h2
+      id="running-order-title"
+      data-reveal="lines"
+      class="mt-6 text-display-md font-medium"
+    >
+      {heading[0]}
+      <span class="accent">{heading[1]}</span>
+      {heading[2]}
+    </h2>
+
+    <!-- Medium screens up: the evening to scale on a ruler, each block as long as its work. -->
+    <div
+      data-timeline
+      data-start={startHours * 60 + startMinutes}
+      data-span={span}
+      class="relative mt-14 hidden md:block lg:mt-16"
+      aria-hidden="true"
+    >
+      <!-- The playhead that sweeps the evening on entrance, hidden until running-order.ts moves it. -->
+      <span
+        data-playhead
+        class="pointer-events-none invisible absolute -top-9 bottom-0 left-0 z-10 w-0.5 -translate-x-1/2 bg-vermilion"
+      >
+        <span
+          data-playhead-time
+          class="absolute top-0 left-1/2 -translate-x-1/2 rounded-full bg-vermilion px-2.5 py-1 font-mono text-label-xs text-paper"
+          >{tickTime(0)}</span
+        >
+      </span>
+      <div class="relative h-6">
+        <span
+          data-ruler
+          class="absolute inset-x-0 bottom-0 h-px origin-left bg-ink/40"></span>
+        {
+          ticks.map((tick, index) => (
+            <span
+              data-tick
+              data-at={tick}
+              class:list={[
+                "absolute bottom-0 flex h-full flex-col justify-between font-mono text-label-xs text-muted",
+                index === ticks.length - 1 ? "items-end" : "items-start",
+              ]}
+              style={
+                index === ticks.length - 1 ? "right: 0" : `left: ${share(tick)}`
+              }
+            >
+              <span class="px-1.5">{tickTime(tick)}</span>
+              <span
+                class:list={[
+                  "h-2 w-px",
+                  index === ticks.length - 1 ? "bg-vermilion" : "bg-ink/60",
+                ]}
+              />
+            </span>
+          ))
+        }
+      </div>
+      <div class="relative mt-2 h-32">
+        {
+          timings.slots.map((slot) => {
+            const number = slot.work ? works.indexOf(slot) + 1 : 0;
+            const code = String(number).padStart(2, "0");
+            // Each block is inset a little at both ends, so back-to-back items with no changeover still read apart.
+            return (
+              <div
+                data-block
+                data-at={slot.at}
+                data-minutes={slot.minutes}
+                class:list={[
+                  "@container absolute inset-y-0 flex flex-col overflow-hidden rounded-tile p-3.5",
+                  !slot.work && "bg-paper/60 ring-1 ring-ink/20 ring-inset",
+                  slot.work?.premiere && "bg-citron",
+                  slot.work && !slot.work.premiere && "bg-ink text-paper",
+                ]}
+                style={`left: calc(${share(slot.at)} + 2px); width: calc(${share(slot.minutes)} - 4px)`}
+              >
+                {/* A block shows as much as its own width allows: the number always, then the composer, then the title. */}
+                <span
+                  data-block-text
+                  class:list={[
+                    "truncate font-mono text-label-xs uppercase",
+                    slot.work ? "opacity-70" : "text-muted",
+                  ]}
+                >
+                  {slot.work ? code : "Interval"}
+                  {slot.work && (
+                    <span class="hidden @[6.5rem]:inline">
+                      • {surname(slot.work.by)}
+                    </span>
+                  )}
+                </span>
+                <span
+                  data-block-text
+                  class:list={[
+                    "mt-1.5 hidden font-medium @[3.5rem]:block @[3.5rem]:truncate @[8rem]:line-clamp-2 @[8rem]:whitespace-normal",
+                    slot.work
+                      ? "text-body-sm @[8rem]:text-body"
+                      : "text-body-sm text-muted",
+                  ]}
+                >
+                  {slot.work ? slot.work.title : "Bar on the Rhine"}
+                </span>
+                <span
+                  data-block-text
+                  class:list={[
+                    "mt-auto font-mono text-label-xs whitespace-nowrap tabular-nums",
+                    slot.work ? "opacity-70" : "text-muted",
+                  ]}
+                >
+                  {slot.minutes} min
+                </span>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <ol
+      class="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-14 lg:grid-cols-(--columns) lg:gap-5"
+      style={`--columns: repeat(${String(Math.min(works.length, 5))}, minmax(0, 1fr))`}
+    >
+      {
+        cards.map(({ slot, work }, index) => (
+          <li
+            data-card
+            class="flex min-h-56 flex-col rounded-card bg-paper p-6 lg:min-h-80"
+          >
+            <span
+              class:list={[
+                "h-1 w-8 rounded-full",
+                work.premiere ? "bg-citron-2" : "bg-ink",
+              ]}
+              aria-hidden="true"
+            />
+            <p class="mt-5 flex justify-between gap-3 font-mono text-label-sm">
+              <span>
+                {slot.start}–{slot.end}
+              </span>
+              <span class="text-muted">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </p>
+            <p class="mt-3 font-mono text-label-xs text-muted uppercase">
+              {work.by}
+            </p>
+            <h3 class="mt-2 text-title-md font-medium text-balance">
+              {work.title}
+            </h3>
+            <p class="mt-auto pt-6 text-body-sm text-muted">
+              {work.year && `${String(work.year)} • `}
+              {work.forces}
+            </p>
+            {work.premiere && (
+              <span class="mt-3 w-fit rounded-full bg-citron px-2.5 py-1 font-mono text-label-xs uppercase">
+                Uraufführung
+              </span>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- The programme note, beside another photo of the players. -->
+    <article
+      data-card
+      class="mt-5 grid overflow-hidden rounded-panel bg-ink text-paper lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+    >
+      {
+        notePhoto && (
+          <Photo
+            src={notePhoto}
+            bleed
+            sizes="(min-width: 64rem) 40vw, 100vw"
+            class="aspect-video md:aspect-21/9 lg:aspect-auto lg:h-full"
+          />
+        )
+      }
+      <div class="flex flex-col gap-5 p-7 md:p-10 lg:p-14">
+        <h3 class="font-mono text-label text-citron uppercase">
+          About {title}
+        </h3>
+        <div
+          class="text-body-lg text-paper/90 lg:max-w-160 [&_p+p]:mt-4 [&_p:first-child]:text-title-sm [&_p:first-child]:text-paper"
+        >
+          <slot />
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+  import "@/sections/concert/running-order.ts";
+</script>
