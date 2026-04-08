@@ -1,0 +1,271 @@
+---
+import Button from "@/components/ui/button.astro";
+import Icon from "@/components/ui/icon.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { HALL_SEATS, seeded, zonesOf } from "@/lib/concert";
+import type { Concert } from "@/lib/programme";
+
+/** The props of the Grosser Saal booking, where seats are sold by zone at the best place left. */
+interface Props {
+  concert: Concert;
+}
+
+const { concert } = Astro.props;
+const zones = zonesOf(concert);
+// The front zone with seats left is picked first, as the box office would offer it.
+const first = zones.find((zone) => zone.free > 0) ?? zones[0];
+const random = seeded(`${concert.id}-map`);
+
+/** The rows of dots that draw each zone on the map, as arcs around the stage at the top. */
+const ROWS: Record<string, { radii: number[]; from: number; to: number }> = {
+  "Stalls front": { radii: [74, 88, 102, 116], from: 28, to: 152 },
+  "Stalls rear": { radii: [136, 150, 164, 178, 192], from: 34, to: 146 },
+  Balcony: { radii: [214, 228], from: 22, to: 158 },
+  "Upper balcony": { radii: [252, 266], from: 40, to: 140 },
+};
+/** The stage's centre on the map, which every arc is drawn around. */
+const STAGE = { x: 200, y: 26 };
+const maps = zones.map((zone) => {
+  const rows = ROWS[zone.name] ?? { radii: [], from: 0, to: 180 };
+  const share = zone.free / zone.total;
+  const dots = rows.radii.flatMap((radius) => {
+    // About one dot every 13 units of arc, so the rows look evenly packed whatever their radius.
+    const count = Math.round(
+      ((rows.to - rows.from) * Math.PI * radius) / 180 / 13,
+    );
+    return Array.from({ length: count }, (_, index) => {
+      const angle =
+        ((rows.from + ((rows.to - rows.from) * index) / (count - 1)) *
+          Math.PI) /
+        180;
+      return {
+        x: STAGE.x + Math.cos(angle) * radius,
+        y: STAGE.y + Math.sin(angle) * radius,
+        free: random() < share,
+      };
+    });
+  });
+  return { name: zone.name, dots };
+});
+---
+
+<section
+  id="tickets"
+  data-hall
+  data-reveal-root
+  aria-labelledby="hall-title"
+  class="text-paper"
+>
+  <SectionEdge shape="rise-right" class="bg-stone text-ink" />
+  <div class="bg-ink">
+    <div
+      data-booking
+      data-slug={concert.id}
+      data-max="8"
+      class="mx-auto max-w-page px-gutter pt-10 pb-20 lg:pt-12 lg:pb-24"
+    >
+      <p data-reveal="build" class="font-mono text-label text-citron uppercase">
+        Choose your zone • Grosser Saal
+      </p>
+      <h2
+        id="hall-title"
+        data-reveal="lines"
+        class="mt-6 text-display-md font-medium"
+      >
+        A fixed stage, <span class="accent text-citron"
+          >four ways to hear it.</span
+        >
+      </h2>
+
+      <div
+        class="mt-12 grid gap-x-12 gap-y-10 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,31.25rem)] lg:items-center"
+      >
+        <div class="flex flex-col gap-8 md:items-center lg:items-stretch">
+          <!-- The hall from above: the stage at the top, and every zone's rows as arcs of dots, the lit ones still free. -->
+          <svg
+            data-hall-map
+            viewBox="0 0 400 300"
+            class="w-full max-w-160 overflow-visible"
+            aria-hidden="true"
+          >
+            <rect
+              data-hall-stage
+              x="120"
+              y="0"
+              width="160"
+              height="40"
+              rx="12"
+              class="fill-citron"></rect>
+            <text
+              data-hall-stage
+              x="200"
+              y="25"
+              text-anchor="middle"
+              class="fill-ink font-mono text-[0.625rem] tracking-[0.12em] uppercase"
+              >Stage</text
+            >
+            {
+              maps.map((map) => (
+                <g
+                  data-zone-map={map.name}
+                  data-active="false"
+                  class="group/zone"
+                >
+                  {map.dots.map((dot) => (
+                    <circle
+                      data-dot
+                      cx={dot.x.toFixed(1)}
+                      cy={dot.y.toFixed(1)}
+                      r="3.6"
+                      class:list={[
+                        "motion-safe:transition-[fill] motion-safe:duration-500",
+                        dot.free
+                          ? "fill-mist/55 group-data-[active=true]/zone:fill-citron"
+                          : "fill-ink-3 group-data-[active=true]/zone:fill-ink-4",
+                      ]}
+                    />
+                  ))}
+                </g>
+              ))
+            }
+          </svg>
+          <p
+            class="font-mono text-label-xs text-mist uppercase"
+            data-reveal="build"
+          >
+            {HALL_SEATS} seats on four levels • lit dots are still free
+          </p>
+        </div>
+
+        <!-- The form: one zone, then how many tickets of each kind. -->
+        <div
+          data-reveal="build"
+          class="flex flex-col rounded-panel bg-ink-2 p-7 lg:p-8"
+        >
+          <fieldset>
+            <legend class="font-mono text-label-xs text-citron uppercase">
+              Zone
+            </legend>
+            <div
+              class="mt-4 flex flex-col gap-2 md:grid md:grid-cols-2 lg:flex"
+            >
+              {
+                zones.map((zone) => (
+                  <label class="flex cursor-pointer items-center gap-4 rounded-tile bg-ink-3 p-4 ring-citron has-checked:ring-2 has-focus-visible:outline-2 has-focus-visible:outline-paper has-disabled:cursor-not-allowed has-disabled:opacity-40 motion-safe:transition-shadow">
+                    <input
+                      type="radio"
+                      name="zone"
+                      value={zone.name}
+                      data-zone
+                      data-price={zone.price}
+                      data-left={zone.free}
+                      checked={zone === first}
+                      disabled={zone.free === 0}
+                      class="peer sr-only"
+                    />
+                    <span
+                      class="grid size-5 shrink-0 place-items-center rounded-full ring-1 ring-mist peer-checked:bg-citron peer-checked:ring-citron"
+                      aria-hidden="true"
+                    >
+                      <span class="size-2 rounded-full bg-ink" />
+                    </span>
+                    <span class="flex grow flex-col">
+                      <span class="text-body font-medium">{zone.name}</span>
+                      <span class="text-body-sm text-mist">
+                        {zone.where} • {zone.free} left
+                      </span>
+                    </span>
+                    <span class="text-title-sm font-medium whitespace-nowrap">
+                      CHF {zone.price}
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <div class="mt-6 flex flex-col">
+            {
+              [
+                {
+                  key: "standard",
+                  label: "Standard",
+                  note: "Best seats left in the zone",
+                },
+                {
+                  key: "under-30",
+                  label: "Under 30",
+                  note: "Show ID at the door",
+                  price: 15,
+                },
+              ].map((kind) => (
+                <div
+                  data-stepper={kind.key}
+                  data-price={kind.price}
+                  class="flex items-center gap-4 border-t border-ink-3 py-4"
+                >
+                  <span class="flex grow flex-col">
+                    <span class="text-body font-medium">{kind.label}</span>
+                    <span class="text-body-sm text-mist">
+                      <span data-each>CHF {kind.price ?? first?.price}</span> •{" "}
+                      {kind.note}
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    data-step="-1"
+                    aria-label={`One fewer ${kind.label} ticket`}
+                    class="grid size-10 place-items-center rounded-full ring-1 ring-ink-4 hover:bg-ink-3 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+                  >
+                    <Icon name="minus" class="size-4" />
+                  </button>
+                  <output
+                    data-count
+                    aria-live="polite"
+                    class="w-6 text-center text-title-sm font-medium"
+                  >
+                    0
+                  </output>
+                  <button
+                    type="button"
+                    data-step="1"
+                    aria-label={`One more ${kind.label} ticket`}
+                    class="grid size-10 place-items-center rounded-full bg-paper text-ink hover:bg-citron disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-paper"
+                  >
+                    <Icon name="plus" class="size-4" />
+                  </button>
+                </div>
+              ))
+            }
+            <div
+              class="flex items-baseline justify-between gap-4 border-t border-ink-3 pt-4"
+            >
+              <span class="text-title-sm font-medium">Total</span>
+              <span class="text-heading-sm font-light"
+                >CHF <span data-total>0</span></span
+              >
+            </div>
+          </div>
+          <Button
+            href={`/tickets?evening=${concert.id}`}
+            tone="citron"
+            class="mt-7 w-full justify-between aria-disabled:cursor-not-allowed aria-disabled:opacity-40 aria-disabled:active:scale-100"
+            data-add
+            aria-disabled="true"
+          >
+            <span data-add-label>Choose your tickets</span>
+          </Button>
+          <p class="mt-4 font-mono text-label-xs text-mist uppercase">
+            Seats side by side in <span data-zone-name>{first?.name}</span> • held
+            for 10 minutes
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/concert/booking.ts";
+  import "@/sections/concert/hall.ts";
+</script>
