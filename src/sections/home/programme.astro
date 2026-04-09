@@ -70,9 +70,7 @@ const closing = shiftDay(opening, 7);
             >.
           </p>
         </div>
-        <ul
-          class="mt-10 w-full border-b border-ink md:mt-12 lg:mt-14 lg:max-w-182.5"
-        >
+        <ul class="mt-10 w-full md:mt-12 lg:mt-14 lg:max-w-182.5">
           {
             upcoming.map((concert) => (
               <TicketRow
@@ -86,6 +84,10 @@ const closing = shiftDay(opening, 7);
               />
             ))
           }
+          {
+            /* The closing rule is its own item, so it draws in and out with the rows instead of staying behind as a border. */
+          }
+          <li aria-hidden="true" data-reveal="rule" class="h-px bg-ink"></li>
         </ul>
         <Button
           data-reveal="rise"
@@ -108,11 +110,14 @@ const closing = shiftDay(opening, 7);
           class="absolute top-[40.9%] -left-12 hidden flex-col gap-2.5 lg:flex"
           aria-hidden="true"
         >
-          <li class="size-3 rounded-full bg-citron"></li>
-          <li class="size-3 rounded-full bg-vermilion"></li>
-          <li class="size-3 rounded-full bg-ink"></li>
+          <li data-reveal="pop" class="size-3 rounded-full bg-citron"></li>
+          <li data-reveal="pop" class="size-3 rounded-full bg-vermilion"></li>
+          <li data-reveal="pop" class="size-3 rounded-full bg-ink"></li>
         </ul>
-        <Chip class="absolute bottom-4 left-4 lg:bottom-[2.4%] lg:left-[3.4%]">
+        <Chip
+          data-reveal="pop"
+          class="absolute bottom-4 left-4 lg:bottom-[2.4%] lg:left-[3.4%]"
+        >
           Open Probe • Thu 18:00
         </Chip>
       </div>

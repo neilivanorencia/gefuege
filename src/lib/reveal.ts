@@ -2,11 +2,11 @@ import { addBuild } from "@/lib/build";
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 
 /**
- * Lets split lines slide out of their own masks without clipping the descenders.
+ * Lets split lines slide out of their own masks without clipping the descenders, deep enough for the Bodoni italic `y`.
  * @param split - The split whose masks to loosen.
  */
 export function loosen(split: SplitText) {
-  gsap.set(split.masks, { paddingBottom: "0.14em", marginBottom: "-0.14em" });
+  gsap.set(split.masks, { paddingBottom: "0.3em", marginBottom: "-0.3em" });
 }
 
 /** Adds the entrance of one mark to a timeline at the given time. */
@@ -80,6 +80,15 @@ const ENTRANCES: Record<string, Entrance> = {
         { opacity: 0, duration: 1.8, ease: "power2.inOut" },
         at + 0.15,
       );
+  },
+  rule: (timeline, mark, at) => {
+    // A rule draws across from the left, so a list's closing line arrives and leaves with the rows above it.
+    timeline.fromTo(
+      mark,
+      { scaleX: 0, transformOrigin: "0% 50%" },
+      { scaleX: 1, clearProps: "transform" },
+      at,
+    );
   },
   pop: (timeline, mark, at) => {
     // A pop grows from 60% of its size while fading in.
