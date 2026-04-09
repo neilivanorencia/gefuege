@@ -54,6 +54,24 @@ function buildRow(row: HTMLElement): gsap.core.Timeline {
 }
 
 /**
+ * Makes the draw of a list's closing rule, the same sweep from the left as each row's own rule.
+ * @param end - The closing rule.
+ * @returns A paused timeline.
+ */
+function drawEnd(end: HTMLElement): gsap.core.Timeline {
+  return gsap.timeline({ paused: true }).fromTo(
+    end,
+    { scaleX: 0, transformOrigin: "0% 50%" },
+    {
+      scaleX: 1,
+      duration: BUILD.duration,
+      ease: "power4.out",
+      clearProps: "transform",
+    },
+  );
+}
+
+/**
  * Tells whether an element shows any part of itself on screen.
  * @param element - The element to test.
  * @returns Whether it overlaps the viewport.
@@ -405,6 +423,17 @@ if (section) {
         for (const [row, timeline] of buildEach(list, buildRow)) {
           builds.set(row, timeline);
         }
+        // The list's closing rule draws after the last row, and the button to the next month rises under it, each on its own line so neither is left standing when the rows above have gone.
+        buildEach(
+          gsap.utils.toArray<HTMLElement>("[data-list-end]", panel),
+          drawEnd,
+        );
+        buildEach(
+          gsap.utils
+            .toArray<HTMLElement>("[data-chrome]", panel)
+            .filter((chrome) => chrome.querySelector("[data-show]")),
+          (chrome) => addBuild(gsap.timeline({ paused: true }), chrome),
+        );
       });
     };
     for (const panel of panels) {

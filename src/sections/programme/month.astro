@@ -88,10 +88,12 @@ const months = await seasonByMonth();
                 {builtDay(date, "month")}
               </span>
             </h2>
-            <ul class="mt-8 border-b border-ink lg:mt-12">
+            <ul class="mt-8 lg:mt-12">
               {concerts.map((concert) => (
                 <EveningRow concert={concert} />
               ))}
+              {/* The closing rule is its own item, so month.ts can draw it in and out with the rows instead of leaving a border behind. */}
+              <li aria-hidden="true" data-list-end class="h-px bg-ink" />
             </ul>
             <p data-empty data-chrome hidden class="mt-6 text-body text-muted">
               No evenings in this month match the filter.
