@@ -1,0 +1,242 @@
+---
+import { getCollection } from "astro:content";
+
+import Button from "@/components/ui/button.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { FLOOR_CAPACITY, PLATFORMS, seatsOf } from "@/lib/concert";
+
+const layouts = await getCollection("layouts");
+// The fewest seats any layout with a full plan holds, which opens the range of places.
+const fewest = Math.min(
+  ...layouts.flatMap(({ data }) => (data.plan ? [seatsOf(data.plan)] : [])),
+);
+
+/** The platforms' facts, listed under the heading. */
+const SPECS = [
+  { key: "Platforms", value: String(PLATFORMS) },
+  { key: "Each", value: "2.4 × 2.4 m, oak" },
+  { key: "Heights", value: "0 to 1.2 m, in 30 cm steps" },
+  { key: "Reset", value: "Four hours, by hand" },
+  { key: "Places", value: `${String(fewest)} to ${String(FLOOR_CAPACITY)}` },
+] as const;
+
+/** One leg of the steel frame, as its left, right and top faces, placed by the centre of its top. */
+const LEGS = [
+  [340, 258.2],
+  [443.6, 310],
+  [236.4, 310],
+  [340, 361.8],
+] as const;
+
+/** The pins the oak top locks onto, rising from the frame. */
+const PINS = [
+  [340, 236],
+  [452, 292],
+  [228, 292],
+  [340, 348],
+] as const;
+
+/** The oak top's grain, the long darker strokes and the short light flecks. */
+const GRAIN = [
+  "M319.5 93.1l134.4 67.2",
+  "M296.1 104.7l134.4 67.2",
+  "M272.8 116.4l134.4 67.2",
+  "M249.5 128.1l134.4 67.2",
+  "M226.1 139.7l134.4 67.2",
+] as const;
+
+const FLECKS = [
+  "M345.1 94.2l30.8 15.4",
+  "M373.6 131.8l30.8 15.4",
+  "M318.1 127.4l30.8 15.4",
+  "M346.5 164.9l30.8 15.4",
+  "M291 160.5l30.8 15.4",
+  "M235.5 156.1l30.8 15.4",
+] as const;
+
+/** The holes on the oak top's face, one over each pin. */
+const HOLES = [
+  [340, 98.2],
+  [443.6, 150],
+  [236.4, 150],
+  [340, 201.8],
+] as const;
+---
+
+<section
+  data-fugenraum
+  data-reveal-root
+  aria-labelledby="fugenraum-room-title"
+  class="bg-stone text-paper"
+>
+  <SectionEdge shape="climb-right" class="text-ink" />
+  <div class="bg-ink">
+    <!-- Phones read the copy, the platform, then the facts. Tablets put the copy across the top with the platform and the facts side by side below it, and wide screens set two columns. -->
+    <div
+      class="mx-auto grid max-w-page gap-x-12 gap-y-10 px-gutter pb-16 md:grid-cols-2 md:pb-20 lg:grid-cols-[minmax(0,31.25rem)_minmax(0,42.5rem)] lg:justify-between lg:gap-x-16 lg:pb-13.5"
+    >
+      <div class="contents lg:flex lg:flex-col lg:items-start lg:pt-13.5">
+        <div
+          class="order-1 pt-10 md:col-span-2 md:row-start-1 lg:order-0 lg:pt-0"
+        >
+          <p
+            data-reveal="build"
+            class="font-mono text-label text-citron uppercase"
+          >
+            02 — Fugenraum
+          </p>
+          <h2
+            id="fugenraum-room-title"
+            data-reveal="lines"
+            class="mt-4 text-display-lg font-medium"
+          >
+            <span class="lg:block">Sixty-four</span>
+            <span class="lg:block"
+              ><span class="mr-[0.15em] accent text-citron">moving</span> floors.</span
+            >
+          </h2>
+          <p data-reveal="build" class="mt-5 text-body-lg text-paper/80">
+            Each platform is an oak top on a steel frame. The crew raises,
+            lowers and locks them by hand before every concert.
+          </p>
+        </div>
+        <dl
+          class="order-3 w-full md:col-start-2 md:row-start-2 md:self-end lg:order-0 lg:mt-10"
+        >
+          {
+            SPECS.map((spec) => (
+              <div
+                data-reveal="build"
+                class="flex items-baseline justify-between gap-6 border-t border-ink-4 py-3.25"
+              >
+                <dt class="font-mono text-label-sm text-mist uppercase">
+                  {spec.key}
+                </dt>
+                <dd class="text-right text-body font-medium">{spec.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <Button
+          href="/#fugenraum-title"
+          tone="citron"
+          data-reveal="build"
+          class="order-4 w-fit md:col-start-2 md:row-start-3 md:self-start lg:order-0 lg:mt-12"
+        >
+          See the {layouts.length} layouts
+        </Button>
+      </div>
+
+      <!-- One platform pulled apart: the oak top lifted off its pins above the steel frame, with its two dimensions, cropped from its 680 by 760 frame to a box centred on the platform's own axis at x 340. -->
+      <svg
+        data-platform-drawing
+        viewBox="168 48 344 586"
+        class="order-2 mx-auto w-full max-w-80 md:col-start-1 md:row-span-2 md:row-start-2 md:self-center lg:order-0 lg:col-start-2 lg:row-span-1 lg:row-start-1 lg:max-w-96"
+        aria-hidden="true"
+      >
+        <g data-part="frame">
+          {
+            LEGS.map(([x, y]) => (
+              <g data-leg>
+                <path
+                  d={`M${String(x - 14)} ${String(y)}l14 7v230l-14-7z`}
+                  fill="#3A4166"
+                />
+                <path
+                  d={`M${String(x + 14)} ${String(y)}l-14 7v230l14-7z`}
+                  fill="#262D4D"
+                />
+                <path
+                  d={`M${String(x)} ${String(y - 7)}l14 7-14 7-14-7z`}
+                  fill="#4A5178"
+                  stroke="#121833"
+                  stroke-width="1.5"
+                />
+              </g>
+            ))
+          }
+          <g data-plate>
+            <path d="M211.2 292l128.8 64.4v18l-128.8-64.4z" fill="#262D4D"
+            ></path>
+            <path d="M468.8 292l-128.8 64.4v18l128.8-64.4z" fill="#1A2142"
+            ></path>
+            <path
+              d="M340 227.6l128.8 64.4-128.8 64.4-128.8-64.4z"
+              fill="#3A4166"
+              stroke="#121833"
+              stroke-width="1.5"></path>
+          </g>
+        </g>
+        <g data-part="pins" class="stroke-paper/40" stroke-width="1.5">
+          {PINS.map(([x, y]) => <path d={`M${String(x)} ${String(y)}v-112`} />)}
+        </g>
+        <g data-part="top">
+          <path d="M200 150l140 70v30l-140-70z" fill="#C2A06F"></path>
+          <path d="M480 150l-140 70v30l140-70z" fill="#A6865A"></path>
+          <path
+            d="M340 80l140 70-140 70-140-70z"
+            fill="#E3C9A0"
+            stroke="#121833"
+            stroke-width="1.5"></path>
+          <g fill="none" stroke-linecap="round">
+            {
+              GRAIN.map((d) => (
+                <path d={d} stroke="#B58F5E" stroke-width="1.6" />
+              ))
+            }
+            {
+              FLECKS.map((d) => (
+                <path d={d} stroke="#D3B684" stroke-width="1.2" />
+              ))
+            }
+            <path
+              d="M340 85.6l128.8 64.4-128.8 64.4-128.8-64.4z"
+              stroke="#8F6F46"
+              stroke-width="1.5"></path>
+          </g>
+          {
+            HOLES.map(([cx, cy]) => (
+              <ellipse cx={cx} cy={cy} rx="9" ry="4.5" fill="#6E5234" />
+            ))
+          }
+        </g>
+        <!-- The word labels are set in capitals and the measurements keep their lowercase units, and both frame labels sit between the front and right legs, haloed in ink where they cross the right one. -->
+        <g data-part="notes" class="font-mono" letter-spacing="0.6">
+          <path
+            d="M177.6 161.2l140 70"
+            class="stroke-vermilion"
+            stroke-width="2"></path>
+          <text x="247.6" y="240.6" font-size="13" class="fill-vermilion"
+            >2.4 m</text
+          >
+          <path d="M362.4 373.2v248" class="stroke-vermilion" stroke-width="2"
+          ></path>
+          <g
+            class="stroke-ink"
+            stroke-width="5"
+            stroke-linejoin="round"
+            paint-order="stroke"
+          >
+            <text x="376.4" y="500" font-size="13" class="fill-vermilion"
+              >0 – 1.2 m</text
+            >
+            <text x="380" y="470" font-size="11" class="fill-paper/80 uppercase"
+              >Steel frame</text
+            >
+          </g>
+          <text
+            x="340"
+            y="64"
+            font-size="11"
+            text-anchor="middle"
+            class="fill-paper/80 uppercase">Oak top • locks on four pins</text
+          >
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/rooms/fugenraum.ts";
+</script>
