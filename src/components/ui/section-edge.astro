@@ -36,6 +36,16 @@ const EDGES = {
     height: 100,
     path: "M0 0h660q40 0 70.7 25.6l58.6 48.8q30.7 25.6 70.7 25.6H1440V100H0Z",
   },
+  // A panel whose top rises to the right from the middle, from the Rooms page's Fugenraum section.
+  "climb-right": {
+    height: 96,
+    path: "M0 96h740q40 0 71.2-25l57.6-46q31.2-25 71.2-25h500v96z",
+  },
+  // A panel whose top drops away to the right early, from the Rooms page's Foyer section.
+  "dip-right": {
+    height: 96,
+    path: "M0 0h520q40 0 71.2 25l57.6 46q31.2 25 71.2 25H0Z",
+  },
 } as const;
 
 /** The props of one stepped edge between two sections. */
