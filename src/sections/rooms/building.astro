@@ -1,0 +1,345 @@
+---
+import { HALL_SEATS, PLATFORMS } from "@/lib/concert";
+import { platformsOf, type LayoutGrid } from "@/lib/isometric";
+
+/** One face of the cutaway, with its fill and whether it carries the ink outline every top face has. */
+interface Face {
+  d: string;
+  fill: string;
+  outline?: true;
+}
+
+/** The warehouse drawn from the ground up in a 1280 by 610 viewBox, one group per piece so building.ts can assemble it in order. */
+const PIECES: readonly { piece: string; faces: readonly Face[] }[] = [
+  {
+    piece: "ground",
+    faces: [
+      { d: "M164.8 211.6l720 360-122.4 61.2-720-360z", fill: "#262D4D" },
+      { d: "M240.4 209.8l648 324-32.4 16.2-648-324z", fill: "#D8D3C6" },
+    ],
+  },
+  {
+    piece: "slab",
+    faces: [
+      { d: "M280 226l576 288v16l-576-288z", fill: "#3A4166" },
+      { d: "M1144 370l-288 144v16l288-144z", fill: "#121833" },
+      { d: "M568 82l576 288-288 144-576-288z", fill: "#E6E2D6", outline: true },
+    ],
+  },
+  {
+    piece: "walls",
+    faces: [
+      { d: "M568 82l576 288v-74l-576-288z", fill: "#C9A98A" },
+      { d: "M568 82l-288 144v-74l288-144z", fill: "#B58F70" },
+    ],
+  },
+  // The Grosser Saal's five raked rows, back to front, then its stage.
+  ...[
+    [
+      "M323.2 183.8l32.4 16.2v35l-32.4-16.2z",
+      "M586 84.8l-230.4 115.2v35l230.4-115.2z",
+      "M553.6 68.6l32.4 16.2-230.4 115.2-32.4-16.2z",
+    ],
+    [
+      "M361 209.7l32.4 16.2v28l-32.4-16.2z",
+      "M623.8 110.7l-230.4 115.2v28l230.4-115.2z",
+      "M591.4 94.5l32.4 16.2-230.4 115.2-32.4-16.2z",
+    ],
+    [
+      "M398.8 235.6l32.4 16.2v21l-32.4-16.2z",
+      "M661.6 136.6l-230.4 115.2v21l230.4-115.2z",
+      "M629.2 120.4l32.4 16.2-230.4 115.2-32.4-16.2z",
+    ],
+    [
+      "M436.6 261.5l32.4 16.2v14l-32.4-16.2z",
+      "M699.4 162.5l-230.4 115.2v14l230.4-115.2z",
+      "M667 146.3l32.4 16.2-230.4 115.2-32.4-16.2z",
+    ],
+    [
+      "M474.4 287.4l32.4 16.2v7l-32.4-16.2z",
+      "M737.2 188.4l-230.4 115.2v7l230.4-115.2z",
+      "M704.8 172.2l32.4 16.2-230.4 115.2-32.4-16.2z",
+    ],
+  ].map(([left = "", right = "", top = ""]) => ({
+    piece: "row",
+    faces: [
+      { d: left, fill: "#262D4D" },
+      { d: right, fill: "#121833" },
+      { d: top, fill: "#3A4166", outline: true } as const,
+    ],
+  })),
+  {
+    piece: "stage",
+    faces: [
+      { d: "M528.4 306.2l39.6 19.8v8l-39.6-19.8z", fill: "#C9C5B8" },
+      { d: "M784 218l-216 108v8l216-108z", fill: "#A9A69B" },
+      {
+        d: "M744.4 198.2l39.6 19.8-216 108-39.6-19.8z",
+        fill: "#F2EFE7",
+        outline: true,
+      },
+    ],
+  },
+  {
+    piece: "divider",
+    faces: [
+      { d: "M535.6 307.8l10.8 5.4v46l-10.8-5.4z", fill: "#A3826A" },
+      { d: "M834.4 169.2l-288 144v46l288-144z", fill: "#8E6F59" },
+      {
+        d: "M823.6 163.8l10.8 5.4-288 144-10.8-5.4z",
+        fill: "#C9A98A",
+        outline: true,
+      },
+    ],
+  },
+];
+
+/** The foyer's bar and its three vermilion tables, drawn after the Fugenraum's platforms. */
+const FOYER: readonly { piece: string; faces: readonly Face[] }[] = [
+  {
+    piece: "bar",
+    faces: [
+      { d: "M841.6 449.6l25.2 12.6v14l-25.2-12.6z", fill: "#262D4D" },
+      { d: "M1068.4 361.4l-201.6 100.8v14l201.6-100.8z", fill: "#121833" },
+      {
+        d: "M1043.2 348.8l25.2 12.6-201.6 100.8-25.2-12.6z",
+        fill: "var(--color-ink)",
+        outline: true,
+      },
+    ],
+  },
+  ...[
+    [
+      "M1036 393.4l14.4 7.2v9l-14.4-7.2z",
+      "M1064.8 393.4l-14.4 7.2v9l14.4-7.2z",
+      "M1050.4 386.2l14.4 7.2-14.4 7.2-14.4-7.2z",
+    ],
+    [
+      "M964 429.4l14.4 7.2v9l-14.4-7.2z",
+      "M992.8 429.4l-14.4 7.2v9l14.4-7.2z",
+      "M978.4 422.2l14.4 7.2-14.4 7.2-14.4-7.2z",
+    ],
+    [
+      "M892 465.4l14.4 7.2v9l-14.4-7.2z",
+      "M920.8 465.4l-14.4 7.2v9l14.4-7.2z",
+      "M906.4 458.2l14.4 7.2-14.4 7.2-14.4-7.2z",
+    ],
+  ].map(([left = "", right = "", top = ""]) => ({
+    piece: "table",
+    faces: [
+      { d: left, fill: "#B5361F" },
+      { d: right, fill: "#8F2A18" },
+      { d: top, fill: "var(--color-vermilion)", outline: true } as const,
+    ],
+  })),
+];
+
+/** The Fugenraum in the cutaway: a 6 by 6 corner of its floor, an outer ring, a lower inner ring and a raised stage of four. */
+const FLOOR: LayoutGrid = {
+  heights: [
+    [20, 20, 20, 20, 20, 20],
+    [20, 12, 12, 12, 12, 20],
+    [20, 12, 28, 28, 12, 20],
+    [20, 12, 28, 28, 12, 20],
+    [20, 12, 12, 12, 12, 20],
+    [20, 20, 20, 20, 20, 20],
+  ],
+  stage: [
+    [2, 2],
+    [2, 3],
+    [3, 2],
+    [3, 3],
+  ],
+  // No cell is anyone's seat in the cutaway.
+  seat: [-1, -1],
+};
+// Each platform steps 36 across and 18 down from its neighbour.
+const platforms = platformsOf(FLOOR, {
+  originX: 816.4,
+  originY: 260.2,
+  stepX: 36,
+  stepY: 18,
+  halfWidth: 31.7,
+  halfHeight: 15.8,
+});
+
+/** The labels pinned onto the cutaway, each centred on the spot it names in the drawing's coordinates, and dark where it names a room. */
+const TAGS = [
+  {
+    text: `Grosser Saal • ${String(HALL_SEATS)} seats`,
+    x: 631.7,
+    y: 122.3,
+    dark: true,
+  },
+  {
+    text: `Fugenraum • ${String(PLATFORMS)} platforms`,
+    x: 934,
+    y: 252,
+    dark: true,
+  },
+  { text: "Foyer & bar", x: 1117.5, y: 295, dark: false },
+  { text: "River terrace", x: 783, y: 444.5, dark: false },
+  { text: "Rhine", x: 340, y: 331.5, dark: false },
+] as const;
+
+/** The part of the 1280 by 610 drawing that holds the building, widened at the bottom so the river's tip is not cut off. */
+const VIEW = { x: 30, y: 0, width: 1180, height: 640 } as const;
+
+/**
+ * Places a point of the drawing over it in percentages, so a tag stays on its spot at any width.
+ * @param x - The point's x in the drawing's coordinates.
+ * @param y - The point's y in the drawing's coordinates.
+ * @returns The `left` and `top` declarations.
+ */
+function at(x: number, y: number): string {
+  const left = ((x - VIEW.x) / VIEW.width) * 100;
+  const top = ((y - VIEW.y) / VIEW.height) * 100;
+  return `left: ${left.toFixed(2)}%; top: ${top.toFixed(2)}%`;
+}
+---
+
+<section
+  data-building
+  data-reveal-root
+  aria-labelledby="building-title"
+  class="bg-paper"
+>
+  <div class="mx-auto max-w-page px-gutter pt-16 pb-12 md:pt-20 lg:pb-5">
+    <div
+      class="grid gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,26.25rem)] lg:gap-x-16"
+    >
+      <div>
+        <p data-reveal="build" class="font-mono text-label uppercase">
+          The building
+        </p>
+        <h2
+          id="building-title"
+          data-reveal="lines"
+          class="mt-4 text-display-lg font-medium"
+        >
+          A grain store, <span class="accent">opened up.</span>
+        </h2>
+      </div>
+      <p data-reveal="build" class="max-w-105 text-body text-muted md:mt-10">
+        The 1920s harbour warehouse kept its brick shell. Inside, a timber hall,
+        a room of moving platforms, and a foyer that opens onto the Rhine.
+      </p>
+    </div>
+
+    <!-- From tablets up the tags sit on the drawing, and on phones numbered markers stand in for them with the tags as a key below. -->
+    <div class="relative -mx-gutter mt-8 md:mx-0 md:mt-12 lg:mt-16">
+      <div class="relative">
+        <svg
+          data-cutaway
+          viewBox={`${String(VIEW.x)} ${String(VIEW.y)} ${String(VIEW.width)} ${String(VIEW.height)}`}
+          class="block w-full"
+          aria-hidden="true"
+        >
+          {
+            PIECES.map(({ piece, faces }) => (
+              <g data-piece={piece}>
+                {faces.map((face) => (
+                  <path
+                    d={face.d}
+                    style={`fill: ${face.fill}`}
+                    class:list={{ "stroke-ink": face.outline === true }}
+                  />
+                ))}
+              </g>
+            ))
+          }
+          {
+            platforms.map((platform) => (
+              <g data-piece="platform" data-role={platform.role}>
+                <path data-face="left" d={platform.faces.left} />
+                <path data-face="right" d={platform.faces.right} />
+                <path data-face="top" d={platform.faces.top} />
+              </g>
+            ))
+          }
+          {
+            FOYER.map(({ piece, faces }) => (
+              <g data-piece={piece}>
+                {faces.map((face) => (
+                  <path
+                    d={face.d}
+                    style={`fill: ${face.fill}`}
+                    class:list={{ "stroke-ink": face.outline === true }}
+                  />
+                ))}
+              </g>
+            ))
+          }
+        </svg>
+        <div aria-hidden="true" class="md:hidden">
+          {
+            TAGS.map((tag, index) => (
+              <span
+                data-tag
+                class="absolute grid size-6 -translate-1/2 place-items-center rounded-full bg-ink font-mono text-[0.6875rem] text-paper ring-2 ring-paper"
+                style={at(tag.x, tag.y)}
+              >
+                {index + 1}
+              </span>
+            ))
+          }
+        </div>
+      </div>
+      <ul
+        class="mt-6 grid gap-x-6 gap-y-3 px-gutter sm:grid-cols-2 md:absolute md:inset-0 md:mt-0 md:block md:px-0"
+      >
+        {
+          TAGS.map((tag, index) => (
+            <li
+              data-tag
+              class:list={[
+                "flex items-center gap-3 font-mono text-label-xs whitespace-nowrap uppercase md:absolute md:w-fit md:-translate-1/2 md:rounded-full md:px-2.5 md:py-1 md:text-[0.625rem] md:ring-1 md:ring-ink lg:px-3 lg:py-1.75 lg:text-label-xs",
+                tag.dark ? "md:bg-ink md:text-paper" : "md:bg-paper",
+              ]}
+              style={at(tag.x, tag.y)}
+            >
+              <span
+                aria-hidden="true"
+                class="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-[0.6875rem] text-paper md:hidden"
+              >
+                {index + 1}
+              </span>
+              {tag.text}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-face="left"] {
+    fill: var(--color-ink-4);
+  }
+
+  [data-face="right"] {
+    fill: var(--color-ink);
+  }
+
+  [data-face="top"] {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+  }
+
+  [data-role="stage"] [data-face="left"] {
+    fill: var(--color-citron-2);
+  }
+
+  [data-role="stage"] [data-face="right"] {
+    fill: var(--color-citron-3);
+  }
+
+  [data-role="stage"] [data-face="top"] {
+    fill: var(--color-citron);
+  }
+</style>
+
+<script>
+  import "@/sections/rooms/building.ts";
+</script>
