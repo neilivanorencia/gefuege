@@ -202,8 +202,20 @@ function demandOf(concert: Concert, random: () => number): number {
   );
 }
 
+/** Platforms in the Fugenraum, its 8 by 8 plan. */
+export const PLATFORMS = 64;
+
 /** Seats on each platform of the Fugenraum. */
 const SEATS_PER_PLATFORM = 4;
+
+/**
+ * Counts the seats a layout holds, four on every platform that is not stage.
+ * @param plan - The layout's 8 by 8 plan.
+ * @returns Seats in the layout.
+ */
+export function seatsOf(plan: LayoutGrid): number {
+  return (plan.heights.flat().length - plan.stage.length) * SEATS_PER_PLATFORM;
+}
 
 /** One platform of the seat plan. */
 interface Platform {
@@ -311,10 +323,10 @@ interface Zone {
 
 /** The Grosser Saal's fixed seating, front to back. */
 const HALL = [
-  { name: "Stalls front", where: "Rows 1 to 8", total: 168 },
-  { name: "Stalls rear", where: "Rows 9 to 20", total: 252 },
-  { name: "Balcony", where: "Side and rear balcony", total: 160 },
-  { name: "Upper balcony", where: "Rows A to D", total: 100 },
+  { name: "Stalls front", where: "Rows 1 to 8", total: 222 },
+  { name: "Stalls rear", where: "Rows 9 to 20", total: 334 },
+  { name: "Balcony", where: "Side and rear balcony", total: 212 },
+  { name: "Upper balcony", where: "Rows A to D", total: 132 },
 ] as const;
 
 /** Seats in the Grosser Saal. */
@@ -348,7 +360,7 @@ export function zonesOf(concert: Concert): Zone[] {
 }
 
 /** People the standing floor holds. */
-export const FLOOR_CAPACITY = 300;
+export const FLOOR_CAPACITY = 420;
 
 /**
  * Works out how many standing tickets an evening has left.
