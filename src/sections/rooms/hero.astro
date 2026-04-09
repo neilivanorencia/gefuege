@@ -1,0 +1,154 @@
+---
+import { getCollection } from "astro:content";
+
+import hall from "@/assets/rooms/hall.jpg";
+import Mark from "@/components/brand/mark.astro";
+import Pictogram from "@/components/brand/pictogram.astro";
+import Button from "@/components/ui/button.astro";
+import Photo from "@/components/ui/photo.astro";
+import { site } from "@/config/site";
+import { HALL_SEATS, PLATFORMS } from "@/lib/concert";
+
+const layouts = await getCollection("layouts");
+
+/** The two rooms at a glance, each with the number that sets it apart. */
+const ROOMS = [
+  {
+    key: "Room 01",
+    count: HALL_SEATS,
+    unit: "Seats",
+    name: "Grosser Saal",
+    text: "A fixed timber hall with a four-manual organ.",
+  },
+  {
+    key: "Room 02",
+    count: PLATFORMS,
+    unit: "Platforms",
+    name: "Fugenraum",
+    text: `Rebuilt into one of ${String(layouts.length)} layouts for every concert.`,
+  },
+] as const;
+---
+
+<section
+  data-rooms-hero
+  data-reveal-root
+  aria-labelledby="rooms-title"
+  class="relative flex flex-col overflow-hidden bg-citron lg:block lg:h-[min(100svh,50rem)] lg:min-h-160 lg:bg-paper [&[data-pending]_[data-reveal]]:invisible"
+>
+  <!-- Holds the copy back until hero.ts has set its starting states, and lets it show after three seconds whatever happens. -->
+  <script is:inline>
+    {
+      const section = document.currentScript?.parentElement;
+      if (
+        section &&
+        matchMedia("(prefers-reduced-motion: no-preference)").matches
+      ) {
+        section.dataset.pending = "";
+        setTimeout(() => {
+          delete section.dataset.pending;
+        }, 3000);
+      }
+    }
+  </script>
+
+  <!-- The hall runs under the navigation band on wide screens, and between the buttons and the room cards on narrow ones. -->
+  <Photo
+    src={hall}
+    alt="The Fugenraum from the back of the hall, its platforms set for a concert"
+    bleed
+    sizes="100vw"
+    loading="eager"
+    data-reveal="media"
+    class="order-3 aspect-4/3 sm:aspect-video lg:absolute lg:inset-x-0 lg:top-27.5 lg:bottom-0 lg:aspect-auto"
+  />
+
+  <!-- The citron panel the copy stands on, pinned to the bottom at a fixed height so its step always clears the copy and cards, whatever the screen's height. -->
+  <svg
+    class="absolute inset-x-0 bottom-0 z-10 hidden h-105 w-full lg:block"
+    viewBox="0 440 1440 460"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path
+      class="fill-citron"
+      d="M0 596q0-36 36-36h520q44 0 75.1-31.1l57.8-57.8q31.1-31.1 75.1-31.1h676v460H0z"
+    ></path>
+  </svg>
+
+  <!-- On narrow screens both columns dissolve into the hero's own column, so the photo can sit between the buttons and the cards. -->
+  <div
+    class="contents lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-20 lg:mx-auto lg:grid lg:max-w-page lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-end lg:gap-x-10 lg:px-gutter lg:pb-14 xl:grid-cols-[minmax(0,1fr)_32.5rem]"
+  >
+    <div class="order-1 px-gutter pt-30 md:pt-36 lg:order-0 lg:p-0">
+      <p data-reveal="build" class="font-mono text-label uppercase">
+        The rooms • {site.address.street}
+      </p>
+      <h1
+        id="rooms-title"
+        data-reveal="lines"
+        class="mt-4 text-display-lg font-medium"
+      >
+        <span class="lg:block">Two rooms.</span>
+        <span class="lg:block"
+          ><span class="mr-[0.15em] accent">One</span> warehouse.</span
+        >
+      </h1>
+    </div>
+
+    <div class="contents lg:mb-6 lg:flex lg:flex-col lg:gap-6">
+      <ul
+        class="order-4 grid grid-cols-2 gap-3 px-gutter py-8 md:gap-4 md:py-10 lg:order-0 lg:p-0"
+      >
+        {
+          ROOMS.map((room, index) => (
+            <li
+              data-reveal="build"
+              class="flex flex-col justify-between gap-5 rounded-photo bg-paper p-4 md:p-5 lg:h-52 lg:gap-0"
+            >
+              <div class="flex h-10 items-center justify-between md:h-14">
+                <span class="font-mono text-label-xs text-muted uppercase">
+                  {room.key}
+                </span>
+                {index === 0 ? (
+                  <Pictogram name="seat" class="size-8 md:size-10" />
+                ) : (
+                  <Mark data-hero-mark code="L07" class="size-10 md:size-14" />
+                )}
+              </div>
+              <p class="flex flex-wrap items-end gap-x-2 gap-y-1">
+                <span class="text-[2.5rem] leading-[0.95] font-light tracking-[-0.047em] md:text-[3.5rem]">
+                  {room.count}
+                </span>
+                <span class="mb-1 font-mono text-label-xs uppercase md:mb-1.5">
+                  {room.unit}
+                </span>
+              </p>
+              <div class="flex flex-col gap-1.5">
+                <h2 class="text-[1.125rem] leading-tight font-medium tracking-[-0.02em] md:text-title-md lg:text-[1.375rem] lg:leading-none">
+                  {room.name}
+                </h2>
+                <p class="text-[0.8125rem] leading-[1.4] text-muted md:text-body-sm lg:text-[0.875rem] lg:leading-[1.4]">
+                  {room.text}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <div
+        data-reveal="build"
+        class="order-2 flex flex-wrap gap-3 px-gutter pt-8 pb-10 lg:order-0 lg:p-0"
+      >
+        <Button href="/programme">See what's on</Button>
+        <Button href={site.hire} tone="secondary" icon="mail">
+          Hire a room
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/rooms/hero.ts";
+</script>
