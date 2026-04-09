@@ -18,6 +18,8 @@ export const site = {
     "https://www.google.com/maps/search/?api=1&query=Klybeckquai%2C%20Basel",
   /** The contact address, which the footer shows and links with `mailto:`. */
   email: "contact@gefuege.ch",
+  /** A message to the contact address about hiring a room, which the Rooms page links from both of its hire buttons. */
+  hire: "mailto:contact@gefuege.ch?subject=Hiring%20a%20room",
   /** The box office hours, printed as plain text. */
   boxOffice: "Box office from 12:00",
   /** The social profiles the footer links to, each with the icon it shows. */
