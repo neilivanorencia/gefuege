@@ -1,0 +1,362 @@
+---
+import { getCollection } from "astro:content";
+
+import Pictogram from "@/components/brand/pictogram.astro";
+import Button from "@/components/ui/button.astro";
+import Icon from "@/components/ui/icon.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { timingsOf, type EveningKind } from "@/lib/concert";
+import { dateParts, priceRange } from "@/lib/format";
+import type { PictogramName } from "@/lib/pictograms";
+import type { Concert } from "@/lib/programme";
+import { builtDay } from "@/lib/season";
+
+/** The props of the closing section: the evening hour by hour, and what else is on that month. */
+interface Props {
+  concert: Concert;
+  kind: EveningKind;
+}
+
+const { concert, kind } = Astro.props;
+const timings = timingsOf(concert);
+const { date, room, layout } = concert.data;
+const tonight = dateParts(date);
+const stamp = date.toISOString();
+const interval = timings.slots.find((slot) => !slot.work);
+// A Late has no lineup section, so the citron panel steps up straight from the ink of the ticket section.
+const behind = kind === "late" ? "bg-ink" : "bg-paper";
+
+/** One stop in the evening's timetable. */
+interface Step {
+  time: string;
+  title: string;
+  text: string;
+  icon: PictogramName;
+  /** Where in the building it happens, set like a platform on a departure board. */
+  where: string;
+}
+
+const steps: Step[] = [
+  kind !== "probe" && {
+    time: timings.bar,
+    title: "Bar opens",
+    text: "Coffee, wine and the Klybeck lemonade, on the terrace above the Rhine when it is warm enough.",
+    icon: "bar",
+    where: "Terrace",
+  },
+  {
+    time: timings.doors,
+    title: kind === "probe" ? "Doors open" : "Doors",
+    text:
+      room === "Grosser Saal"
+        ? "The hall opens. Your seat is on your ticket, row and number."
+        : kind === "late" || kind === "probe"
+          ? "Walk in and find a spot on the floor. The platforms are already set."
+          : `The ${room} opens, already built into tonight's layout. Your platform code is on your ticket.`,
+    icon: "layout",
+    where: room,
+  },
+  {
+    time: timings.start,
+    title:
+      kind === "late"
+        ? "First set"
+        : kind === "probe"
+          ? "Rehearsal starts"
+          : "First note",
+    text:
+      kind === "family"
+        ? "Children can sit on the cushions at the front. Nobody minds a question out loud."
+        : "Latecomers wait for the first break, so the room stays still.",
+    icon: "time",
+    where: layout ? `Layout ${layout.slice(1)}` : "In the hall",
+  },
+  interval && {
+    time: interval.start,
+    title: "Interval",
+    text: `${String(interval.minutes)} minutes. Order your drink before the concert and it waits for you at the bar.`,
+    icon: "ticket",
+    where: "Bar",
+  },
+  {
+    time: timings.end,
+    title: kind === "probe" ? "Rehearsal ends" : "Last note",
+    text: "Tram 8 to the centre stops outside every six minutes until after midnight, and the Klingental ferry runs until dusk.",
+    icon: "tram",
+    where: "Tram 8",
+  },
+  {
+    time: "Any time",
+    title: "Step-free",
+    text: "A lift to every level, wheelchair places on request, and induction loops in both rooms.",
+    icon: "access",
+    where: "Every level",
+  },
+].filter((step): step is Step => step !== false && step !== undefined);
+
+// The timed stops run along the line, and step-free access, which holds all evening, sits under it.
+const stops = steps.filter((step) => step.icon !== "access");
+const access = steps.find((step) => step.icon === "access");
+
+/** The heading for each kind of evening, its last words in the accent. */
+const HEADINGS: Record<EveningKind, [string, string]> = {
+  ensemble: ["The evening,", "hour by hour."],
+  guests: ["The evening,", "hour by hour."],
+  late: ["The night,", "set by set."],
+  probe: ["Before you", "drop in."],
+  family: ["The morning,", "step by step."],
+};
+const [plain, accent] = HEADINGS[kind];
+
+// Two other evenings of the same month, the nearest first.
+const all = await getCollection("concerts");
+const others = all
+  .filter(
+    (other) =>
+      other.id !== concert.id && other.data.month === concert.data.month,
+  )
+  .toSorted(
+    (a, b) =>
+      Math.abs(a.data.date.getTime() - date.getTime()) -
+      Math.abs(b.data.date.getTime() - date.getTime()),
+  )
+  .slice(0, 2)
+  .toSorted((a, b) => a.data.date.getTime() - b.data.date.getTime());
+---
+
+<section data-before data-reveal-root aria-labelledby="before-title">
+  <SectionEdge shape="drop-right" class={`${behind} text-citron`} />
+  <div class="bg-citron">
+    <div class="mx-auto max-w-page px-gutter pt-10 pb-20 lg:pt-12 lg:pb-24">
+      <p data-reveal="build" class="font-mono text-label uppercase">
+        On the night
+      </p>
+      <h2
+        id="before-title"
+        data-reveal="lines"
+        class="mt-6 text-display-md font-medium"
+      >
+        {plain}
+        <span class="accent">{accent}</span>
+      </h2>
+
+      <!-- The evening as a departure board: each time flips into place like a station sign as the board scrolls in. -->
+      <figure
+        data-board
+        data-reveal-root
+        class="mt-12 overflow-hidden rounded-panel bg-ink text-paper lg:mt-16"
+      >
+        <figcaption
+          class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-ink-3 px-5 py-4 font-mono text-label-xs uppercase lg:px-8 lg:py-5"
+        >
+          <span class="flex items-center gap-3 text-citron">
+            <span
+              class="size-2 rounded-full bg-citron motion-safe:animate-pulse"
+              aria-hidden="true"></span>
+            <span>
+              {room} •{" "}
+              <span data-date={stamp} data-date-format="weekday"
+                >{tonight.weekday}</span
+              >{" "}
+              <span data-date={stamp} data-date-format="day">{tonight.day}</span
+              >{" "}
+              <span data-date={stamp} data-date-format="month"
+                >{tonight.month}</span
+              >
+            </span>
+          </span>
+          <span data-clock-wrap hidden class="text-mist">
+            Basel now <span data-clock class="text-paper tabular-nums"></span>
+          </span>
+        </figcaption>
+        <div
+          aria-hidden="true"
+          class="hidden grid-cols-[8.5rem_2.75rem_minmax(0,14rem)_minmax(0,1fr)_9rem] gap-x-8 px-8 pt-5 pb-2 font-mono text-label-xs text-mist uppercase lg:grid"
+        >
+          <span>Time</span>
+          <span class="col-span-2">What</span>
+          <span>Good to know</span>
+          <span class="text-right">Where</span>
+        </div>
+        <ol>
+          {
+            stops.map((step) => {
+              const lead = step.icon === "time";
+              return (
+                <li
+                  data-row
+                  class:list={[
+                    "grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 border-t border-ink-3 px-5 py-4.5 md:grid-cols-[8rem_2.75rem_minmax(0,1fr)_auto] md:items-start md:gap-x-6 md:gap-y-1 md:px-8 md:py-5 lg:grid-cols-[8.5rem_2.75rem_minmax(0,14rem)_minmax(0,1fr)_9rem] lg:items-center lg:gap-x-8",
+                    lead && "bg-ink-2",
+                  ]}
+                >
+                  <span class="col-start-2 row-start-1 flex items-center gap-1 font-mono text-title-sm md:col-span-1 md:col-start-1 md:row-span-2 md:text-title-md lg:row-span-1">
+                    <span class="sr-only">{step.time}</span>
+                    {step.time.split(/(?=.)/u).map((char) =>
+                      char === ":" ? (
+                        <span
+                          aria-hidden="true"
+                          class="w-[0.4em] text-center text-mist"
+                        >
+                          :
+                        </span>
+                      ) : (
+                        <span
+                          aria-hidden="true"
+                          class:list={[
+                            "relative grid h-[1.5em] w-[1.1em] place-items-center overflow-hidden rounded-[0.2em] perspective-[12em] after:absolute after:inset-x-0 after:top-1/2 after:h-px",
+                            lead
+                              ? "bg-vermilion after:bg-ink/35"
+                              : "bg-ink-3 after:bg-ink",
+                          ]}
+                        >
+                          <span data-flap class="block leading-none">
+                            {char}
+                          </span>
+                        </span>
+                      ),
+                    )}
+                  </span>
+                  <span
+                    class:list={[
+                      "col-start-3 row-start-1 flex items-center gap-2 justify-self-end rounded-full px-3 py-1.5 font-mono text-label-xs whitespace-nowrap uppercase md:col-start-4 lg:col-start-5",
+                      lead
+                        ? "bg-vermilion text-paper"
+                        : "text-mist ring-1 ring-ink-4 ring-inset",
+                    ]}
+                  >
+                    {lead && (
+                      <span
+                        class="size-1.5 rounded-full bg-paper motion-safe:animate-pulse"
+                        aria-hidden="true"
+                      />
+                    )}
+                    {step.where}
+                  </span>
+                  <span
+                    class:list={[
+                      "col-start-1 row-start-1 grid size-9 place-items-center rounded-full md:col-start-2 md:row-span-2 md:size-11 md:self-start lg:row-span-1 lg:self-center",
+                      lead
+                        ? "bg-vermilion text-paper [--picto-cut:var(--color-vermilion)]"
+                        : "bg-ink-3 text-citron [--picto-cut:var(--color-ink-3)]",
+                    ]}
+                  >
+                    <Pictogram name={step.icon} class="size-4.5 md:size-5.5" />
+                  </span>
+                  <span
+                    data-row-text
+                    class="col-span-3 col-start-1 row-start-2 mt-2.5 text-title-sm font-medium md:col-span-1 md:col-start-3 md:row-start-1 md:mt-0 md:pt-2 lg:pt-0"
+                  >
+                    {step.title}
+                  </span>
+                  <span
+                    data-row-text
+                    class="col-span-3 col-start-1 row-start-3 max-w-120 text-body-sm text-mist md:col-span-1 md:col-start-3 md:row-start-2 lg:col-start-4 lg:row-start-1"
+                  >
+                    {step.text}
+                  </span>
+                </li>
+              );
+            })
+          }
+        </ol>
+        {
+          access && (
+            <p class="flex items-start gap-4 border-t border-ink-3 px-5 py-5 [--picto-cut:var(--color-ink)] lg:items-center lg:px-8">
+              <Pictogram
+                name={access.icon}
+                class="size-7 shrink-0 text-citron"
+              />
+              <span class="flex flex-col gap-x-4 lg:flex-row lg:items-baseline">
+                <span class="text-title-sm font-medium text-citron">
+                  {access.title}
+                </span>
+                <span class="text-body-sm text-mist">{access.text}</span>
+              </span>
+            </p>
+          )
+        }
+      </figure>
+
+      {
+        others.length > 0 && (
+          <div class="mt-16 lg:mt-20" data-also data-reveal-root>
+            <div class="flex flex-wrap items-end justify-between gap-6">
+              <h3 data-reveal="lines" class="text-heading-md font-medium">
+                Also in{" "}
+                <span
+                  class="accent"
+                  data-date={date.toISOString()}
+                  data-date-format="month"
+                >
+                  {builtDay(date, "month")}
+                </span>
+              </h3>
+              <div data-reveal="build">
+                <Button href="/programme">See the full programme</Button>
+              </div>
+            </div>
+            <ul class="mt-8 grid gap-4 md:grid-cols-2">
+              {others.map((other) => {
+                const parts = dateParts(other.data.date);
+                const iso = other.data.date.toISOString();
+                return (
+                  <li data-reveal="build" class="min-w-0">
+                    <a
+                      href={`/programme/${other.id}`}
+                      class="group/other flex h-full items-center gap-4 rounded-card bg-paper p-4 hover:-translate-y-0.5 motion-safe:transition-transform motion-safe:duration-500 md:gap-6 md:p-5 lg:p-6"
+                    >
+                      <span class="flex w-12 shrink-0 flex-col items-center rounded-tile bg-ink py-2 text-paper md:w-16 md:py-3">
+                        <span
+                          class="font-mono text-label-xs uppercase"
+                          data-date={iso}
+                          data-date-format="weekday"
+                        >
+                          {parts.weekday}
+                        </span>
+                        <span
+                          class="text-title-lg font-light md:text-heading-sm"
+                          data-date={iso}
+                          data-date-format="day"
+                        >
+                          {parts.day}
+                        </span>
+                      </span>
+                      <span class="flex min-w-0 grow flex-col gap-1">
+                        <span class="font-mono text-label-xs text-muted uppercase">
+                          {parts.time} • {other.data.room}
+                          {other.data.layout && ` • ${other.data.layout}`}
+                        </span>
+                        <span class="truncate text-title-sm font-medium md:text-title-md">
+                          {other.data.title}
+                        </span>
+                        <span class="text-body-sm text-muted">
+                          {other.data.price.from === 0
+                            ? "Free"
+                            : priceRange(
+                                other.data.price.from,
+                                other.data.price.to,
+                              )}
+                        </span>
+                      </span>
+                      <span class="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-citron group-hover/other:rotate-45 motion-safe:transition-transform motion-safe:duration-700 md:size-10">
+                        <Icon
+                          name="arrow-up-right"
+                          class="size-4 md:size-4.5"
+                        />
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/concert/before.ts";
+</script>
