@@ -5,7 +5,7 @@ import { Image } from "astro:assets";
 
 import PhotoWash from "@/components/ui/photo-wash.astro";
 
-/** The notched photo outlines from the design, each in its own design-size viewBox. */
+/** The notched photo outlines, each in its own viewBox at the size it was drawn. */
 const SHAPES = {
   room: {
     width: 420,
@@ -21,6 +21,11 @@ const SHAPES = {
     width: 600,
     height: 750,
     path: "M0 24q0-24 24-24h552q24 0 24 24v702q0 24-24 24h-206q-40 0-53.2-37.8l-43.6-124.4q-13.2-37.8-53.2-37.8h-196q-24 0-24-24z",
+  },
+  saal: {
+    width: 840,
+    height: 600,
+    path: "M0 24q0-24 24-24h792q24 0 24 24v422q0 24-24 24h-136q-40 0-56.8 36.3l-26.4 57.4q-16.8 36.3-56.8 36.3h-516q-24 0-24-24z",
   },
   probe: {
     width: 500,
