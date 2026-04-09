@@ -1,0 +1,109 @@
+---
+import hallStage from "@/assets/rooms/hall-stage.jpg";
+import Photo from "@/components/ui/photo.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { HALL_SEATS } from "@/lib/concert";
+
+/** The hall's facts, listed beside the photo. */
+const SPECS = [
+  { key: "Stage", value: "18 × 12 m" },
+  { key: "Sound", value: "2.1 s of reverb, full" },
+  { key: "Organ", value: "Four manuals" },
+  { key: "Best for", value: "Orchestra, organ, choir" },
+] as const;
+---
+
+<section
+  data-saal
+  data-reveal-root
+  aria-labelledby="saal-title"
+  class="bg-paper"
+>
+  <SectionEdge shape="slope-right" class="text-stone" />
+  <div class="bg-stone">
+    <div
+      class="mx-auto max-w-page px-gutter pt-8 pb-16 md:pt-6 md:pb-20 lg:pt-0 lg:pb-17.5"
+    >
+      <p data-reveal="build" class="font-mono text-label uppercase">
+        01 — Grosser Saal
+      </p>
+      <h2
+        id="saal-title"
+        data-reveal="lines"
+        class="mt-4 text-display-lg font-medium"
+      >
+        Wood on <span class="accent">every</span> wall.
+      </h2>
+
+      <div
+        class="mt-8 grid gap-x-15 gap-y-8 md:mt-10 md:gap-y-10 lg:mt-9 lg:grid-cols-[minmax(0,52.5rem)_minmax(0,23.75rem)] lg:justify-between"
+      >
+        <!-- The photo is notched at its lower right around the seat count. -->
+        <div class="@container relative aspect-840/600 w-full">
+          <div class="absolute inset-0">
+            <Photo
+              src={hallStage}
+              alt="The Grosser Saal from the stalls, its spruce panels and the organ at the back"
+              shape="saal"
+              sizes="(min-width: 64rem) 840px, 100vw"
+              data-reveal="media"
+              class="size-full"
+            />
+          </div>
+          <div data-reveal="build" class="absolute inset-0">
+            <svg
+              viewBox="0 0 840 600"
+              class="absolute inset-0 size-full"
+              aria-hidden="true"
+            >
+              <path
+                class="fill-ink"
+                d="M631.7 507.1q13.4-29.1 45.4-29.1h138.9q24 0 24 24v74q0 24-24 24h-195.2q-32 0-18.6-29.1z"
+              ></path>
+            </svg>
+            <p
+              class="absolute top-[81.5%] left-[79.5%] flex flex-col gap-[1cqw]"
+            >
+              <span
+                class="text-[6.9cqw] leading-none font-light tracking-[-0.041em] text-paper"
+                >{HALL_SEATS}</span
+              >
+              <span
+                class="font-mono text-[min(1.31cqw,0.6875rem)] tracking-[0.07em] whitespace-nowrap text-citron uppercase max-sm:hidden"
+                >Seats • fixed • organ</span
+              >
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="grid gap-x-10 gap-y-8 md:grid-cols-2 md:items-center lg:block lg:pt-1.5"
+        >
+          <p data-reveal="build" class="text-body-lg">
+            The classic room. Spruce panels, a raked floor and an organ at the
+            back. Orchestras, choirs and the big Saturday concerts play here.
+          </p>
+          <dl class="lg:mt-21">
+            {
+              SPECS.map((spec) => (
+                <div
+                  data-reveal="build"
+                  class="flex items-baseline justify-between gap-6 border-t border-ink py-3.5"
+                >
+                  <dt class="font-mono text-label-sm text-muted uppercase">
+                    {spec.key}
+                  </dt>
+                  <dd class="text-right text-body font-medium">{spec.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/rooms/grosser-saal.ts";
+</script>
