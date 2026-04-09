@@ -1,0 +1,68 @@
+---
+import { getCollection, render } from "astro:content";
+
+import Base from "@/layouts/base.astro";
+import { kindOf } from "@/lib/concert";
+import type { Concert } from "@/lib/programme";
+import Before from "@/sections/concert/before.astro";
+import Floor from "@/sections/concert/floor.astro";
+import Hall from "@/sections/concert/hall.astro";
+import Hero from "@/sections/concert/hero.astro";
+import Players from "@/sections/concert/players.astro";
+import RunningOrder from "@/sections/concert/running-order.astro";
+import Seats from "@/sections/concert/seats.astro";
+import Visiting from "@/sections/concert/visiting.astro";
+
+/**
+ * Builds one page per evening of the season, at the link every programme row already points to.
+ * @returns A path for each concert, carrying the concert itself.
+ */
+export async function getStaticPaths() {
+  const concerts = await getCollection("concerts");
+  return concerts.map((concert) => ({
+    params: { slug: concert.id },
+    props: { concert },
+  }));
+}
+
+/** The props of a concert page. */
+interface Props {
+  concert: Concert;
+}
+
+const { concert } = Astro.props;
+const kind = kindOf(concert);
+const layouts = await getCollection("layouts");
+const layout = layouts.find((entry) => entry.data.code === concert.data.layout);
+const { Content } = await render(concert);
+const standing = kind === "late" || kind === "probe";
+---
+
+<!-- The evening at a glance, its running order and note, the tickets in whatever form the room sells them, who plays, and the night hour by hour. -->
+<Base
+  title={concert.data.title}
+  description={concert.data.summary}
+  dark={kind === "late"}
+>
+  <Hero concert={concert} kind={kind} layout={layout} />
+  <RunningOrder concert={concert} kind={kind}>
+    <Content />
+  </RunningOrder>
+  {
+    standing && layout ? (
+      <Floor concert={concert} free={kind === "probe"} layout={layout} />
+    ) : layout ? (
+      <Seats concert={concert} family={kind === "family"} layout={layout} />
+    ) : (
+      <Hall concert={concert} />
+    )
+  }
+  {
+    kind === "guests" ? (
+      <Visiting concert={concert} />
+    ) : (
+      kind !== "late" && <Players concert={concert} kind={kind} />
+    )
+  }
+  <Before concert={concert} kind={kind} />
+</Base>
