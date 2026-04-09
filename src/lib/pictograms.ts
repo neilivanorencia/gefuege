@@ -11,6 +11,7 @@ interface Shape {
 /** Every house pictogram. */
 export type PictogramName =
   | "layout"
+  | "seat"
   | "probe"
   | "electronics"
   | "ticket"
@@ -20,8 +21,14 @@ export type PictogramName =
   | "access"
   | "time";
 
-/** The house pictograms from the Home design, drawn on a 48 unit grid. */
+/** The house pictograms, drawn on a 48 unit grid. */
 export const PICTOGRAMS: Record<PictogramName, readonly Shape[]> = {
+  // A seat from the front, for the Grosser Saal's fixed seating.
+  seat: [
+    {
+      d: "M14 11q0-5 5-5h10q5 0 5 5v11q0 5-5 5h-10q-5 0-5-5zM10 31q0-3 3-3h22q3 0 3 3v1q0 3-3 3h-22q-3 0-3-3zM7 22.5q0-2.5 2.5-2.5q2.5 0 2.5 2.5v12q0 2.5-2.5 2.5q-2.5 0-2.5-2.5zM36 22.5q0-2.5 2.5-2.5q2.5 0 2.5 2.5v12q0 2.5-2.5 2.5q-2.5 0-2.5-2.5zM21.5 35h5v7h-5zM14 42.7q0-1.7 1.7-1.7h16.6q1.7 0 1.7 1.7v.1q0 1.7-1.7 1.7h-16.6q-1.7 0-1.7-1.7z",
+    },
+  ],
   layout: [
     {
       d: "M7 10q0-3 3-3h9q3 0 3 3v9q0 3-3 3h-9q-3 0-3-3zM26 10q0-3 3-3h9q3 0 3 3v9q0 3-3 3h-9q-3 0-3-3zM7 29q0-3 3-3h9q3 0 3 3v9q0 3-3 3h-9q-3 0-3-3z",
