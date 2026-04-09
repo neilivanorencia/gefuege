@@ -39,14 +39,28 @@ const platforms = platformsOf(plan, PLAN_PROJECTION).map((platform) => {
 const label = `Next • ${layout.data.code} ${layout.data.name}`;
 ---
 
-<!-- Decides before anything paints: the loader plays on every full page load, never for reduced motion or a deep link. -->
+<!-- Decides before anything paints: the loader plays on the first page load of a tab, never again in that tab, for reduced motion or for a deep link. -->
 <script is:inline>
   const root = document.documentElement;
+  const loaderKey = "gefuege:loader";
+  let loaderPlayed = false;
+  try {
+    loaderPlayed = sessionStorage.getItem(loaderKey) === "played";
+  } catch {
+    // Storage can be blocked, and then the loader plays as it would in a new tab.
+  }
   if (
+    !loaderPlayed &&
     !location.hash &&
     matchMedia("(prefers-reduced-motion: no-preference)").matches
   ) {
     root.dataset.loader = "on";
+    // Remembered as it starts, so a reload while it plays goes straight to the page.
+    try {
+      sessionStorage.setItem(loaderKey, "played");
+    } catch {
+      // Without storage the loader simply plays again next time.
+    }
     // A reload starts at the top, so the loader always hands over to the first screen.
     history.scrollRestoration = "manual";
     // A safety net: if the loader script never runs, the page still shows.
