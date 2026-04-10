@@ -1,0 +1,20 @@
+---
+import Base from "@/layouts/base.astro";
+import Building from "@/sections/rooms/building.astro";
+import Foyer from "@/sections/rooms/foyer.astro";
+import Fugenraum from "@/sections/rooms/fugenraum.astro";
+import GrosserSaal from "@/sections/rooms/grosser-saal.astro";
+import Hero from "@/sections/rooms/hero.astro";
+---
+
+<!-- The two rooms side by side, the warehouse that holds them, then each room and the foyer in turn. -->
+<Base
+  title="The Rooms"
+  description="Gefüge's two rooms on the Klybeckquai: the Grosser Saal, a fixed timber hall with an organ, and the Fugenraum, 64 platforms rebuilt for every concert."
+>
+  <Hero />
+  <Building />
+  <GrosserSaal />
+  <Fugenraum />
+  <Foyer />
+</Base>
