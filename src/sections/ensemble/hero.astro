@@ -1,0 +1,114 @@
+---
+import { getCollection } from "astro:content";
+
+import soloist from "@/assets/ensemble/soloist.jpg";
+import Photo from "@/components/ui/photo.astro";
+import { commissions } from "@/lib/ensemble";
+
+const players = await getCollection("ensemble");
+const concerts = await getCollection("concerts");
+const works = await commissions();
+
+/** The ensemble in three numbers, each counted from the content so the hero never disagrees with the pages it sums up. */
+const STATS = [
+  { count: players.length, label: "Players" },
+  { count: works.length, label: "New works a season" },
+  { count: concerts.length, label: "Evenings" },
+] as const;
+---
+
+<section
+  data-ensemble-hero
+  data-reveal-root
+  aria-labelledby="ensemble-title"
+  class="flex flex-col bg-paper pt-22 text-paper lg:h-[min(100svh,50rem)] lg:min-h-160 lg:pt-27.5 [&[data-pending]_[data-reveal]]:invisible"
+>
+  <!-- Holds the copy back until hero.ts has set its starting states, and lets it show after three seconds whatever happens. -->
+  <script is:inline>
+    {
+      const section = document.currentScript?.parentElement;
+      if (
+        section &&
+        matchMedia("(prefers-reduced-motion: no-preference)").matches
+      ) {
+        section.dataset.pending = "";
+        setTimeout(() => {
+          delete section.dataset.pending;
+        }, 3000);
+      }
+    }
+  </script>
+
+  <!-- The navigation keeps its own paper band, and the ink starts under it. -->
+  <div class="relative flex flex-1 flex-col overflow-hidden bg-ink">
+    <!-- On wide screens the photo fills the right of the panel, its top left corner held back by the ink column, and on narrow ones it closes the hero edge to edge. -->
+    <Photo
+      src={soloist}
+      alt="A violinist of Ensemble Gefüge playing standing, the cellos and basses seated around her"
+      shape="ensemble"
+      bleed
+      sizes="(min-width: 64rem) 52vw, 100vw"
+      loading="eager"
+      data-reveal="media"
+      class="order-3 aspect-4/3 max-lg:[clip-path:none]! sm:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:left-[48.6%] lg:aspect-auto"
+      imageClass="object-[60%_50%]"
+    />
+
+    <!-- The copy column runs from the top of the panel to the stats, which sit on the hero's floor on wide screens. -->
+    <div
+      class="contents lg:relative lg:z-10 lg:mx-auto lg:flex lg:w-full lg:max-w-page lg:flex-1 lg:flex-col lg:justify-between lg:px-gutter lg:pt-14 lg:pb-14"
+    >
+      <div class="order-1 px-gutter pt-10 md:pt-14 lg:max-w-136 lg:p-0">
+        <p
+          data-reveal="build"
+          class="font-mono text-label text-citron uppercase"
+        >
+          Resident ensemble • Since 2025
+        </p>
+        <h1
+          id="ensemble-title"
+          data-reveal="lines"
+          class="mt-6 text-display-xl font-medium md:max-lg:text-[9.5vw]"
+        >
+          <span class="block md:max-lg:inline">Ensemble</span>
+          <span class="block accent text-citron md:max-lg:inline">Gefüge.</span>
+        </h1>
+        <p
+          data-reveal="build"
+          class="mt-6 text-lede text-pretty text-paper/80 lg:max-w-110 xl:max-w-130"
+        >
+          Twelve players who live with the room. They commission new music,
+          rehearse it with the doors open, and play it first, here.
+        </p>
+      </div>
+
+      <!-- On phones each number gets a line of its own, and from there up the three stand side by side. -->
+      <dl
+        class="order-2 grid px-gutter pt-10 pb-12 sm:grid-cols-3 sm:gap-4 sm:pt-12 md:gap-6 md:pt-14 md:pb-16 lg:max-w-105 lg:grid-cols-[1fr_auto_1fr] lg:p-0 xl:max-w-130 xl:grid-cols-3"
+      >
+        {
+          STATS.map((stat) => (
+            <div
+              data-reveal="build"
+              class="flex items-center justify-between gap-6 border-t border-ink-4 py-3.5 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-3 sm:pt-4 sm:pb-0 md:pt-5"
+            >
+              <dt class="font-mono text-label whitespace-nowrap text-mist uppercase sm:text-label-xs">
+                {stat.label}
+              </dt>
+              <dd
+                data-count
+                class="text-[2.75rem] leading-none font-light tracking-[-0.047em] tabular-nums md:text-[3.5rem]"
+              >
+                {stat.count}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/ensemble/hero.ts";
+</script>
