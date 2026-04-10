@@ -28,9 +28,9 @@ const { dark = false } = Astro.props;
         <Mark code="L07" class="size-10 md:size-14" />
         <Wordmark class="text-[1.375rem] md:text-title-lg" />
       </a>
-      <!-- The clock shows Basel time, which the script below ticks. -->
+      <!-- The clock shows Basel time, which the script below ticks, and makes way for the links on screens too narrow for both. -->
       <p
-        class="hidden items-center gap-2.5 font-mono text-label uppercase md:flex"
+        class="hidden items-center gap-2.5 font-mono text-label whitespace-nowrap uppercase md:flex lg:hidden xl:flex"
       >
         <span class="size-1.75 rounded-full bg-vermilion" aria-hidden="true"
         ></span>
