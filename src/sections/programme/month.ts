@@ -3,9 +3,12 @@ import {
   BUILD,
   buildEach,
   BUILT_PROPS,
+  drawRule,
   raise,
+  setUp,
   strike,
   SUNK,
+  wave,
 } from "@/lib/build";
 import { Flip, gsap, ScrollTrigger } from "@/lib/gsap";
 import { withMotion } from "@/lib/reduced-motion";
@@ -18,24 +21,11 @@ const section = document.querySelector<HTMLElement>("[data-months]");
 const LEAVE_STEP = 0.05;
 
 /**
- * Sends a wave through a row's layout mark, the platforms lifting from the centre out.
+ * Sends a wave through a row's layout mark.
  * @param event - The pointer entering the row.
  */
 function lift(event: PointerEvent) {
-  const platforms = (event.currentTarget as HTMLElement).querySelectorAll(
-    "[data-platform]",
-  );
-  gsap.fromTo(
-    platforms,
-    { y: 0 },
-    {
-      keyframes: { y: [0, -12, 0] },
-      duration: 0.7,
-      ease: "power2.inOut",
-      stagger: { each: 0.05, from: "center" },
-      overwrite: true,
-    },
-  );
+  wave(event.currentTarget as HTMLElement);
 }
 
 /**
@@ -51,24 +41,6 @@ function buildRow(row: HTMLElement): gsap.core.Timeline {
     { scaleX: 1, duration: BUILD.duration, ease: "power4.out" },
   );
   return addBuild(timeline, row.querySelectorAll("[data-cell]"), 0.1);
-}
-
-/**
- * Makes the draw of a list's closing rule, the same sweep from the left as each row's own rule.
- * @param end - The closing rule.
- * @returns A paused timeline.
- */
-function drawEnd(end: HTMLElement): gsap.core.Timeline {
-  return gsap.timeline({ paused: true }).fromTo(
-    end,
-    { scaleX: 0, transformOrigin: "0% 50%" },
-    {
-      scaleX: 1,
-      duration: BUILD.duration,
-      ease: "power4.out",
-      clearProps: "transform",
-    },
-  );
 }
 
 /**
@@ -356,7 +328,8 @@ if (section) {
     const seen = entering.filter((row) => onScreen(row));
     for (const row of entering) {
       // A row is raised whole, so its own cells are finished first and it never builds twice.
-      builds.get(row)?.progress(1);
+      const build = builds.get(row);
+      if (build) setUp(row, build.progress(1), true);
       if (!seen.includes(row)) gsap.set(row, { clearProps: BUILT_PROPS });
     }
     if (seen.length > 0) {
@@ -426,7 +399,7 @@ if (section) {
         // The list's closing rule draws after the last row, and the button to the next month rises under it, each on its own line so neither is left standing when the rows above have gone.
         buildEach(
           gsap.utils.toArray<HTMLElement>("[data-list-end]", panel),
-          drawEnd,
+          drawRule,
         );
         buildEach(
           gsap.utils
