@@ -1,0 +1,115 @@
+---
+import { getCollection } from "astro:content";
+
+import Pictogram from "@/components/brand/pictogram.astro";
+import Photo from "@/components/ui/photo.astro";
+import { spell } from "@/lib/ensemble";
+import type { PictogramName } from "@/lib/pictograms";
+
+/** The pictogram for each instrument family, where an instrument left out here simply shows none. */
+const FAMILY: Record<string, PictogramName> = {
+  Flute: "winds",
+  Oboe: "winds",
+  Clarinet: "winds",
+  Bassoon: "winds",
+  Violin: "strings",
+  Viola: "strings",
+  Cello: "strings",
+  "Double bass": "strings",
+};
+
+const entries = await getCollection("ensemble");
+/** The players in seating order, the same order the home page's fan sets them in. */
+const players = entries.toSorted((a, b) => a.data.order - b.data.order);
+
+// How many play each instrument, most first and otherwise in seating order, for the line beside the heading.
+const counts = new Map<string, number>();
+for (const { data } of players) {
+  counts.set(data.instrument, (counts.get(data.instrument) ?? 0) + 1);
+}
+const groups = [...counts].toSorted((a, b) => b[1] - a[1]);
+const named = groups.map(([instrument, count]) => {
+  const name = instrument.toLowerCase();
+  if (count === 1) return `${/^[aeiou]/.test(name) ? "an" : "a"} ${name}`;
+  return `${spell(count)} ${name}${name.endsWith("s") ? "es" : "s"}`;
+});
+const last = named.pop();
+const lineup =
+  named.length > 0 ? `${named.join(", ")} and ${last ?? ""}` : (last ?? "");
+const sentence = `${lineup.charAt(0).toUpperCase()}${lineup.slice(1)}.`;
+---
+
+<section data-players aria-labelledby="players-title" class="bg-paper">
+  <div class="mx-auto max-w-page px-gutter py-20 md:py-24 lg:pt-22 lg:pb-30">
+    <div
+      data-players-head
+      data-reveal-root
+      class="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_28.75rem]"
+    >
+      <div>
+        <p data-reveal="build" class="font-mono text-label uppercase">
+          The players
+        </p>
+        <h2
+          id="players-title"
+          data-reveal="lines"
+          class="mt-6 text-display-lg font-medium"
+        >
+          {spell(players.length).replace(/^./, (first) => first.toUpperCase())}
+          <span class="accent">players.</span>
+        </h2>
+      </div>
+      <p
+        data-reveal="build"
+        class="text-body-lg text-pretty text-muted lg:mt-11"
+      >
+        {sentence} Every season each player <span class="whitespace-nowrap"
+          >co-commissions</span
+        > one new piece.
+      </p>
+    </div>
+
+    <ul
+      class="mt-12 grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 md:mt-14 md:grid-cols-3 md:gap-x-5 md:gap-y-10 lg:mt-16 lg:grid-cols-4 lg:gap-y-12"
+    >
+      {
+        players.map(({ data }) => {
+          const family = FAMILY[data.instrument];
+          return (
+            <li data-player-card class="group/player">
+              <Photo
+                src={data.portrait}
+                sizes="(min-width: 90rem) 305px, (min-width: 64rem) 22vw, (min-width: 48rem) 30vw, 46vw"
+                data-player-photo
+                class="aspect-61/60 w-full **:data-photo-wash:group-hover/player:opacity-0 motion-safe:**:data-photo-wash:transition-opacity motion-safe:**:data-photo-wash:duration-700"
+                imageClass="group-hover/player:scale-[1.06] motion-safe:transition-transform motion-safe:duration-1000 motion-safe:ease-glide"
+              />
+              {/* On phones the name takes the full width and the pictogram sits by the instrument, and from tablets up it stands beside both lines. */}
+              <div
+                data-player-info
+                class="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 md:mt-4"
+              >
+                <h3 class="col-span-2 text-body-lg font-medium tracking-[-0.018em] md:col-span-1 xl:text-title-sm">
+                  {data.name}
+                </h3>
+                <p class="font-mono text-label-xs text-muted uppercase group-hover/player:text-ink motion-safe:transition-colors motion-safe:duration-500 md:col-start-1">
+                  {data.instrument}
+                </p>
+                {family && (
+                  <Pictogram
+                    name={family}
+                    class="col-start-2 row-start-2 size-6 md:row-span-2 md:row-start-1 md:size-9 md:self-start"
+                  />
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import "@/sections/ensemble/players.ts";
+</script>
