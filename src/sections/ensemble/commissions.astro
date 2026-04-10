@@ -1,0 +1,114 @@
+---
+import { getCollection } from "astro:content";
+
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { commissions, spell } from "@/lib/ensemble";
+import { builtDay } from "@/lib/season";
+
+const works = await commissions();
+const layouts = await getCollection("layouts");
+const concerts = await getCollection("concerts");
+// The season is named by its first evening, so the label rolls forward with every other date.
+const opening = new Date(
+  Math.min(...concerts.map((concert) => concert.data.date.getTime())),
+);
+
+const count = spell(works.length);
+/** Each new work with its date and the layout its evening is set in. */
+const rows = works.map((work) => {
+  const { date, layout: code } = work.concert.data;
+  const layout = layouts.find((entry) => entry.data.code === code);
+  return {
+    ...work,
+    href: `/programme/${work.concert.id}`,
+    iso: date.toISOString(),
+    day: builtDay(date, "weekday-day-month"),
+    layout: layout ? `${layout.data.code} • ${layout.data.name}` : undefined,
+  };
+});
+---
+
+<section data-commissions aria-labelledby="commissions-title" class="bg-paper">
+  <SectionEdge shape="mount-right" class="text-ink" />
+  <div class="bg-ink text-paper">
+    <div
+      class="mx-auto max-w-page px-gutter pt-8 pb-20 md:pt-6 md:pb-24 lg:pt-12 lg:pb-30"
+    >
+      <div data-commissions-head data-reveal-root>
+        <p
+          data-reveal="build"
+          class="font-mono text-label text-citron uppercase"
+        >
+          <span data-date={opening.toISOString()} data-date-format="season"
+            >{builtDay(opening, "season")}</span
+          > commissions
+        </p>
+        <h2
+          id="commissions-title"
+          data-reveal="lines"
+          class="mt-6 text-display-lg font-medium"
+        >
+          {count.charAt(0).toUpperCase()}{count.slice(1)} new works,
+          <span class="accent text-citron">first</span> here.
+        </h2>
+      </div>
+
+      <ul class="mt-10 md:mt-12 lg:mt-14">
+        {
+          rows.map((row) => (
+            <li data-commission class="relative">
+              <span
+                data-rule
+                class="absolute inset-x-0 top-0 h-px bg-ink-4"
+                aria-hidden="true"
+              />
+              <a
+                href={row.href}
+                class="group/work grid items-center gap-x-6 gap-y-3 py-6 sm:grid-cols-[minmax(0,1fr)_auto] md:min-h-22 md:grid-cols-[8.5rem_minmax(0,1fr)_auto] md:py-4 xl:grid-cols-[8.75rem_12.5rem_minmax(0,1fr)_auto]"
+              >
+                <div class="flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-label-sm uppercase sm:col-span-2 md:col-span-1 md:flex-col xl:contents">
+                  <span
+                    data-cell
+                    class="text-mist"
+                    data-date={row.iso}
+                    data-date-format="weekday-day-month"
+                  >
+                    {row.day}
+                  </span>
+                  <span data-cell class="text-paper/80">
+                    {row.by}
+                  </span>
+                </div>
+                <span
+                  data-cell
+                  class="text-title-lg font-medium tracking-[-0.03em] group-hover/work:text-citron motion-safe:transition-colors motion-safe:duration-500 lg:text-[2rem] lg:leading-tight"
+                >
+                  {row.title}
+                </span>
+                <span
+                  data-cell
+                  class="flex flex-wrap gap-2 font-mono text-label-xs uppercase sm:justify-end"
+                >
+                  {row.layout && (
+                    <span class="inline-flex items-center rounded-full px-3.5 py-2 whitespace-nowrap ring-1 ring-paper/35 ring-inset">
+                      {row.layout}
+                    </span>
+                  )}
+                  <span class="inline-flex items-center rounded-full px-3.5 py-2 whitespace-nowrap text-citron ring-1 ring-citron/60 ring-inset">
+                    Uraufführung
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <!-- The rule that closes the list, drawn after the last row. -->
+      <div data-closing-rule class="h-px bg-ink-4" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/ensemble/commissions.ts";
+</script>
