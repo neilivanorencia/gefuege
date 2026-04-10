@@ -15,7 +15,7 @@ const current = Astro.url.pathname.startsWith(href);
 <a
   href={href}
   aria-current={current ? "page" : undefined}
-  class="group/link flex flex-col items-center gap-1.5 text-body-sm font-medium"
+  class="group/link flex flex-col items-center gap-1.5 text-body-sm font-medium aria-[current=page]:font-bold"
 >
   {label}
   <!-- The underline draws in on hover and stays drawn on the current page. -->
