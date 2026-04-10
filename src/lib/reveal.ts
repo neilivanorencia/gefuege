@@ -49,7 +49,8 @@ const ENTRANCES: Record<string, Entrance> = {
         loosen(self);
         rise?.kill();
         rise = gsap.from(self.lines, {
-          yPercent: 115,
+          // Far enough to clear the loosened mask, so the dots of an umlaut or a tall ascender never peek out before the line rises.
+          yPercent: 150,
           duration: 1.2,
           ease: "power4.out",
           stagger: 0.08,
@@ -99,9 +100,13 @@ const ENTRANCES: Record<string, Entrance> = {
 /**
  * Builds a section entrance from the `data-reveal` marks inside it, in document order.
  * @param root - The section or block to reveal.
+ * @param step - Seconds between one mark and the next.
  * @returns A paused timeline, for the caller to play on scroll or on cue.
  */
-export function buildReveal(root: HTMLElement): gsap.core.Timeline {
+export function buildReveal(
+  root: HTMLElement,
+  step = 0.09,
+): gsap.core.Timeline {
   const timeline = gsap.timeline({
     paused: true,
     defaults: { duration: 1.2, ease: "power4.out" },
@@ -110,10 +115,10 @@ export function buildReveal(root: HTMLElement): gsap.core.Timeline {
   const marks = [...root.querySelectorAll<HTMLElement>("[data-reveal]")].filter(
     (mark) => mark.parentElement?.closest("[data-reveal-root]") === root,
   );
-  // Each mark starts 0.09 seconds after the one before it, and an unknown kind falls back to `rise`.
+  // Each mark starts one step after the one before it, and an unknown kind falls back to `rise`.
   for (const [index, mark] of marks.entries()) {
     const build = ENTRANCES[mark.dataset.reveal ?? ""] ?? rise;
-    build(timeline, mark, index * 0.09);
+    build(timeline, mark, index * step);
   }
   return timeline;
 }
