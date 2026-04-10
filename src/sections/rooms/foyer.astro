@@ -1,0 +1,120 @@
+---
+import foyer from "@/assets/rooms/foyer.jpg";
+import Pictogram from "@/components/brand/pictogram.astro";
+import Button from "@/components/ui/button.astro";
+import Photo from "@/components/ui/photo.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { site } from "@/config/site";
+import type { PictogramName } from "@/lib/pictograms";
+
+/** What the foyer offers, each with its pictogram. */
+const FEATURES: readonly {
+  pictogram: PictogramName;
+  title: string;
+  body: string;
+}[] = [
+  { pictogram: "bar", title: "Bar", body: "Opens 18:30" },
+  { pictogram: "ferry", title: "Terrace", body: "Rhine side, May to Sept" },
+  { pictogram: "access", title: "Step-free", body: "Lift to every level" },
+];
+---
+
+<section
+  data-foyer
+  data-reveal-root
+  aria-labelledby="foyer-title"
+  class="bg-ink"
+>
+  <SectionEdge shape="dip-right" class="text-citron" />
+  <div class="bg-citron">
+    <div
+      class="mx-auto max-w-page px-gutter pt-8 pb-16 md:pt-6 md:pb-20 lg:pt-0 lg:pb-25"
+    >
+      <p data-reveal="build" class="font-mono text-label uppercase">
+        03 — Foyer & river
+      </p>
+      <!-- On phones and tablets the copy column dissolves into the grid, so the photo can sit between the heading and the features. -->
+      <div
+        class="mt-8 grid gap-x-10 gap-y-10 md:mt-10 md:grid-cols-2 lg:mt-16 lg:grid-cols-[minmax(0,37.5rem)_minmax(0,37.5rem)] lg:justify-between lg:gap-x-20"
+      >
+        <Photo
+          src={foyer}
+          alt="The foyer along the river front, its long bar and the terrace doors"
+          sizes="(min-width: 64rem) 600px, (min-width: 48rem) 50vw, 100vw"
+          data-reveal="media"
+          class="order-2 aspect-4/3 w-full md:aspect-600/640 lg:order-0"
+        />
+
+        <div class="contents lg:-mt-2.5 lg:flex lg:flex-col lg:items-start">
+          <div class="order-1 md:col-span-2 lg:order-0">
+            <h2
+              id="foyer-title"
+              data-reveal="lines"
+              class="text-display-lg font-medium"
+            >
+              The Rhine is the <span class="accent">lobby.</span>
+            </h2>
+            <p data-reveal="build" class="mt-4 text-body-lg lg:max-w-140">
+              The foyer runs the length of the building and opens onto the river
+              terrace. The bar serves from an hour before the first note until
+              midnight.
+            </p>
+          </div>
+          <ul
+            class="order-3 grid w-full gap-4 md:gap-5 md:self-center lg:order-0 lg:mt-12 lg:grid-cols-3"
+          >
+            {
+              FEATURES.map((feature) => (
+                <li
+                  data-reveal="build"
+                  class="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-0.5 border-t border-ink pt-4 lg:flex lg:flex-col lg:items-start lg:gap-2.5"
+                >
+                  <Pictogram
+                    name={feature.pictogram}
+                    class="row-span-2 size-10 [--picto-cut:var(--color-citron)]"
+                  />
+                  <h3 class="text-title-sm font-medium">{feature.title}</h3>
+                  <p class="text-caption text-ink/80">{feature.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+
+          <!-- The card builds before its contents, so it is the last thing to leave. -->
+          <div
+            data-reveal="build"
+            class="order-4 flex w-full flex-col items-start gap-6 rounded-3xl bg-ink px-6 py-6 sm:flex-row sm:items-center sm:justify-between md:col-span-2 md:px-8 md:py-7 lg:order-0 lg:mt-16 lg:min-h-40"
+          >
+            <div class="flex max-w-82.5 flex-col gap-2">
+              <p
+                data-reveal="build"
+                class="font-mono text-label-sm text-citron uppercase"
+              >
+                Hire a room
+              </p>
+              <p
+                data-reveal="build"
+                class="text-[1.1875rem] leading-[1.3] font-medium text-paper"
+              >
+                Recordings, talks and rehearsals, by the day.
+              </p>
+            </div>
+            <Button
+              href={site.hire}
+              tone="citron"
+              icon="mail"
+              data-reveal="build"
+              class="shrink-0"
+            >
+              Ask about dates
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/rooms/foyer.ts";
+</script>
