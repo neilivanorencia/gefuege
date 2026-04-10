@@ -230,27 +230,28 @@ else if (seats) capacity = `${String(seats.total)} seats`;
         <span class:list={["accent", dark && "text-citron"]}>{strap[1]}</span>
       </p>
 
+      <!-- On phones each fact gets a line of its own, and from there up they stand in columns. -->
       <dl
-        class="mt-10 grid grid-cols-2 gap-x-6 sm:grid-cols-3 md:col-start-1 md:row-start-6 md:grid-cols-2 lg:mt-10 lg:max-w-175 lg:grid-cols-3 short:mt-6"
+        class="mt-10 grid gap-x-6 sm:grid-cols-3 md:col-start-1 md:row-start-6 md:grid-cols-2 lg:mt-10 lg:max-w-175 lg:grid-cols-3 short:mt-6"
       >
         {
           facts.map((fact) => (
             <div
               data-reveal="build"
               class:list={[
-                "flex flex-col gap-2 border-t py-4",
+                "flex items-baseline justify-between gap-6 border-t py-4 sm:flex-col sm:items-start sm:justify-start sm:gap-2",
                 dark ? "border-ink-4" : "border-ink",
               ]}
             >
               <dt
                 class:list={[
-                  "font-mono text-label-xs uppercase",
+                  "shrink-0 font-mono text-label uppercase sm:text-label-xs",
                   dark ? "text-mist" : "text-muted",
                 ]}
               >
                 {fact.label}
               </dt>
-              <dd class="text-body-lg font-medium tracking-[-0.018em]">
+              <dd class="text-body-lg font-medium tracking-[-0.018em] max-sm:text-right">
                 {fact.dated && (
                   <span data-date={iso} data-date-format="weekday-day-month">
                     {parts.weekday} {parts.day} {parts.month}
