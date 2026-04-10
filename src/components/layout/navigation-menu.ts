@@ -42,7 +42,7 @@ function circles(button: HTMLElement) {
 }
 
 if (menu && opener && panel) {
-  /** The dimmed, blurred layer behind the sheet. */
+  /** The light, blurred layer behind the sheet. */
   const scrim = menu.querySelector<HTMLElement>("[data-menu-scrim]");
   /** The link labels, which rise out of their masks. */
   const lines = menu.querySelectorAll<HTMLElement>("[data-menu-line]");
@@ -95,7 +95,7 @@ if (menu && opener && panel) {
       onReverseComplete: hide,
     });
     if (sheet.matches) {
-      // The page dims and blurs in place while the sheet slides in from beyond the right edge, its inset included.
+      // The page lightens and blurs in place while the sheet slides in from beyond the right edge, its inset included.
       // Only opacity and transform animate, so both stay on the compositor.
       timeline
         .fromTo(

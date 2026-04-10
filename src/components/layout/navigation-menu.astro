@@ -49,12 +49,12 @@ const layout = next.data.layout ?? "L07";
   aria-label="Menu"
   class="fixed inset-0 m-0 size-full max-h-none max-w-none overflow-hidden border-0 bg-transparent p-0 text-paper"
 >
-  <!-- Medium screens: the page stays visible behind the sheet, dimmed and blurred, and a tap on it closes the menu. -->
+  <!-- Medium screens: the page stays visible behind the sheet, blurred under a veil of paper, and a tap on it closes the menu. The veil lightens because the sheet is ink, the darkest colour there is, so it stands apart from an ink page as clearly as from a paper one. -->
   <div
     data-menu-close
     data-menu-scrim
     aria-hidden="true"
-    class="absolute inset-0 hidden bg-ink/45 backdrop-blur-[10px] will-change-[opacity] md:block"
+    class="absolute inset-0 hidden bg-paper/35 backdrop-blur-[10px] will-change-[opacity] md:block"
   >
   </div>
 
