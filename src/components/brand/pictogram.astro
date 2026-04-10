@@ -24,9 +24,13 @@ const shapes = PICTOGRAMS[name];
       <path
         d={shape.d}
         data-part={shape.part}
-        class={
-          shape.cut ? "fill-(--picto-cut,var(--color-paper))" : "fill-current"
-        }
+        class:list={[
+          shape.cut && "text-(--picto-cut,var(--color-paper))",
+          shape.stroke ? "fill-none stroke-current" : "fill-current",
+        ]}
+        stroke-width={shape.stroke}
+        stroke-linecap={shape.stroke ? "round" : undefined}
+        stroke-linejoin={shape.stroke ? "round" : undefined}
       />
     ))
   }
