@@ -1,0 +1,165 @@
+---
+import Button from "@/components/ui/button.astro";
+import Icon from "@/components/ui/icon.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { writeTo } from "@/lib/mail";
+import { FIXED_PRICES } from "@/lib/tickets";
+
+/** The ways to pay less, with the season seat in the middle as the one that stands out. */
+const OFFERS = [
+  {
+    id: "abo-6",
+    name: "Abo 6",
+    price: FIXED_PRICES.abo6,
+    detail: "Any six evenings in the season.",
+    features: [
+      "Pay for five",
+      "Swap dates free, 48 h before",
+      "Any room, any series",
+    ],
+    action: {
+      label: "Build an Abo 6",
+      href: writeTo(
+        "Abo 6",
+        "I would like an Abo 6.\n\nMy six evenings:\n1. \n2. \n3. \n4. \n5. \n6. \n\nMy name: ",
+      ),
+    },
+  },
+  {
+    id: "abo-12",
+    name: "Abo 12",
+    price: FIXED_PRICES.abo12,
+    detail: "Twelve evenings, one seat.",
+    features: [
+      "Your seat held all season",
+      "Swap dates free, 48 h before",
+      "A seat at every Open Probe",
+    ],
+    action: {
+      label: "Build an Abo 12",
+      href: writeTo(
+        "Abo 12",
+        "I would like an Abo 12.\n\nWhere I like to sit: \nMy twelve evenings: \n\nMy name: ",
+      ),
+    },
+    featured: true,
+  },
+  {
+    id: "under-30",
+    name: "Under 30",
+    price: FIXED_PRICES.under30,
+    detail: "Any seat, any evening.",
+    features: [
+      "No Abo needed",
+      "Bring ID to the door",
+      "Both rooms, any series",
+    ],
+    action: { label: "Pick an evening", href: "/programme" },
+  },
+];
+---
+
+<section id="abo" data-abo-offers aria-labelledby="abo-title" class="bg-paper">
+  <SectionEdge shape="mount-right" class="text-ink" />
+  <div class="bg-ink text-paper">
+    <div
+      class="mx-auto max-w-page px-gutter pt-8 pb-20 md:pt-6 md:pb-24 lg:pt-12"
+    >
+      <div data-abo-head data-reveal-root>
+        <p
+          data-reveal="build"
+          class="font-mono text-label text-citron uppercase"
+        >
+          The Abo
+        </p>
+        <h2
+          id="abo-title"
+          data-reveal="lines"
+          class="mt-6 text-display-lg font-medium"
+        >
+          Come back, <span class="accent text-citron">pay less.</span>
+        </h2>
+      </div>
+
+      <!-- Tablets lay each offer on its side, the price on the left and what it includes on the right. -->
+      <ul class="mt-10 grid gap-4 md:mt-12 lg:grid-cols-3 lg:gap-6">
+        {
+          OFFERS.map((offer) => (
+            <li id={offer.id} data-offer class="group/offer scroll-mt-18">
+              {/* The list item stays put while the card inside it lifts, so the card never slips out from under the pointer and drops back. */}
+              <div
+                class:list={[
+                  "grid h-full gap-x-10 gap-y-8 rounded-3xl p-6 group-hover/offer:-translate-y-1.5 motion-safe:transition-[translate] motion-safe:duration-700 motion-safe:ease-glide sm:p-8 md:max-lg:grid-cols-2 lg:min-h-125 lg:grid-rows-[auto_1fr_auto]",
+                  offer.featured ? "bg-citron text-ink" : "bg-ink-2",
+                ]}
+              >
+                <div class="md:max-lg:row-start-1">
+                  <h3
+                    class:list={[
+                      "font-mono text-label-sm uppercase",
+                      !offer.featured && "text-citron",
+                    ]}
+                  >
+                    {offer.name}
+                  </h3>
+                  <p class="mt-3 text-[3rem] leading-none font-light tracking-[-0.04em] whitespace-nowrap tabular-nums xl:text-[3.5rem]">
+                    CHF <span data-price>{offer.price}</span>
+                  </p>
+                  <p
+                    class:list={[
+                      "mt-3 text-body-lg",
+                      offer.featured ? "text-ink/80" : "text-paper/80",
+                    ]}
+                  >
+                    {offer.detail}
+                  </p>
+                </div>
+                <ul class="self-center md:max-lg:col-start-2 md:max-lg:row-span-2 md:max-lg:row-start-1 lg:self-start lg:pt-5">
+                  {offer.features.map((feature) => (
+                    <li
+                      data-feature
+                      class="relative flex items-center gap-3 py-3"
+                    >
+                      <span
+                        data-rule
+                        class:list={[
+                          "absolute inset-x-0 top-0 h-px",
+                          offer.featured ? "bg-ink/25" : "bg-ink-4",
+                        ]}
+                        aria-hidden="true"
+                      />
+                      <span data-check class="shrink-0">
+                        <Icon
+                          name="check"
+                          class:list={[
+                            "size-4.5",
+                            !offer.featured && "text-citron",
+                          ]}
+                        />
+                      </span>
+                      <span data-cell class="text-body-sm">
+                        {feature}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div data-action class="self-end">
+                  <Button
+                    href={offer.action.href}
+                    tone={offer.featured ? "primary" : "citron"}
+                  >
+                    {offer.action.label}
+                  </Button>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/tickets/abo.ts";
+</script>
