@@ -362,7 +362,7 @@ if (section) {
 
     if (add && addLabel) {
       const query = seats.map((seat) => seat.label).join(",");
-      add.href = `/tickets?evening=${section.dataset.slug ?? ""}&seats=${query}`;
+      add.href = `/tickets?evening=${section.dataset.slug ?? ""}&seats=${query}&total=${String(sum)}`;
       add.setAttribute("aria-disabled", seats.length > 0 ? "false" : "true");
       addLabel.textContent =
         seats.length > 0

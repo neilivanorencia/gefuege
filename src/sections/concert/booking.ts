@@ -88,6 +88,8 @@ function wire(root: HTMLElement) {
         if (count > 0)
           query.set(stepper.dataset.stepper ?? "tickets", String(count));
       }
+      // The basket on the tickets page prints the total this form worked out.
+      query.set("total", String(sum));
       add.href = `/tickets?${query.toString()}`;
       add.setAttribute("aria-disabled", chosen > 0 ? "false" : "true");
       addLabel.textContent =
