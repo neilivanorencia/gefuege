@@ -1,0 +1,199 @@
+---
+import { getCollection } from "astro:content";
+
+import violist from "@/assets/tickets/violist.jpg";
+import Button from "@/components/ui/button.astro";
+import Photo from "@/components/ui/photo.astro";
+import { dateParts } from "@/lib/format";
+import { builtDay } from "@/lib/season";
+import { FIXED_PRICES, priceList } from "@/lib/tickets";
+
+const concerts = await getCollection("concerts");
+const { range } = await priceList();
+// The season is named by its first evening, so the label rolls forward with every other date.
+const opening = new Date(
+  Math.min(...concerts.map((concert) => concert.data.date.getTime())),
+);
+
+/** The three prices people ask for first, each figure its own number so it can count up. */
+const FACTS = [
+  { figures: [FIXED_PRICES.under30], label: "Under 30" },
+  { figures: [range.from, range.to], label: "One evening" },
+  { figures: [FIXED_PRICES.abo6], label: "Abo 6" },
+];
+
+/** What the basket prints about each evening, looked up by the id the concert page sends. */
+const evenings = Object.fromEntries(
+  concerts.map(({ id, data }) => [
+    id,
+    {
+      title: data.title,
+      date: data.date.toISOString(),
+      time: dateParts(data.date).time,
+      room: data.room,
+    },
+  ]),
+);
+---
+
+<section
+  data-tickets-hero
+  data-reveal-root
+  data-evenings={JSON.stringify(evenings)}
+  aria-labelledby="tickets-title"
+  class="group/hero flex flex-col bg-paper pt-22 lg:min-h-[max(40rem,min(100svh,54rem))] lg:pt-27.5 [&[data-pending]_[data-reveal]]:invisible"
+>
+  <!-- Holds the copy back until hero.ts has set its starting states, and lets it show after three seconds whatever happens. -->
+  <script is:inline>
+    {
+      const section = document.currentScript?.parentElement;
+      if (
+        section &&
+        matchMedia("(prefers-reduced-motion: no-preference)").matches
+      ) {
+        section.dataset.pending = "";
+        setTimeout(() => {
+          delete section.dataset.pending;
+        }, 3000);
+      }
+    }
+  </script>
+
+  <!-- The navigation keeps its own paper band, and the citron starts under it. -->
+  <div class="relative flex flex-1 flex-col overflow-hidden bg-citron">
+    <!-- On wide screens the photo fills the right of the panel behind the citron column's stepped edge, and on narrow ones it closes the hero edge to edge. -->
+    <Photo
+      src={violist}
+      alt="A violist of Ensemble Gefüge in the middle of a phrase, seen from above, with cellos and a double bass on either side"
+      shape="tickets"
+      bleed
+      sizes="(min-width: 64rem) 85vw, 100vw"
+      loading="eager"
+      data-reveal="media"
+      class="order-3 aspect-4/3 max-lg:[clip-path:none]! sm:aspect-video lg:absolute lg:inset-y-0 lg:right-0 lg:left-1/2 lg:aspect-auto"
+      imageClass="object-[50%_60%] lg:object-[52%_50%]"
+    />
+
+    <!-- The copy column runs from the top of the panel to the buttons, which sit on the hero's floor on wide screens. -->
+    <div
+      class="contents lg:relative lg:z-10 lg:mx-auto lg:flex lg:w-full lg:max-w-page lg:flex-1 lg:flex-col lg:px-gutter lg:pt-14 lg:pb-14 short:pt-9 short:pb-9"
+    >
+      <div class="order-1 px-gutter pt-10 md:pt-14 lg:p-0">
+        <p data-reveal="build" class="font-mono text-label uppercase">
+          Tickets & Abo • Season <span
+            data-date={opening.toISOString()}
+            data-date-format="season">{builtDay(opening, "season")}</span
+          >
+        </p>
+        <h1
+          id="tickets-title"
+          data-reveal="lines"
+          class="mt-6 text-display-2xl font-medium max-md:text-[13vw] md:max-lg:text-[9vw] short:mt-4 short:text-display-xl"
+        >
+          <span class="block whitespace-nowrap md:max-lg:inline"
+            >Tickets, <span class="accent">plainly</span></span
+          >
+          <span class="block md:max-lg:inline">priced.</span>
+        </h1>
+        <p
+          data-reveal="build"
+          class="mt-6 text-lede text-pretty group-data-basket/hero:hidden lg:max-w-[min(44vw,40rem)]"
+        >
+          Every seat shows its price on the plan before you book. Under 30, any
+          seat is CHF&nbsp;{FIXED_PRICES.under30}. Swap a date up to 48 hours
+          before, free.
+        </p>
+      </div>
+
+      <!-- On phones each price gets a line of its own, like a price list, and from there up the three stand side by side, with the currency in the label so every price starts on the same edge as its rule. -->
+      <dl
+        class="order-2 grid px-gutter pt-10 group-data-basket/hero:hidden sm:grid-cols-3 sm:gap-4 sm:pt-12 md:gap-6 md:pt-14 lg:mt-auto lg:max-w-105 lg:p-0 lg:pt-10 xl:max-w-145 short:pt-6"
+      >
+        {
+          FACTS.map((fact) => (
+            <div
+              data-reveal="build"
+              class="flex items-center justify-between gap-6 border-t border-ink/60 py-3.5 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-2.5 sm:pb-0"
+            >
+              <dt class="font-mono text-label whitespace-nowrap uppercase sm:text-label-xs">
+                <span class="hidden sm:inline">CHF • </span>
+                {fact.label}
+              </dt>
+              <dd class="flex items-baseline text-[2.75rem] leading-none font-light tracking-[-0.04em] whitespace-nowrap tabular-nums sm:text-[3rem] lg:text-[2.25rem] xl:text-[3rem]">
+                <span class="mr-2 font-mono text-label-xs tracking-normal sm:hidden">
+                  CHF
+                </span>
+                {fact.figures.map((figure, index) => (
+                  <>
+                    {index > 0 && "–"}
+                    <span data-count>{figure}</span>
+                  </>
+                ))}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div
+        class="order-2 flex flex-wrap gap-3 px-gutter pt-10 pb-12 group-data-basket/hero:hidden md:pb-16 lg:p-0 lg:pt-12 short:pt-8"
+      >
+        <Button href="/programme" data-reveal="build">Pick an evening</Button>
+        <Button href="#abo" tone="secondary" data-reveal="build"
+          >Build an Abo</Button
+        >
+      </div>
+
+      <!-- The basket takes the place of the prices when a concert page sends tickets along, and basket.ts fills it in. -->
+      <div
+        class="order-2 hidden px-gutter pt-8 pb-12 group-data-basket/hero:block md:pb-16 lg:mt-auto lg:w-105 lg:p-0 lg:pt-8 xl:w-135"
+      >
+        <div
+          data-reveal="build"
+          class="rounded-panel bg-ink p-6 text-paper sm:p-8 short:p-6"
+        >
+          <h2 class="font-mono text-label-xs text-citron uppercase">
+            Your basket
+          </h2>
+          <p data-basket-title class="mt-3 text-title-lg font-medium"></p>
+          <p class="mt-1.5 font-mono text-label-sm text-mist uppercase">
+            <span data-basket-date></span> • <span data-basket-place></span>
+          </p>
+          <dl class="mt-5 text-body">
+            <div
+              class="flex justify-between gap-6 border-t border-ink-3 py-3.5"
+            >
+              <dt data-basket-where class="shrink-0 text-mist"></dt>
+              <dd data-basket-tickets class="text-right"></dd>
+            </div>
+            <div
+              class="flex items-baseline justify-between gap-6 border-t border-ink-3 pt-3.5"
+            >
+              <dt class="font-medium">Total, no booking fee</dt>
+              <dd class="text-title-lg font-light whitespace-nowrap">
+                CHF <span data-basket-total></span>
+              </dd>
+            </div>
+          </dl>
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <Button href="/tickets" tone="citron" data-basket-order=""
+              >Reserve by email</Button
+            >
+            <a
+              href="/programme"
+              data-basket-back
+              class="text-body-sm underline underline-offset-4 hover:text-citron"
+              >Change tickets</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // The basket fills in first, so the entrance reveals the finished column.
+  import "@/sections/tickets/basket.ts";
+  import "@/sections/tickets/hero.ts";
+</script>
