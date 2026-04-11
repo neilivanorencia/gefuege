@@ -84,7 +84,7 @@ const CHANGEOVER: Record<EveningKind, number> = {
 };
 
 /** Minutes before the first note that the doors open. */
-const DOORS: Record<EveningKind, number> = {
+export const DOORS: Record<EveningKind, number> = {
   ensemble: 45,
   guests: 45,
   family: 30,
@@ -176,7 +176,7 @@ function roundFive(price: number): number {
  * @param count - How many bands.
  * @returns One price per band.
  */
-function bandPrices(
+export function bandPrices(
   from: number,
   to: number | undefined,
   count: number,
@@ -322,7 +322,7 @@ interface Zone {
 }
 
 /** The Grosser Saal's fixed seating, front to back. */
-const HALL = [
+export const HALL = [
   { name: "Stalls front", where: "Rows 1 to 8", total: 222 },
   { name: "Stalls rear", where: "Rows 9 to 20", total: 334 },
   { name: "Balcony", where: "Side and rear balcony", total: 212 },
