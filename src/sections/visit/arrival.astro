@@ -1,0 +1,266 @@
+---
+import Pictogram from "@/components/brand/pictogram.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { site } from "@/config/site";
+import type { PictogramName } from "@/lib/pictograms";
+
+/** The four ways to get here, in the order arrival.ts pairs them with the map. */
+const ROUTES: readonly {
+  way: "tram" | "ferry" | "bike" | "car";
+  title: string;
+  text: string;
+  value: string;
+}[] = [
+  {
+    way: "tram",
+    title: "Tram 8",
+    text: "To Kleinhüningeranlage, then four minutes along the quay.",
+    value: "4 min",
+  },
+  {
+    way: "ferry",
+    title: "Rhine ferry",
+    text: "Cross on the reaction ferry, which runs until dusk. It lands at the quay steps below the door.",
+    value: "2 min",
+  },
+  {
+    way: "bike",
+    title: "By bike",
+    text: "Covered racks at the north door, free on concert nights.",
+    value: "120 racks",
+  },
+  {
+    way: "car",
+    title: "By car",
+    text: "No public parking. Two blue-badge bays at the door, booked with your ticket.",
+    value: "2 bays",
+  },
+];
+const PICTOGRAM: PictogramName[] = ROUTES.map(({ way }) => way);
+
+/** The dots of the walk from the tram stop to the hall, in walking order. */
+const WALK = [
+  [324.5, 84.5],
+  [311.5, 96.5],
+  [298.5, 108.5],
+  [285.5, 120.5],
+] as const;
+/** The room's nine platforms on the map, the stage in citron and the visitor's seat in vermilion. */
+const CELLS = Array.from({ length: 9 }, (_, index) => ({
+  x: 258 + (index % 3) * 12,
+  y: 134 + Math.floor(index / 3) * 12,
+  tone:
+    index === 4 ? "fill-citron" : index === 7 ? "fill-vermilion" : "fill-paper",
+}));
+
+// Each line of the map is drawn from the edge it arrives by, so its stroke can be run in from there.
+const RHINE = "M620 316H330Q204 316 204 190V0";
+const QUAY = "M620 278H330Q242 278 242 190V0";
+const TRACK = "M620 199H432Q401 199 401 168V92Q401 67 376 67H340";
+const PATH = "M620 262H330Q276 262 276 208V180";
+---
+
+<section data-arrival aria-labelledby="arrival-title" class="bg-ink">
+  <SectionEdge shape="lift-right" class="text-stone" />
+  <div class="bg-stone">
+    <div class="mx-auto max-w-page px-gutter pt-10 pb-20 md:pb-24 lg:pb-28">
+      <div data-arrival-head data-reveal-root>
+        <div
+          class="flex flex-wrap justify-between gap-x-6 gap-y-2 font-mono text-label uppercase"
+        >
+          <p data-reveal="build">01 — Getting here</p>
+          <p data-reveal="build" class="max-sm:hidden">
+            {site.address.district}, {site.address.city}
+          </p>
+        </div>
+        <!-- The address is set as wide as the page, so its size follows the content width and stops growing with it. -->
+        <h2
+          id="arrival-title"
+          data-arrival-title
+          class="mt-6 -ml-[0.04em] text-[min(17.4vw,15.7rem)] leading-none font-medium tracking-[-0.045em] whitespace-nowrap md:mt-4"
+        >
+          {site.address.street}
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-5 lg:mt-6 lg:grid-cols-2 lg:gap-10">
+        <!-- The map keeps its middle at every shape, so a phone sees a square around the hall and the stop. -->
+        <div
+          data-map
+          class="relative aspect-square overflow-hidden rounded-card bg-ink sm:aspect-31/20 lg:aspect-auto lg:min-h-100"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 620 400"
+            preserveAspectRatio="xMidYMid slice"
+            role="img"
+            aria-label="Map: Gefüge stands on the Klybeckquai, on the Kleinbasel bank of the Rhine, a short walk south of the Kleinhüningeranlage stop of tram 8. The ferry crosses from Grossbasel and lands beside it."
+            class="absolute inset-0 size-full"
+          >
+            <g fill="none">
+              <path
+                data-run
+                pathLength="1"
+                d={RHINE}
+                stroke-width="73"
+                class="stroke-ink-3"></path>
+              <path
+                data-run
+                pathLength="1"
+                d={QUAY}
+                stroke-width="8"
+                class="stroke-ink-4"></path>
+              <path
+                data-run
+                pathLength="1"
+                d={TRACK}
+                stroke-width="6"
+                class="stroke-citron"></path>
+            </g>
+            <path
+              data-map-ferry
+              d="M150 151.5H242"
+              stroke-width="3"
+              stroke-dasharray="9 7"
+              class="stroke-mist"></path>
+
+            <!-- One traveller for each way in, out of sight until its row is pointed at. -->
+            <g fill="none" stroke-linecap="round" class="stroke-paper">
+              <path
+                data-traveller="tram"
+                pathLength="1"
+                d={TRACK}
+                stroke-width="13"
+                class="invisible"></path>
+              <path
+                data-traveller="ferry"
+                pathLength="1"
+                d="M150 151.5H236"
+                stroke-width="13"
+                class="invisible"></path>
+              <path
+                data-traveller="bike"
+                pathLength="1"
+                d={PATH}
+                stroke-width="7"
+                class="invisible"></path>
+            </g>
+
+            <circle
+              data-map-pop
+              cx="340"
+              cy="67"
+              r="11"
+              stroke-width="5"
+              class="fill-ink stroke-citron"></circle>
+            {
+              WALK.map(([cx, cy]) => (
+                <circle
+                  data-map-pop
+                  data-walk
+                  cx={cx}
+                  cy={cy}
+                  r="2.5"
+                  class="fill-paper"
+                />
+              ))
+            }
+            <rect
+              data-map-pop
+              x="250"
+              y="126"
+              width="52"
+              height="52"
+              rx="10"
+              class="fill-ink-3"></rect>
+            {
+              CELLS.map((cell) => (
+                <rect
+                  data-map-pop
+                  data-cell
+                  x={cell.x}
+                  y={cell.y}
+                  width="10"
+                  height="10"
+                  rx="2"
+                  class={cell.tone}
+                />
+              ))
+            }
+            {
+              [312, 327].map((x) => (
+                <rect
+                  data-map-pop
+                  data-bay
+                  x={x}
+                  y="161"
+                  width="10"
+                  height="16"
+                  rx="2.5"
+                  stroke-width="1.5"
+                  class="fill-ink stroke-mist"
+                />
+              ))
+            }
+
+            <g
+              data-map-names
+              class="fill-mist font-mono text-[14px] tracking-[0.04em] uppercase sm:text-[11.5px]"
+            >
+              <text x="312" y="150" class="fill-citron">Gefüge</text>
+              <text x="318" y="42" class="fill-paper">Kleinhüningeranlage</text>
+              <text x="418" y="100" class="fill-citron">Tram 8</text>
+              <text x="120" y="136">Ferry</text>
+              <text x="258" y="232" class="fill-paper/75">Klybeckquai</text>
+              <text x="414" y="150">Kleinbasel</text>
+              <text x="430" y="320">Rhein</text>
+              <text x="122" y="380">Grossbasel</text>
+            </g>
+          </svg>
+          <span
+            data-map-north
+            aria-hidden="true"
+            class="absolute top-6 right-6 grid size-9 place-items-center rounded-full font-mono text-label-sm text-paper ring-1 ring-mist ring-inset max-sm:hidden lg:max-xl:hidden"
+            >N</span
+          >
+        </div>
+
+        <ul data-routes class="grid gap-2">
+          {
+            ROUTES.map((route, index) => (
+              <li data-route class="group/route">
+                <div class="relative flex h-full items-center gap-4 overflow-hidden rounded-card bg-paper py-4 pr-5 pl-4 sm:gap-6 sm:py-3 sm:pr-7">
+                  {/* The citron that fills the row while it is pointed at. */}
+                  <span
+                    data-route-fill
+                    aria-hidden="true"
+                    class="absolute inset-0 origin-left scale-x-0 bg-citron"
+                  />
+                  <Pictogram
+                    name={PICTOGRAM[index] ?? "tram"}
+                    class="relative size-12 self-start group-data-chosen/route:[--picto-cut:var(--color-citron)] sm:size-17 sm:self-center"
+                  />
+                  <div class="relative min-w-0 flex-1">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <h3 class="text-title-sm font-medium">{route.title}</h3>
+                      <p class="font-mono text-label-xs whitespace-nowrap uppercase">
+                        {route.value}
+                      </p>
+                    </div>
+                    <p class="mt-1 text-caption text-muted group-data-chosen/route:text-ink">
+                      {route.text}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/visit/arrival.ts";
+</script>
