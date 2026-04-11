@@ -1,0 +1,181 @@
+---
+import { getCollection } from "astro:content";
+
+import openProbe from "@/assets/ensemble/open-probe.jpg";
+import Button from "@/components/ui/button.astro";
+import Photo from "@/components/ui/photo.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import Tag from "@/components/ui/tag.astro";
+import { timingsOf } from "@/lib/concert";
+import { builtDay } from "@/lib/season";
+
+const concerts = await getCollection("concerts");
+/** The season's Open Probes, soonest first. */
+const probes = concerts
+  .filter((concert) => concert.data.series === "Probe")
+  .toSorted((a, b) => a.data.date.getTime() - b.data.date.getTime());
+
+/** Each rehearsal with the work it rehearses and whose work it is. */
+const rows = probes.map((probe) => {
+  const { title, date, programme } = probe.data;
+  return {
+    href: `/programme/${probe.id}`,
+    iso: date.toISOString(),
+    day: builtDay(date, "weekday-day-month"),
+    // The title names the work after the series, as in `Open Probe: Still Water`.
+    work: title.replace(/^Open Probe:\s*/, ""),
+    // The composer leads every item but the ensemble's own warm-up.
+    by: programme.find((item) => item.by !== "The ensemble")?.by,
+  };
+});
+
+const next = probes[0];
+const timings = next && timingsOf(next);
+---
+
+<section data-probe aria-labelledby="probe-title" class="bg-ink">
+  <SectionEdge shape="dip-right" class="text-citron" />
+  <div class="bg-citron">
+    <div
+      class="mx-auto grid max-w-page gap-y-10 px-gutter pt-8 pb-16 md:grid-cols-2 md:gap-x-10 md:pt-6 md:pb-20 lg:grid-cols-[minmax(0,38.75rem)_minmax(0,35rem)] lg:justify-between lg:gap-x-20 lg:pt-0 lg:pb-15"
+    >
+      <!-- On phones and tablets the copy column dissolves into the grid, so the photo can sit between the heading and the rehearsals. -->
+      <div class="contents lg:flex lg:flex-col lg:items-start">
+        <div
+          data-probe-head
+          data-reveal-root
+          class="order-1 md:col-span-2 lg:order-0"
+        >
+          <p data-reveal="build" class="font-mono text-label uppercase">
+            Open Probe • Thursdays 18:00 • Free
+          </p>
+          <h2
+            id="probe-title"
+            data-reveal="lines"
+            class="mt-6 text-display-lg font-medium lg:mt-10"
+          >
+            <span class="lg:block">Watch a piece</span>
+            <span class="lg:block">being <span class="accent">made.</span></span
+            >
+          </h2>
+          <p
+            data-reveal="build"
+            class="mt-5 text-body-lg text-pretty lg:max-w-130"
+          >
+            The ensemble rehearses the season's commissions with the doors open.
+            Sit on the platforms, come and go, no ticket.
+          </p>
+        </div>
+
+        <div
+          class="order-3 flex w-full flex-col items-start md:col-start-1 md:row-start-2 md:self-center lg:order-0 lg:col-auto lg:row-auto lg:mt-auto lg:pt-12"
+        >
+          <ul class="w-full">
+            {
+              rows.map((row) => (
+                <li data-probe-item class="relative">
+                  <span
+                    data-rule
+                    class="absolute inset-x-0 top-0 h-px bg-ink/40"
+                    aria-hidden="true"
+                  />
+                  <a
+                    href={row.href}
+                    class="group/probe grid grid-cols-[5.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1 py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)_auto]"
+                  >
+                    <span
+                      data-cell
+                      class="font-mono text-label-sm uppercase"
+                      data-date={row.iso}
+                      data-date-format="weekday-day-month"
+                    >
+                      {row.day}
+                    </span>
+                    <span
+                      data-cell
+                      class="text-title-sm font-medium underline-offset-4 group-hover/probe:underline"
+                    >
+                      {row.work}
+                    </span>
+                    {row.by && (
+                      <span
+                        data-cell
+                        class="col-start-2 font-mono text-label-xs text-ink/75 uppercase sm:col-start-3 sm:text-right"
+                      >
+                        {row.by}
+                      </span>
+                    )}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <!-- The rule that closes the list, drawn after the last row. -->
+          <div
+            data-probe-item
+            data-closing-rule
+            class="h-px w-full bg-ink/40"
+            aria-hidden="true"
+          >
+          </div>
+          {
+            next && timings && (
+              <Button
+                data-probe-item=""
+                icon="calendar-plus"
+                class="mt-10 self-center md:self-start lg:mt-14"
+                data-calendar=""
+                data-start={next.data.date.toISOString()}
+                data-time={timings.start}
+                data-minutes={String(timings.length)}
+                data-title={next.data.title}
+                data-place={next.data.room}
+                data-slug={next.id}
+              >
+                Add Thursday to calendar
+              </Button>
+            )
+          }
+        </div>
+      </div>
+
+      <!-- The rehearsal photo, flagged with the next Open Probe's date. -->
+      <div
+        data-probe-photo
+        data-reveal-root
+        class="relative order-2 md:col-start-2 md:row-start-2 lg:order-0 lg:col-auto lg:row-auto lg:mt-11 lg:self-start"
+      >
+        <Photo
+          src={openProbe}
+          alt="Four players of the ensemble rehearsing on the floor, their scores on stands"
+          sizes="(min-width: 64rem) 560px, (min-width: 48rem) 50vw, 100vw"
+          data-reveal="media"
+          class="aspect-4/3 w-full md:aspect-4/5"
+        />
+        {
+          next && timings && (
+            <div
+              data-reveal="pop"
+              class="absolute top-4 left-4 md:top-7 md:left-7"
+            >
+              <Tag>
+                Next •
+                <span
+                  data-date={next.data.date.toISOString()}
+                  data-date-format="weekday-day-month"
+                >
+                  {builtDay(next.data.date, "weekday-day-month")}
+                </span>
+                • {timings.start}
+              </Tag>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/ensemble/probe.ts";
+</script>
