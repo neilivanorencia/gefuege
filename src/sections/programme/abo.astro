@@ -3,6 +3,7 @@ import AboTicket from "@/components/blocks/abo-ticket.astro";
 import Button from "@/components/ui/button.astro";
 import SectionEdge from "@/components/ui/section-edge.astro";
 import { ticketsLink } from "@/config/navigation";
+import { FIXED_PRICES } from "@/lib/tickets";
 
 /** The season tickets, in design order. */
 const TICKETS = [
@@ -10,19 +11,22 @@ const TICKETS = [
     code: "Abo 6",
     title: "Any six evenings",
     detail: "Pay for five.",
-    price: 225,
+    price: FIXED_PRICES.abo6,
+    href: `${ticketsLink.href}#abo-6`,
   },
   {
     code: "Abo 12",
     title: "Twelve evenings",
     detail: "Your seat held all season.",
-    price: 420,
+    price: FIXED_PRICES.abo12,
+    href: `${ticketsLink.href}#abo-12`,
   },
   {
     code: "Under 30",
     title: "Any seat, any evening",
     detail: "Bring ID to the door.",
-    price: 15,
+    price: FIXED_PRICES.under30,
+    href: `${ticketsLink.href}#under-30`,
   },
 ];
 ---
@@ -46,7 +50,7 @@ const TICKETS = [
         <h2
           id="abo-title"
           data-reveal="lines"
-          class="mt-5 text-display-lg font-medium text-balance"
+          class="mt-5 text-display-lg font-medium"
         >
           <!-- The design's line break only holds beside the tickets, and a single column lets the heading run as wide as it fits. -->
           <span class="lg:block">Six evenings,</span>
@@ -56,17 +60,15 @@ const TICKETS = [
           Choose any six evenings in the season and pay for five. Swap a date up
           to 48 hours before, free.
         </p>
-        <Button href={ticketsLink.href} class="mt-7 lg:mt-9" data-reveal="build"
-          >Build your Abo</Button
+        <Button
+          href={`${ticketsLink.href}#abo`}
+          class="mt-7 lg:mt-9"
+          data-reveal="build">Build your Abo</Button
         >
       </div>
       <!-- The tickets sit inside the side gutter on small screens, so their notches have room to cut into the citron. -->
       <ul data-tickets class="flex flex-col gap-4.5 px-3.5 lg:px-0">
-        {
-          TICKETS.map((ticket) => (
-            <AboTicket {...ticket} href={ticketsLink.href} />
-          ))
-        }
+        {TICKETS.map((ticket) => <AboTicket {...ticket} />)}
       </ul>
     </div>
   </div>
