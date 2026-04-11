@@ -1,0 +1,145 @@
+---
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { site } from "@/config/site";
+import { writeTo } from "@/lib/mail";
+
+/** What people ask the box office, with the swap open first because the page has just promised it twice. */
+const QUESTIONS = [
+  {
+    id: "swap",
+    question: "Can I swap a date?",
+    answer: "Yes. Up to 48 hours before, free, by email or at the box office.",
+  },
+  {
+    id: "holding",
+    question: "How long are seats held?",
+    answer:
+      "Ten minutes, from the moment you add them to your basket. After that they go back on the plan for everyone.",
+  },
+  {
+    id: "step-free",
+    question: "Are there step-free seats?",
+    answer:
+      "Yes, in both rooms. A lift reaches every level, both rooms have induction loops, and we keep a wheelchair place for you when you ask.",
+    action: { label: "Ask for a place", subject: "A step-free seat" },
+  },
+  {
+    id: "gift-cards",
+    question: "Do you sell gift cards?",
+    answer:
+      "Yes, for any amount, by email or at the box office. A gift card pays for any ticket or an Abo.",
+    action: { label: "Order a gift card", subject: "A gift card" },
+  },
+  {
+    id: "groups",
+    question: "Is there a group price?",
+    answer:
+      "Yes, from ten people. Tell us the evening and how many you are, and we keep the seats together and send you the price.",
+    action: { label: "Ask for a group", subject: "A group booking" },
+  },
+  {
+    id: "cancelled",
+    question: "What if a concert is cancelled?",
+    answer:
+      "We write to everyone with a ticket. You choose another evening or your money back.",
+  },
+];
+
+/** The id of the question that starts open. */
+const OPEN = "swap";
+---
+
+<section data-questions aria-labelledby="questions-title" class="bg-ink">
+  <SectionEdge shape="dip-right" class="text-citron" />
+  <div class="bg-citron">
+    <div
+      class="mx-auto grid max-w-page items-start gap-x-20 gap-y-10 px-gutter pt-8 pb-20 md:pt-6 md:pb-24 lg:grid-cols-[minmax(0,27rem)_minmax(0,47.5rem)] lg:justify-between lg:pt-0 lg:pb-28"
+    >
+      <!-- The heading stays beside the questions while they scroll past. -->
+      <div data-questions-head data-reveal-root class="lg:sticky lg:top-16">
+        <p data-reveal="build" class="font-mono text-label uppercase">
+          Questions
+        </p>
+        <h2
+          id="questions-title"
+          data-reveal="lines"
+          class="mt-6 text-display-lg font-medium"
+        >
+          Asked at the box <span class="accent">office.</span>
+        </h2>
+        <p data-reveal="build" class="mt-6 text-body text-pretty text-ink/80">
+          Something else? Write to <a
+            href={`mailto:${site.email}`}
+            class="text-ink underline underline-offset-4 hover:no-underline"
+            >{site.email}</a
+          >. The box office opens at 12:00 on concert days.
+        </p>
+      </div>
+
+      <ul class="flex flex-col gap-3 lg:pt-11">
+        {
+          QUESTIONS.map(({ id, question, answer, action }) => {
+            const open = id === OPEN;
+            return (
+              <li
+                id={id}
+                data-question
+                data-open={open ? "" : undefined}
+                class="group/question scroll-mt-18 overflow-hidden rounded-3xl bg-paper data-open:bg-ink data-open:text-paper motion-safe:transition-colors motion-safe:duration-500"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={open ? "true" : "false"}
+                    aria-controls={`${id}-answer`}
+                    class="group/ask flex w-full items-center justify-between gap-5 rounded-3xl px-5 py-5 text-left -outline-offset-4 sm:px-7 sm:py-5.5"
+                  >
+                    <span class="text-title-sm font-medium sm:text-title-md lg:text-[1.625rem] lg:leading-tight">
+                      {question}
+                    </span>
+                    {/* The upright bar turns flat as the answer opens, so the plus becomes a minus. */}
+                    <span
+                      data-toggle
+                      class="relative grid size-10 shrink-0 place-items-center rounded-full ring-[1.5px] ring-ink ring-inset *:col-start-1 *:row-start-1 *:h-[1.5px] *:w-3.5 *:rounded-full *:bg-current group-not-data-open/question:group-hover/ask:bg-ink group-not-data-open/question:group-hover/ask:text-paper group-data-open/question:bg-citron group-data-open/question:text-ink group-data-open/question:ring-citron motion-safe:transition-colors motion-safe:duration-300"
+                      aria-hidden="true"
+                    >
+                      <span class="group-data-open/question:rotate-180 motion-safe:transition-[rotate] motion-safe:duration-700 motion-safe:ease-glide" />
+                      <span class="rotate-90 group-data-open/question:rotate-180 motion-safe:transition-[rotate] motion-safe:duration-700 motion-safe:ease-glide" />
+                    </span>
+                  </button>
+                </h3>
+                {/* A closed answer is inert so its links leave the tab order, and its row height animates between 0fr and 1fr to open without measuring. */}
+                <div
+                  id={`${id}-answer`}
+                  data-answer
+                  inert={!open}
+                  class="grid grid-rows-[0fr] group-data-open/question:grid-rows-[1fr] in-data-instant:transition-none! motion-safe:transition-[grid-template-rows] motion-safe:duration-700 motion-safe:ease-glide"
+                >
+                  <div class="overflow-hidden">
+                    <div class="flex flex-col items-start gap-4 px-5 pb-6 opacity-0 group-data-open/question:opacity-100 motion-safe:transition-opacity motion-safe:duration-500 sm:pr-20 sm:pl-7">
+                      <p class="text-body text-pretty text-paper/80">
+                        {answer}
+                      </p>
+                      {action && (
+                        <a
+                          href={writeTo(action.subject)}
+                          class="text-body-sm font-medium text-citron underline underline-offset-4 hover:no-underline"
+                        >
+                          {action.label}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/tickets/questions.ts";
+</script>
