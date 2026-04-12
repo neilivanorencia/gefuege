@@ -1,0 +1,330 @@
+---
+import Pictogram from "@/components/brand/pictogram.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { DOORS } from "@/lib/concert";
+import type { PictogramName } from "@/lib/pictograms";
+
+/** One stop of the evening, counted from the first note. */
+interface Stop {
+  /** Minutes from the first note, negative before it. */
+  at: number;
+  title: string;
+  text: string;
+  icon: PictogramName;
+  /** The element's id, for links from other pages. */
+  id?: string;
+  /** What the stretch after this stop is, for the narrow layout, where the bar is not shown. */
+  onward?: string;
+}
+
+/** How long the foyer is open before the first note, and how long a usual concert runs, in minutes. */
+const BEFORE = 90;
+const CONCERT = 105;
+/** How much of the bar the open end gets, which stands for the rest of the night and is not to scale. */
+const AFTER = 60;
+
+const STOPS: readonly Stop[] = [
+  {
+    at: -BEFORE,
+    title: "Foyer opens",
+    text: "Tickets wait at the desk under your name. Leave your coat, and the bar opens half an hour later.",
+    icon: "cloakroom",
+  },
+  {
+    at: -75,
+    title: "Foyer talk",
+    text: "Twenty minutes with a player or the composer, free with any ticket.",
+    icon: "probe",
+  },
+  {
+    at: -DOORS.ensemble,
+    title: "Room opens",
+    text: "Ushers show you to your seat. Tonight's layout is printed on your ticket.",
+    icon: "seat",
+  },
+  {
+    at: 0,
+    title: "First note",
+    text: "Doors close. Latecomers wait in the foyer for the first pause.",
+    icon: "time",
+    onward: `The concert • about ${String(CONCERT)} min`,
+  },
+  {
+    at: CONCERT,
+    title: "After hours",
+    text: "The bar stays open until midnight, and the players usually come down.",
+    icon: "bar",
+    id: "bar",
+  },
+];
+
+/**
+ * Finds a moment's place on the bar.
+ * @param minutes - Minutes from the first note.
+ * @returns Its distance from the bar's left end, in percent.
+ */
+const place = (minutes: number) =>
+  ((minutes + BEFORE) / (BEFORE + CONCERT + AFTER)) * 100;
+
+/** The three stretches of the bar. */
+const STRETCHES = [
+  {
+    label: `Foyer to first note • ${String(BEFORE)} min`,
+    from: place(-BEFORE),
+    to: place(0),
+    bar: "bg-ink-4",
+    text: "text-mist",
+  },
+  {
+    label: `The concert • about ${String(CONCERT)} min`,
+    from: place(0),
+    to: place(CONCERT),
+    bar: "bg-citron",
+    text: "text-citron",
+  },
+  {
+    label: "Bar • until midnight",
+    from: place(CONCERT),
+    to: 100,
+    // The night has no fixed end, so its stretch fades out instead of stopping.
+    bar: "bg-linear-to-r from-ink-4 from-30% to-transparent",
+    text: "text-mist",
+  },
+];
+
+/** How far below the bar each leader turns, so the ones that start later pass above the ones before them. */
+const TURNS = [0, 46, 32, 18, 32];
+/**
+ * Draws the line from a stop's moment on the bar down to its column, in a 1000 by 64 box.
+ * @param stop - The stop.
+ * @param index - Its column.
+ * @returns The path data.
+ */
+const leader = (stop: Stop, index: number) => {
+  const from = Math.max(place(stop.at) * 10, 5);
+  const to = index * 200 + 5;
+  const turn = TURNS[index] ?? 0;
+  if (index === 0) return `M${String(from)} 0V64`;
+  return `M${from.toFixed(1)} 0V${String(turn - 10)}q0 10 8 10H${String(to - 8)}q8 0 8 10V64`;
+};
+---
+
+<section
+  id="evening"
+  data-evening
+  aria-labelledby="evening-title"
+  class="bg-stone"
+>
+  <SectionEdge shape="dip-right" class="text-ink" />
+  <div class="bg-ink text-paper">
+    <div
+      class="mx-auto max-w-page px-gutter pt-10 pb-16 md:pb-20 lg:pt-4 lg:pb-26"
+    >
+      <div
+        data-evening-head
+        data-reveal-root
+        class="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end xl:grid-cols-[minmax(0,1fr)_28.75rem]"
+      >
+        <div>
+          <p
+            data-reveal="build"
+            class="font-mono text-label text-citron uppercase"
+          >
+            02 — Your evening
+          </p>
+          <h2
+            id="evening-title"
+            data-reveal="lines"
+            class="mt-6 text-display-lg font-medium"
+          >
+            <span class="lg:block">Ninety minutes</span>
+            <span class="lg:block"
+              ><span class="accent text-citron">before</span> the first note.</span
+            >
+          </h2>
+        </div>
+        <p data-reveal="build" class="text-body-lg text-paper/80">
+          Come early. The foyer, bar and cloakroom open well before the room
+          does, and the hours after the last chord are part of the evening too.
+        </p>
+      </div>
+
+      <!-- The evening to scale, with a line from each moment to its stop below. The list says the same in words, so this is only drawn. -->
+      <div
+        data-evening-bar={place(0)}
+        aria-hidden="true"
+        class="mt-14 hidden lg:block"
+      >
+        <div class="relative h-5 font-mono text-label-xs uppercase">
+          {
+            STRETCHES.map((stretch) => (
+              <span
+                data-stretch-label
+                class:list={["absolute top-0 whitespace-nowrap", stretch.text]}
+                style={`left: ${String(stretch.from)}%`}
+              >
+                {stretch.label}
+              </span>
+            ))
+          }
+        </div>
+        <!-- Above the leaders, so each one runs out from under its dot. -->
+        <div class="relative z-10 h-2.5">
+          {
+            STRETCHES.map((stretch) => (
+              <span
+                data-stretch
+                class:list={[
+                  "absolute inset-y-0 origin-left rounded-full",
+                  stretch.bar,
+                ]}
+                style={`left: ${String(stretch.from)}%; width: calc(${String(stretch.to - stretch.from)}% - 3px)`}
+              />
+            ))
+          }
+          {
+            STOPS.map((stop) => (
+              <span
+                data-tick
+                class:list={[
+                  "absolute top-1/2 -mt-1 -ml-1 size-2 rounded-full bg-ink ring-[1.5px]",
+                  stop.at === 0 ? "ring-citron" : "ring-mist",
+                ]}
+                style={`left: ${String(Math.max(place(stop.at), 0.5))}%`}
+              />
+            ))
+          }
+          {
+            /* The playhead rides in two boxes as wide as the bar, so a percentage moves it along the evening: the outer one runs it in, the inner one answers the pointer. */
+          }
+          <div data-playhead class="pointer-events-none absolute inset-0">
+            <div data-playhead-seek class="absolute inset-0">
+              <span
+                class="absolute top-1/2 -mt-2.5 -ml-2.5 size-5 rounded-full bg-vermilion ring-4 ring-ink"
+                style={`left: ${String(place(0))}%`}></span>
+            </div>
+          </div>
+        </div>
+        <div class="relative">
+          <svg
+            data-leaders
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 1000 64"
+            preserveAspectRatio="none"
+            fill="none"
+            class="block h-16 w-full overflow-visible"
+          >
+            {
+              STOPS.map((stop, index) => (
+                <path
+                  data-leader
+                  d={leader(stop, index)}
+                  stroke-width="1.5"
+                  vector-effect="non-scaling-stroke"
+                  class:list={[
+                    "data-chosen:stroke-citron motion-safe:transition-[stroke] motion-safe:duration-300",
+                    stop.at === 0 ? "stroke-citron" : "stroke-muted",
+                  ]}
+                />
+              ))
+            }
+          </svg>
+          {
+            /* The dot each leader ends on, kept out of the drawing because that is stretched to the bar's width and would squash it. */
+          }
+          {
+            STOPS.map((stop, index) => (
+              <span
+                data-leader-end
+                class:list={[
+                  "absolute bottom-0 -mb-1.25 -ml-1.25 size-2.5 rounded-full data-chosen:bg-citron motion-safe:transition-colors motion-safe:duration-300",
+                  stop.at === 0 ? "bg-citron" : "bg-muted",
+                ]}
+                style={`left: ${String(index * 20 + 0.5)}%`}
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- On narrow screens the stops hang on one line down the page, and on wide ones they stand under the bar. -->
+      <ol data-stops class="mt-12 grid md:mt-14 lg:mt-7 lg:grid-cols-5">
+        {
+          STOPS.map((stop, index) => {
+            const first = stop.at === 0;
+            const last = index === STOPS.length - 1;
+            return (
+              <li
+                id={stop.id}
+                data-stop={place(stop.at) - place(0)}
+                class:list={[
+                  "group/stop relative grid scroll-mt-24 grid-cols-[4rem_minmax(0,1fr)] gap-x-5 md:grid-cols-[6rem_10.5rem_minmax(0,1fr)] md:gap-x-8 lg:flex lg:scroll-mt-88 lg:flex-col lg:items-start lg:pr-6 lg:pb-0",
+                  !last && "pb-10",
+                ]}
+              >
+                {!last && (
+                  <span
+                    data-stop-line
+                    aria-hidden="true"
+                    class:list={[
+                      "absolute top-18 bottom-2 left-[1.9375rem] w-0.5 origin-top rounded-full md:top-26 md:left-[2.9375rem] lg:hidden",
+                      first ? "bg-citron" : "bg-ink-4",
+                    ]}
+                  />
+                )}
+                <p
+                  class:list={[
+                    "col-start-2 row-start-1 flex items-baseline gap-1.5 md:row-span-3",
+                    first && "text-citron",
+                  ]}
+                >
+                  <span class="flex text-[2.75rem] leading-none font-light tracking-[-0.045em] whitespace-nowrap tabular-nums md:text-[3.25rem] lg:text-[clamp(3rem,4.4vw,4rem)]">
+                    {stop.at !== 0 && (stop.at < 0 ? "−" : "+")}
+                    <span data-count>{Math.abs(stop.at)}</span>
+                  </span>
+                  <span class="font-mono text-label-xs text-mist uppercase">
+                    min
+                  </span>
+                </p>
+                <span
+                  data-disc
+                  class:list={[
+                    "relative col-start-1 row-span-4 row-start-1 grid size-16 place-items-center overflow-hidden rounded-full text-ink md:size-24 lg:mt-4",
+                    first
+                      ? "bg-citron [--picto-cut:var(--color-citron)]"
+                      : "bg-paper group-data-chosen/stop:[--picto-cut:var(--color-citron)]",
+                  ]}
+                >
+                  <span
+                    data-disc-fill
+                    aria-hidden="true"
+                    class="absolute inset-0 scale-0 rounded-full bg-citron"
+                  />
+                  <Pictogram
+                    name={stop.icon}
+                    class="relative size-11 md:size-17"
+                  />
+                </span>
+                <h3 class="col-start-2 mt-3 text-title-sm font-medium md:col-start-3 md:row-start-1 md:mt-1 lg:mt-6">
+                  {stop.title}
+                </h3>
+                <p class="col-start-2 mt-1.5 text-body-sm text-paper/75 md:col-start-3 md:row-start-2 lg:mt-2.5 lg:text-caption">
+                  {stop.text}
+                </p>
+                {stop.onward && (
+                  <p class="col-start-2 mt-4 font-mono text-label-xs text-citron uppercase md:col-start-3 md:row-start-3 lg:hidden">
+                    {stop.onward}
+                  </p>
+                )}
+              </li>
+            );
+          })
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/visit/evening.ts";
+</script>
