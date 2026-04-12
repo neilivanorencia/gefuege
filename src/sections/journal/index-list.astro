@@ -1,0 +1,184 @@
+---
+import StoryDate from "@/components/blocks/story-date.astro";
+import Mark from "@/components/brand/mark.astro";
+import Icon from "@/components/ui/icon.astro";
+import Photo from "@/components/ui/photo.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { stories } from "@/lib/journal";
+
+const all = await stories();
+/** The columns of a row on large screens, shared with the line that names them. */
+const COLUMNS =
+  "lg:grid-cols-[2.5rem_minmax(0,1fr)_6rem_4rem_3.5rem_2.25rem] lg:gap-x-3 lg:px-5 xl:grid-cols-[3rem_minmax(0,1fr)_7rem_5rem_4rem_2.25rem] xl:gap-x-5";
+---
+
+<section data-index aria-labelledby="index-title" class="bg-stone">
+  <SectionEdge shape="dip-right" class="text-ink" />
+  <div class="bg-ink text-paper">
+    <div
+      class="mx-auto max-w-page px-gutter pt-10 pb-18 md:pb-22 lg:pt-0 lg:pb-26"
+    >
+      <div
+        data-index-head
+        data-reveal-root
+        class="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_28.75rem] lg:items-end"
+      >
+        <div>
+          <p
+            data-reveal="build"
+            class="font-mono text-label text-citron uppercase"
+          >
+            02 — The index
+          </p>
+          <h2
+            id="index-title"
+            data-reveal="lines"
+            class="mt-6 text-display-lg font-medium"
+          >
+            <span class="lg:block">Every story,</span>
+            <span class="lg:block"
+              ><span class="accent text-citron">in</span> order.</span
+            >
+          </h2>
+        </div>
+        <p data-reveal="build" class="text-body-lg text-paper/80">
+          All {all.length} pieces so far, newest first. The next one goes up on Thursday
+          at 09:00.
+        </p>
+      </div>
+
+      <div data-index-list class="relative mt-10 lg:mt-12">
+        <!-- Names the columns for the eye only, since each row already says its kind, date and reading time in words. -->
+        <div
+          data-index-columns
+          aria-hidden="true"
+          class:list={[
+            "hidden pb-3 font-mono text-label-xs text-mist uppercase lg:grid",
+            COLUMNS,
+          ]}
+        >
+          <span>No</span>
+          <span>Title</span>
+          <span>Type</span>
+          <span>Date</span>
+          <span class="text-right">Read</span>
+        </div>
+        <!-- One citron bar serves the whole list, and index-list.ts slides it to the row under the pointer. The list lies over it on a layer of its own at all times, because gaining one on hover makes the browser redraw the text of every row. -->
+        <span
+          data-index-bar
+          class="invisible absolute inset-x-0 top-0 h-15 rounded-tile bg-citron will-change-transform"
+          aria-hidden="true"></span>
+        <ul class="relative z-10 grid gap-1.5 will-change-transform">
+          {
+            all.map((story) => (
+              <li>
+                <a
+                  href={`/journal/${story.id}`}
+                  data-row
+                  class:list={[
+                    "group/row relative grid grid-cols-[auto_minmax(0,1fr)_2rem] items-center gap-3 p-4 sm:grid-cols-[2rem_minmax(0,1fr)_2.25rem] sm:gap-y-2 lg:py-3",
+                    COLUMNS,
+                  ]}
+                >
+                  <span
+                    data-row-fill
+                    class="absolute inset-0 rounded-tile bg-paper/5 group-data-chosen/row:opacity-0"
+                    aria-hidden="true"
+                  />
+                  <span
+                    data-cell
+                    class="relative z-10 font-mono text-label-xs text-citron group-data-chosen/row:text-ink motion-safe:transition-colors motion-safe:duration-300 sm:text-mist sm:max-lg:self-start sm:max-lg:pt-1.5"
+                  >
+                    {String(story.number).padStart(2, "0")}
+                  </span>
+                  <span
+                    data-cell
+                    class="relative z-10 text-[1.25rem] leading-6.5 font-medium tracking-[-0.018em] group-data-chosen/row:text-ink motion-safe:transition-colors motion-safe:duration-300 max-sm:col-span-3 max-sm:row-start-2 sm:text-[1.3125rem] sm:leading-7 lg:max-[90rem]:text-body-lg"
+                  >
+                    {story.data.title}
+                  </span>
+                  {/* The three details share one line, over the title on phones so it gets the full width, and under it on tablets. */}
+                  <span class="col-start-2 row-start-1 flex flex-wrap gap-x-2 font-mono text-label-xs text-mist uppercase sm:max-lg:row-start-2 lg:contents">
+                    <span
+                      data-cell
+                      class="relative z-10 group-data-chosen/row:text-ink motion-safe:transition-colors motion-safe:duration-300"
+                    >
+                      {story.data.kind}
+                      <span class="lg:hidden" aria-hidden="true">
+                        {" "}
+                        •
+                      </span>
+                    </span>
+                    <span
+                      data-cell
+                      class="relative z-10 group-data-chosen/row:text-ink motion-safe:transition-colors motion-safe:duration-300"
+                    >
+                      <StoryDate
+                        weeksAgo={story.data.weeksAgo}
+                        format="day-month"
+                      />
+                      <span class="lg:hidden" aria-hidden="true">
+                        {" "}
+                        •
+                      </span>
+                    </span>
+                    <span
+                      data-cell
+                      class="relative z-10 group-data-chosen/row:text-ink motion-safe:transition-colors motion-safe:duration-300 lg:text-right"
+                    >
+                      {story.data.minutes} min
+                    </span>
+                  </span>
+                  <span
+                    data-cell
+                    class="relative z-10 col-start-3 row-start-1 grid size-8 place-items-center rounded-full bg-paper/10 group-data-chosen/row:bg-ink group-data-chosen/row:text-citron motion-safe:transition-colors motion-safe:duration-300 sm:size-9 sm:max-lg:row-span-2 lg:col-start-auto lg:row-span-1 lg:row-start-auto"
+                  >
+                    <Icon
+                      name="arrow-up-right"
+                      class="size-4 will-change-transform group-data-chosen/row:rotate-45 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-glide"
+                    />
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <!-- One picture serves the whole list too, and only shows where it fits between the titles and the details. -->
+        <div
+          data-index-thumb
+          class="pointer-events-none invisible absolute top-0 right-[25rem] z-20 hidden h-37.5 w-55 overflow-hidden rounded-tile bg-ink-3 shadow-2xl shadow-ink will-change-transform min-[85rem]:block"
+          aria-hidden="true"
+        >
+          <div data-index-reel class="will-change-transform">
+            {
+              all.map(({ data }) =>
+                data.cover ? (
+                  <Photo
+                    src={data.cover}
+                    sizes="220px"
+                    bleed
+                    class="h-37.5 w-full"
+                  />
+                ) : (
+                  data.layout && (
+                    <span class="relative block h-37.5 bg-ink-3">
+                      <Mark
+                        code={data.layout}
+                        trim
+                        class="absolute inset-[14%] size-[72%]"
+                      />
+                    </span>
+                  )
+                ),
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/journal/index-list.ts";
+</script>
