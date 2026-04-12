@@ -1,0 +1,289 @@
+---
+import foyer from "@/assets/rooms/foyer.jpg";
+import Pictogram from "@/components/brand/pictogram.astro";
+import Icon from "@/components/ui/icon.astro";
+import Photo from "@/components/ui/photo.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { site } from "@/config/site";
+import { writeTo } from "@/lib/mail";
+import type { PictogramName } from "@/lib/pictograms";
+
+/** One stop on the way in. From tablets up it stands at a fixed place along the drawn route, given by its classes. */
+interface Stop {
+  title: string;
+  text: string;
+  /** How far along the route's path it lies, where `end` is the path's far end. */
+  along: number | "end";
+  /** Where its words stand on the wide route. */
+  place: string;
+  /** Where its node sits on the line, measured from its words. */
+  node: string;
+}
+
+const ABOVE = "md:-bottom-7.5";
+const STOPS: readonly Stop[] = [
+  {
+    title: "Quay",
+    text: "Level from the water",
+    along: 0,
+    place: "md:left-0 md:bottom-15.5 md:w-[17%]",
+    node: `${ABOVE} md:-left-2.5`,
+  },
+  {
+    title: "North door",
+    text: "Automatic, 1.6 m wide",
+    along: 240,
+    place: "md:left-[18.9%] md:bottom-15.5 md:w-[19%]",
+    node: `${ABOVE} md:-left-2.5`,
+  },
+  {
+    title: "Foyer",
+    text: "Desk, bar, cloakroom",
+    along: 510,
+    place: "md:left-[40.2%] md:bottom-15.5 md:w-[14%] xl:w-[17%]",
+    node: `${ABOVE} md:-left-2.5`,
+  },
+  {
+    title: "Ramp 1:20",
+    text: "Up to the stalls",
+    along: 909,
+    place: "md:left-[69.3%] md:top-34.5",
+    node: "md:-top-11.25 md:left-0",
+  },
+  {
+    title: "Your seat",
+    text: "Eight spaces, row 1",
+    along: "end",
+    place: "md:right-0 md:bottom-29.5 md:text-right",
+    node: `${ABOVE} md:-right-2.5`,
+  },
+];
+/** The rider waits after this many stops, where the ground is still flat. */
+const RIDER_AFTER = 3;
+
+/** What else makes the way in easy. */
+const HELP: readonly {
+  icon: PictogramName;
+  title: string;
+  text: string;
+  where: string;
+}[] = [
+  {
+    icon: "lift",
+    title: "Lifts to every floor",
+    text: "Galleries and the Fugenraum, with seats held near each lift.",
+    where: "Every room",
+  },
+  {
+    icon: "ticket",
+    title: "Companions go free",
+    text: "Bring the person who helps you. Book both seats in one go.",
+    where: "Every concert",
+  },
+  {
+    icon: "hearing",
+    title: "Hearing loop",
+    text: "In both rooms and at the desk. Switch your aid to T.",
+    where: "Rooms • Desk",
+  },
+];
+---
+
+<section data-access aria-labelledby="access-title" class="bg-ink">
+  <SectionEdge shape="mount-right" class="text-citron" />
+  <div class="bg-citron">
+    <div
+      class="mx-auto max-w-page px-gutter pt-10 pb-20 md:pb-24 lg:pt-12 lg:pb-28"
+    >
+      <div
+        data-access-head
+        data-reveal-root
+        class="grid gap-x-10 gap-y-10 lg:grid-cols-2"
+      >
+        <div>
+          <p data-reveal="build" class="font-mono text-label uppercase">
+            03 — Access
+          </p>
+          <h2
+            id="access-title"
+            data-reveal="lines"
+            class="mt-6 text-display-lg font-medium"
+          >
+            Step-free from the street to <span class="accent">your</span> seat.
+          </h2>
+        </div>
+        <Photo
+          src={foyer}
+          alt="The foyer behind its glass front, tables standing on one level floor that runs out to the street"
+          sizes="(min-width: 90rem) 620px, (min-width: 64rem) 44vw, 90vw"
+          data-reveal="media"
+          class="aspect-3/2 w-full sm:aspect-21/9"
+          imageClass="object-[50%_70%]"
+        />
+      </div>
+
+      <!-- The way in as one line: down the page on phones, and from tablets up along the building with its ramp drawn to scale. -->
+      <ol data-way class="relative mt-12 md:mt-16 md:h-45 lg:mt-14">
+        <li aria-hidden="true" class="absolute inset-0 max-md:hidden">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 1270 180"
+            preserveAspectRatio="none"
+            fill="none"
+            class="size-full overflow-visible"
+          >
+            <path
+              data-way-path
+              d="M0 138H794C890 138 880 82 986 82H1270"
+              stroke-width="6"
+              vector-effect="non-scaling-stroke"
+              class="stroke-ink"></path>
+          </svg>
+        </li>
+        {
+          STOPS.map((stop, index) => (
+            <>
+              {index === RIDER_AFTER && (
+                <li
+                  data-way-stop
+                  data-along="750"
+                  class="relative grid min-h-24 grid-cols-[3.5rem_minmax(0,1fr)] items-start md:static md:block md:min-h-0"
+                >
+                  <span
+                    data-way-line
+                    aria-hidden="true"
+                    class="absolute top-3 -bottom-3 left-[1.5625rem] w-1.5 origin-top bg-ink md:hidden"
+                  />
+                  <div
+                    data-rider
+                    class="relative z-10 size-14 md:absolute md:top-34.5 md:left-[59.06%] md:-mt-7 md:-ml-7 xl:-mt-10 xl:-ml-10 xl:size-20"
+                  >
+                    <div data-rider-seek class="absolute inset-0">
+                      <div data-rider-disc class="absolute inset-0">
+                        <span
+                          aria-hidden="true"
+                          class="absolute -inset-2 rounded-full ring-1 ring-ink/55 ring-inset"
+                        />
+                        <span
+                          aria-hidden="true"
+                          class="absolute -inset-4.5 rounded-full ring-1 ring-ink/25 ring-inset max-md:hidden"
+                        />
+                        <span class="absolute inset-0 grid place-items-center rounded-full bg-ink text-citron">
+                          <Pictogram name="access" class="size-11 xl:size-16" />
+                        </span>
+                      </div>
+                      <p
+                        data-rider-label
+                        class="absolute top-1/2 left-full ml-5 -translate-y-1/2 font-mono text-label whitespace-nowrap uppercase md:top-auto md:bottom-full md:left-1/2 md:mb-5.5 md:ml-0 md:-translate-x-1/2 md:translate-y-0 md:text-label-xs"
+                      >
+                        <span data-rider-tag>You, 0 steps</span>
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              )}
+              <li
+                data-way-stop
+                data-along={stop.along}
+                class:list={[
+                  "relative grid grid-cols-[3.5rem_minmax(0,1fr)] md:absolute md:block",
+                  index < STOPS.length - 1 && "pb-9 md:pb-0",
+                  stop.place,
+                ]}
+              >
+                {index < STOPS.length - 1 && (
+                  <span
+                    data-way-line
+                    aria-hidden="true"
+                    class="absolute top-3 -bottom-3 left-[1.5625rem] w-1.5 origin-top bg-ink md:hidden"
+                  />
+                )}
+                <span
+                  data-way-node
+                  aria-hidden="true"
+                  class:list={[
+                    "relative col-start-1 row-span-2 mt-0.5 size-5 justify-self-center rounded-full ring-5 ring-ink ring-inset md:absolute md:mt-0",
+                    stop.along === "end"
+                      ? "bg-vermilion outline-2 outline-offset-6 outline-vermilion"
+                      : "bg-citron",
+                    stop.node,
+                  ]}
+                />
+                <h3
+                  data-way-words
+                  class="col-start-2 ml-5 font-mono text-label leading-6 font-normal uppercase md:ml-0 md:text-label-sm"
+                >
+                  {stop.title}
+                </h3>
+                <p
+                  data-way-words
+                  class="col-start-2 ml-5 text-body-sm text-ink/80 md:ml-0 md:text-caption"
+                >
+                  {stop.text}
+                </p>
+              </li>
+            </>
+          ))
+        }
+      </ol>
+
+      <ul
+        class="mt-14 grid gap-3 sm:grid-cols-2 sm:gap-5 md:mt-16 lg:mt-14 lg:grid-cols-4"
+      >
+        {
+          HELP.map((item) => (
+            <li data-help class="group/help">
+              <div class="flex h-full flex-col rounded-card bg-paper p-5 group-hover/help:-translate-y-1.5 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-glide lg:min-h-54">
+                <div class="flex items-start justify-between gap-4">
+                  <Pictogram
+                    name={item.icon}
+                    class:list={[
+                      "size-14 motion-safe:transition-[rotate] motion-safe:duration-700 motion-safe:ease-glide lg:size-16",
+                      item.icon === "lift"
+                        ? "group-hover/help:*:data-[part=down]:translate-y-0.5 group-hover/help:*:data-[part=up]:-translate-y-0.5 motion-safe:*:transition-[translate] motion-safe:*:duration-700 motion-safe:*:ease-glide"
+                        : "group-hover/help:-rotate-8",
+                    ]}
+                  />
+                  <p class="font-mono text-label-xs whitespace-nowrap text-muted uppercase">
+                    {item.where}
+                  </p>
+                </div>
+                <h3 class="mt-6 text-title-sm font-medium lg:mt-auto lg:pt-5">
+                  {item.title}
+                </h3>
+                <p class="mt-1.5 text-caption text-muted">{item.text}</p>
+              </div>
+            </li>
+          ))
+        }
+        <li data-help class="group/help">
+          <a
+            href={writeTo("Access for my visit")}
+            class="flex h-full flex-col rounded-card bg-ink p-5 text-paper group-hover/help:-translate-y-1.5 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-glide lg:min-h-54"
+          >
+            <span class="flex items-start justify-between gap-4">
+              <span class="font-mono text-label-xs text-citron uppercase"
+                >Tell us what you need</span
+              >
+              <span
+                class="grid size-10 shrink-0 place-items-center rounded-full bg-citron text-ink"
+                ><Icon
+                  name="arrow-up-right"
+                  class="size-4.5 group-hover/help:rotate-45 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-glide"
+                /></span
+              >
+            </span>
+            <span class="mt-6 text-body-lg font-medium lg:mt-auto lg:pt-5">
+              Aisle seats, quiet corners, early entry: ask and we hold them.
+            </span>
+            <span class="mt-2 text-caption text-citron">{site.email}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/visit/access.ts";
+</script>
