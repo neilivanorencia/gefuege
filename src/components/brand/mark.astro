@@ -1,20 +1,22 @@
 ---
 import { getCollection } from "astro:content";
 
-import { MARK_PROJECTION, platformsOf } from "@/lib/isometric";
+import { boundsOf, MARK_PROJECTION, platformsOf } from "@/lib/isometric";
 
 /** The props of a layout's mark, the isometric drawing of one arrangement of platforms. */
 interface Props {
   /** The layout to draw, such as `L07`, the primary mark. */
   code: string;
   class?: string;
+  /** Trims the empty space above and around the drawing, so it can be centred by eye. Marks that share a size leave this out. */
+  trim?: boolean;
   /** Gives screen readers a name for the mark, which is otherwise decorative. */
   label?: string;
   /** Data attributes forwarded to the svg root. */
   [data: `data-${string}`]: string | boolean | undefined;
 }
 
-const { code, class: className, label, ...rest } = Astro.props;
+const { code, class: className, trim = false, label, ...rest } = Astro.props;
 const layouts = await getCollection("layouts");
 const layout = layouts.find((entry) => entry.data.code === code);
 // A mistyped code fails the build, so a broken mark never ships.
@@ -25,7 +27,7 @@ const platforms = platformsOf(layout.data.mark, MARK_PROJECTION);
 
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 256 256"
+  viewBox={trim ? boundsOf(layout.data.mark, MARK_PROJECTION) : "0 0 256 256"}
   class:list={["shrink-0 overflow-visible", className]}
   role={label ? "img" : undefined}
   aria-label={label}

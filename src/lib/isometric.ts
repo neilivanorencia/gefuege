@@ -117,6 +117,28 @@ export function platformFaces(
 }
 
 /**
+ * Measures the box a drawn grid fills, for a drawing that has to sit in the exact middle of its frame.
+ * @param grid - The layout grid that is drawn.
+ * @param projection - How the grid is projected.
+ * @returns The box as an SVG `viewBox`.
+ */
+export function boundsOf(grid: LayoutGrid, projection: Projection): string {
+  const { originX, originY, stepX, stepY, halfWidth, halfHeight } = projection;
+  const last = grid.heights.length - 1;
+  const left = originX - last * stepX - halfWidth;
+  const top = Math.min(
+    ...grid.heights.flatMap((cells, row) =>
+      cells.map(
+        (height, column) =>
+          originY + (row + column) * stepY - height - halfHeight,
+      ),
+    ),
+  );
+  const bottom = originY + 2 * last * stepY + halfHeight;
+  return [left, top, 2 * (originX - left), bottom - top].join(" ");
+}
+
+/**
  * Turns corner points into a closed SVG path.
  * @param points - Corners as `[x, y]` pairs, in drawing order.
  * @returns SVG path data.
