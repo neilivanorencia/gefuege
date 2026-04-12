@@ -1,0 +1,16 @@
+---
+import Base from "@/layouts/base.astro";
+import Hero from "@/sections/journal/hero.astro";
+import IndexList from "@/sections/journal/index-list.astro";
+import Latest from "@/sections/journal/latest.astro";
+---
+
+<!-- The newest story, the three after it, then every story in a list. -->
+<Base
+  title="Journal"
+  description="Essays, rehearsal diaries, layout notes and interviews from Gefüge, the Basel concert hall that rebuilds its room for every concert. A new piece every Thursday."
+>
+  <Hero />
+  <Latest />
+  <IndexList />
+</Base>
