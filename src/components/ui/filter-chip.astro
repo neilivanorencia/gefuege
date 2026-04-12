@@ -1,0 +1,21 @@
+---
+/** The props of one choice in a row of filters, with its label in the slot. */
+interface Props {
+  /** Whether it is the choice the page opens with. */
+  pressed: boolean;
+  /** Data attributes forwarded to the button, which say what it filters by. */
+  [data: `data-${string}`]: string | boolean | undefined;
+}
+
+const { pressed, ...rest } = Astro.props;
+---
+
+<button
+  type="button"
+  data-filter
+  aria-pressed={pressed ? "true" : "false"}
+  class="h-10 shrink-0 rounded-full px-4 text-caption whitespace-nowrap ring-1 ring-ink ring-inset hover:bg-ink/8 active:scale-[0.97] aria-pressed:bg-ink aria-pressed:text-paper motion-safe:transition-[background-color,color,scale] motion-safe:duration-300"
+  {...rest}
+>
+  <slot />
+</button>

@@ -1,6 +1,7 @@
 ---
 import EveningRow from "@/components/blocks/evening-row.astro";
 import Button from "@/components/ui/button.astro";
+import FilterChip from "@/components/ui/filter-chip.astro";
 import { monthDate, seasonByMonth } from "@/lib/programme";
 import { builtDay } from "@/lib/season";
 
@@ -37,16 +38,13 @@ const months = await seasonByMonth();
     >
       {
         FILTERS.map((filter, index) => (
-          <button
-            type="button"
-            data-filter
+          <FilterChip
+            pressed={index === 0}
             data-room={filter.room}
             data-series={filter.series}
-            aria-pressed={index === 0 ? "true" : "false"}
-            class="h-10 shrink-0 rounded-full px-4 text-caption whitespace-nowrap ring-1 ring-ink ring-inset hover:bg-ink/8 active:scale-[0.97] aria-pressed:bg-ink aria-pressed:text-paper motion-safe:transition-[background-color,color,scale] motion-safe:duration-300"
           >
             {filter.label}
-          </button>
+          </FilterChip>
         ))
       }
     </div>
