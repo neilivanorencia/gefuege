@@ -27,7 +27,6 @@
   --color-citron-2: oklch(79.4% 0.139 105.9);
   --color-citron-3: oklch(68.1% 0.124 106);
   --color-vermilion: oklch(62.2% 0.198 32.4);
-  /* Translucent grades that `photo-wash.astro` lays over photos with blend modes. */
   --color-wash-dark: oklch(24.8% 0.048 273.8);
   --color-wash-warm: oklch(89.3% 0.079 86.2 / 12%);
 
@@ -119,7 +118,7 @@
   }
 
   /* Hides the published dates until rolling-dates has shifted them, so no stale date flashes. */
-  [data-dates="pending"] [data-date] {
+  [data-dates="pending"] :is([data-date], [data-weeks-ago]) {
     visibility: hidden;
   }
 

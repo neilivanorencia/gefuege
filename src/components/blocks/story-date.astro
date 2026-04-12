@@ -1,0 +1,18 @@
+---
+import { formatDay, storyDay } from "@/lib/season";
+
+/** The props of the day a Journal story went up. */
+interface Props {
+  /** Whole weeks before the newest story. */
+  weeksAgo: number;
+  /** One of the `data-date-format` names. */
+  format: "day-month" | "day-month-year";
+}
+
+const { weeksAgo, format } = Astro.props;
+---
+
+<!-- Printed for the build's own week, and set again for the visitor's by rolling-dates.ts. -->
+<span data-weeks-ago={weeksAgo} data-date-format={format}
+  >{formatDay(storyDay(new Date(), weeksAgo), format)}</span
+>

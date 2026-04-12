@@ -1,4 +1,4 @@
-import { formatDay, seasonOffset, shiftDay } from "@/lib/season";
+import { formatDay, seasonOffset, shiftDay, storyDay } from "@/lib/season";
 
 // The site is a concept with a fixed season, so every visit rolls it forward to open next month and the programme never looks out of date.
 const root = document.documentElement;
@@ -19,6 +19,16 @@ try {
         : formatDay(shiftDay(date, months), element.dataset.dateFormat ?? "");
       if (text !== undefined) element.textContent = text;
     }
+  }
+  // Journal stories count back from this week's Thursday, so the newest is never more than a week old.
+  for (const element of document.querySelectorAll<HTMLElement>(
+    "[data-weeks-ago]",
+  )) {
+    const text = formatDay(
+      storyDay(today, Number(element.dataset.weeksAgo)),
+      element.dataset.dateFormat ?? "",
+    );
+    if (text !== undefined) element.textContent = text;
   }
   // Years always show the visitor's current year.
   for (const element of document.querySelectorAll("[data-year]")) {
