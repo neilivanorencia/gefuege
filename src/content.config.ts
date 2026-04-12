@@ -130,4 +130,33 @@ const ensemble = defineCollection({
     }),
 });
 
-export const collections = { layouts, concerts, ensemble };
+/** The Journal's stories, one a week, placed by how many weeks lie between them and the newest. */
+const journal = defineCollection({
+  loader: glob({ pattern: "*.md", base: "src/content/journal" }),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string(),
+        kind: z.enum(["Essay", "Diary", "Layouts", "Interview"]),
+        // Whole weeks before the newest story, so no content file holds a date that can go stale.
+        weeksAgo: z.number().int().nonnegative(),
+        // The reading time.
+        minutes: z.number().int().positive(),
+        // One or two sentences for the story's card.
+        summary: z.string(),
+        // A story is pictured by a photo or by the mark of the layout it is about.
+        cover: image().optional(),
+        layout: z
+          .string()
+          .regex(/^L\d{2}$/)
+          .optional(),
+      })
+      .refine(
+        (story) => (story.cover === undefined) !== (story.layout === undefined),
+        {
+          message: "A story needs either a cover or a layout, not both.",
+        },
+      ),
+});
+
+export const collections = { layouts, concerts, ensemble, journal };
