@@ -1,0 +1,181 @@
+---
+import StoryDate from "@/components/blocks/story-date.astro";
+import Button from "@/components/ui/button.astro";
+import Photo from "@/components/ui/photo.astro";
+import { stories, STORY_KINDS } from "@/lib/journal";
+
+const all = await stories();
+const [featured] = all;
+if (!featured?.data.cover)
+  throw new Error("The newest story opens the Journal, so it needs a cover.");
+const { title, kind, minutes, weeksAgo, cover } = featured.data;
+
+/** The Journal in three numbers, each counted from its stories. */
+const FACTS = [
+  { count: all.length, label: "Pieces so far" },
+  { count: STORY_KINDS.length, label: "Kinds of story" },
+  {
+    count: Math.round(
+      all.reduce((total, story) => total + story.data.minutes, 0) / all.length,
+    ),
+    unit: "Min",
+    label: "Average read",
+  },
+];
+---
+
+<section
+  data-journal-hero
+  data-reveal-root
+  aria-labelledby="journal-title"
+  class="relative flex flex-col bg-paper pt-22 lg:min-h-[max(43rem,min(100svh,56rem))] lg:pt-27.5 [&[data-pending]_[data-reveal]]:invisible"
+>
+  <!-- Holds the copy back until hero.ts has set its starting states, and lets it show after three seconds whatever happens. -->
+  <script is:inline>
+    {
+      const section = document.currentScript?.parentElement;
+      if (
+        section &&
+        matchMedia("(prefers-reduced-motion: no-preference)").matches
+      ) {
+        section.dataset.pending = "";
+        setTimeout(() => {
+          delete section.dataset.pending;
+        }, 3000);
+      }
+    }
+  </script>
+
+  <div
+    class="mx-auto flex w-full max-w-page flex-1 flex-col px-gutter pt-10 md:pt-14 lg:pb-14 short:pt-8 short:pb-9"
+  >
+    <div class="lg:max-w-[min(41.4vw-var(--spacing-gutter),31.25rem)]">
+      <p data-reveal="build" class="font-mono text-label uppercase">
+        Journal • Notes from the hall
+      </p>
+      <h1
+        id="journal-title"
+        data-reveal="lines"
+        class="mt-6 text-display-2xl font-medium max-md:text-[14vw] md:max-lg:text-[6.9vw] short:mt-4 short:text-display-xl"
+      >
+        <span class="block md:max-lg:inline">Written</span>
+        <span class="block accent md:max-lg:inline">between</span>
+        <span class="block md:max-lg:inline">rehearsals.</span>
+      </h1>
+      <p data-reveal="build" class="mt-6 text-lede text-ink/90 short:mt-4">
+        Essays, rehearsal diaries and layout notes from the people who rebuild
+        the room each evening. A new piece every Thursday.
+      </p>
+    </div>
+
+    <!-- On phones each number gets a line of its own, and from there up the three stand side by side. -->
+    <dl
+      class="grid pt-10 sm:grid-cols-3 sm:gap-4 sm:pt-12 md:gap-6 md:pt-14 lg:mt-auto lg:max-w-[min(41.4vw-var(--spacing-gutter),31.25rem)] lg:gap-4 lg:pt-10 xl:gap-6 short:pt-6"
+    >
+      {
+        FACTS.map((fact) => (
+          <div
+            data-reveal="build"
+            class="flex items-center justify-between gap-6 border-t border-ink/60 py-3.5 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-2.5 sm:pb-0"
+          >
+            <dt class="font-mono text-label whitespace-nowrap uppercase sm:text-label-xs">
+              {fact.label}
+            </dt>
+            <dd class="flex items-baseline gap-2 text-[2.75rem] leading-none font-light tracking-[-0.04em] tabular-nums sm:text-[3rem] lg:text-[2.5rem] xl:text-[3rem]">
+              <span data-count>{fact.count}</span>
+              {fact.unit && (
+                <span class="font-mono text-label-xs uppercase">
+                  {fact.unit}
+                </span>
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <!-- The newest story: on wide screens its photo runs off the right edge and its title sits in the corner cut out of it, and on narrow ones the title follows the photo. -->
+  <article
+    class="group/featured relative mt-10 md:mt-14 lg:absolute lg:top-27.5 lg:right-0 lg:bottom-0 lg:left-[44.4%] lg:mt-0"
+  >
+    <Photo
+      src={cover}
+      alt="Ensemble Gefüge playing on the open floor in a half circle, seen from the balcony"
+      shape="journal"
+      bleed
+      sizes="(min-width: 64rem) 75vw, 100vw"
+      loading="eager"
+      data-reveal="media"
+      class="aspect-4/3 max-lg:[clip-path:none]! sm:aspect-video lg:absolute lg:inset-0 lg:aspect-auto"
+      imageClass="will-change-transform object-[62%_50%] group-hover/featured:scale-[1.03] motion-safe:transition-transform motion-safe:duration-1000 motion-safe:ease-glide lg:object-[70%_50%]"
+    />
+
+    <!-- The publishing day as a stamp, whose ring of dots turns with the scroll. -->
+    <p
+      data-reveal="pop"
+      class="absolute top-5 right-gutter grid size-28 place-items-center rounded-full bg-citron text-center sm:top-8 sm:size-37.5 lg:top-10 short:size-32"
+    >
+      <svg
+        data-stamp-ring
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 150 150"
+        fill="none"
+        class="absolute inset-0 size-full stroke-ink"
+        aria-hidden="true"
+      >
+        <circle
+          cx="75"
+          cy="75"
+          r="64"
+          pathLength="80"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-dasharray="0 2"></circle>
+      </svg>
+      <span
+        class="flex flex-col items-center gap-0.5 font-mono text-[0.5625rem] leading-tight tracking-[0.055em] uppercase sm:gap-1 sm:text-label-xs"
+      >
+        New every
+        <span
+          class="font-sans text-[1.75rem] leading-none font-medium tracking-[-0.04em] normal-case sm:text-[2.75rem] short:text-[2.25rem]"
+          >Thu</span
+        >
+        at 09:00
+      </span>
+    </p>
+
+    <div
+      class="flex flex-col items-start px-gutter pt-7 pb-14 md:pb-18 lg:absolute lg:bottom-0 lg:left-0 lg:h-[38%] lg:w-1/2 lg:justify-end lg:p-0 lg:pb-8 lg:pl-8 xl:pl-10 short:pb-5"
+    >
+      <p
+        data-reveal="build"
+        class="flex flex-wrap items-center gap-2.5 font-mono text-label-xs uppercase"
+      >
+        <span class="rounded-full bg-citron px-2.5 py-1.25"
+          >Featured {kind}</span
+        >
+        <span class="text-muted">{minutes} min read</span>
+        <span class="text-muted lg:hidden"
+          >• <StoryDate weeksAgo={weeksAgo} format="day-month-year" /></span
+        >
+      </p>
+      <h2
+        data-reveal="lines"
+        class="mt-3.5 text-title-lg font-medium max-lg:text-[clamp(1.625rem,4.4vw,2.25rem)] short:mt-2.5"
+      >
+        {title}
+      </h2>
+      <!-- The link stretches over the photo too, so the whole story is one target. -->
+      <Button
+        href={`/journal/${featured.id}`}
+        data-reveal="build"
+        class="mt-5 lg:mt-3.5">Read the {kind.toLowerCase()}</Button
+      >
+    </div>
+  </article>
+</section>
+
+<script>
+  import "@/sections/journal/hero.ts";
+</script>
