@@ -1,0 +1,63 @@
+---
+import StoryCard from "@/components/blocks/story-card.astro";
+import FilterChip from "@/components/ui/filter-chip.astro";
+import { stories, STORY_KINDS } from "@/lib/journal";
+
+const all = await stories();
+---
+
+<!-- The three stories after the featured one, or the three newest of one kind. -->
+<section data-latest aria-labelledby="latest-title" class="bg-stone">
+  <div
+    class="mx-auto max-w-page px-gutter pt-16 pb-14 md:pt-20 md:pb-18 lg:pb-15"
+  >
+    <div
+      data-latest-head
+      data-reveal-root
+      class="flex flex-col gap-x-10 gap-y-7 lg:flex-row lg:items-end lg:justify-between"
+    >
+      <div>
+        <p data-reveal="build" class="font-mono text-label uppercase">
+          01 — Latest
+        </p>
+        <h2
+          id="latest-title"
+          data-reveal="lines"
+          class="mt-6 text-display-lg font-medium"
+        >
+          <span class="lg:block">New from</span>
+          <span class="lg:block"
+            ><span class="accent">the</span> desk and stage.</span
+          >
+        </h2>
+      </div>
+      <div
+        role="group"
+        aria-label="Filter the stories"
+        data-reveal="build"
+        class="-mx-gutter flex gap-2 overflow-x-auto px-gutter py-1 [scrollbar-width:none] lg:mx-0 lg:px-0"
+      >
+        <FilterChip pressed data-kind="">All</FilterChip>
+        {
+          STORY_KINDS.map(({ kind, plural }) => (
+            <FilterChip pressed={false} data-kind={kind}>
+              {plural}
+            </FilterChip>
+          ))
+        }
+      </div>
+    </div>
+
+    <ul class="mt-8 grid gap-5 md:mt-10 lg:grid-cols-3">
+      {
+        all.map((story, index) => (
+          <StoryCard story={story} hidden={index === 0 || index > 3} />
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import "@/sections/journal/latest.ts";
+</script>
