@@ -1,4 +1,4 @@
-import { addBuild, addSettle, buildEach, IN_TURN } from "@/lib/build";
+import { addBuild, addSettle, BUILD, buildEach } from "@/lib/build";
 import { chooseOnHover } from "@/lib/choice";
 import { gsap } from "@/lib/gsap";
 import { withMotion } from "@/lib/reduced-motion";
@@ -10,19 +10,11 @@ const section = document.querySelector<HTMLElement>("[data-index]");
 /** Pixels the picture leans towards the pointer, either way from its place. */
 const LEAN = 16;
 
-/** The pace of the rows, which start just under the screen and follow closely, so twelve of them keep up with the scroll. */
-const PACE = {
-  ...IN_TURN,
-  step: 0.05,
-  leave: 0.1,
-  exit: 0.9,
-  enter: "top 110%",
-};
 /** The corner of a row's panel, which the reveal keeps round where a horizontal stretch would squash it. */
 const CORNER = "var(--radius-tile)";
 
 /**
- * Makes one row's build, its panel drawing across before its cells rise in reading order.
+ * Makes one row's build, its panel drawing across while its cells rise along it in reading order.
  * @param row - The story's row.
  * @returns A paused timeline.
  */
@@ -32,12 +24,12 @@ function buildRow(row: HTMLElement): gsap.core.Timeline {
     { clipPath: `inset(0% 100% 0% 0% round ${CORNER})` },
     {
       clipPath: `inset(0% 0% 0% 0% round ${CORNER})`,
-      duration: 0.9,
-      ease: "power3.out",
+      duration: BUILD.duration,
+      ease: "power2.inOut",
       clearProps: "clipPath",
     },
   );
-  return addSettle(timeline, row.querySelectorAll("[data-cell]"), 0.05, 0.03);
+  return addSettle(timeline, row.querySelectorAll("[data-cell]"), 0.15, 0.07);
 }
 
 /**
@@ -137,20 +129,18 @@ if (section) {
   const rows = gsap.utils.toArray<HTMLElement>("[data-row]", section);
 
   withMotion(() => {
-    // The heading, the column names and each row share the same line, so the index fills from the top down and empties from the bottom up.
+    // The heading, the column names and the rows share the same lines, so the index fills from the top down and empties from the bottom up.
     buildEach(
       gsap.utils.toArray<HTMLElement>(
         "[data-index-head], [data-index-columns], [data-row]",
         section,
       ),
       (item) => {
-        if (item.dataset.revealRoot !== undefined)
-          return buildReveal(item, IN_TURN.step);
+        if (item.dataset.revealRoot !== undefined) return buildReveal(item);
         if (item.dataset.row !== undefined) return buildRow(item);
         return addBuild(gsap.timeline({ paused: true }), item);
       },
       true,
-      PACE,
     );
   }, section);
 
