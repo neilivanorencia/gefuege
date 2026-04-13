@@ -18,27 +18,24 @@ export const BUILD = {
   enter: "top 80%",
 } as const;
 
-/** A slower pace for `buildEach`, where each part is seen to arrive and leave after the one before it. */
-export const IN_TURN = {
-  /** Seconds between one part and the next. */
-  step: 0.14,
-  /** Seconds between one part and the next as they leave. */
-  leave: 0.14,
-  /** Seconds an item takes to leave, long enough for its own parts to go one by one. */
-  exit: 1.2,
-  /** Close to the bottom edge, so a quick scroll never runs ahead of the parts and shows an empty floor. */
-  enter: "top 94%",
-} as const;
-
-/** The timing of a list that `buildEach` runs. */
-type Pace = Record<"step" | "leave" | "exit", number> & { enter: string };
-
-/** Lowered and hidden, with any CSS hover transition on transform held off so it cannot chase the tween. */
-export const SUNK = { y: 40, autoAlpha: 0, transition: "none" };
-/** In place and shown. */
-const BUILT = { y: 0, autoAlpha: 1, transition: "none" };
+/**
+ * Lowered and hidden, with any CSS hover transition on transform held off so it cannot chase the tween.
+ */
+export const SUNK = {
+  y: 40,
+  opacity: 0,
+  pointerEvents: "none",
+  transition: "none",
+};
+/** In place and shown, and open to the pointer unless the item around it is down. */
+export const BUILT = {
+  y: 0,
+  opacity: 1,
+  pointerEvents: "inherit",
+  transition: "none",
+};
 /** The inline styles a finished build leaves behind, cleared so the stylesheet takes over again. */
-export const BUILT_PROPS = "transform,opacity,visibility,transition";
+export const BUILT_PROPS = "transform,opacity,pointerEvents,transition";
 
 /**
  * Adds the rise of some elements to a timeline, one after another in the order given.
@@ -78,7 +75,7 @@ export function addSettle(
   timeline: gsap.core.Timeline,
   targets: gsap.TweenTarget,
   at: gsap.Position = 0,
-  step: number = IN_TURN.step,
+  step = 0.14,
 ): gsap.core.Timeline {
   return timeline.fromTo(
     targets,
@@ -165,7 +162,8 @@ export function setUp(
   up: boolean,
 ) {
   timeline.data = up;
-  gsap.set(item, { pointerEvents: up ? "" : "none" });
+  // The stylesheet turns this into a hold on the pointer that outranks the inline styles a build writes on its way out.
+  item.toggleAttribute("data-down", !up);
   if (!up) item.dispatchEvent(new Event(DOWN_EVENT, { bubbles: true }));
 }
 
@@ -174,17 +172,15 @@ export function setUp(
  * @param items - The items to build.
  * @param make - Makes one item's paused build timeline, which the strike plays backwards.
  * @param calm - Moves the line up a little and lets the exit show from its first frame, so an item is seen leaving without a gap opening under it.
- * @param pace - Seconds between one item and the next on the way in and out, seconds a calm exit takes, and where a calm list starts to build.
  * @returns The timeline made for each item.
  */
 export function buildEach<T extends Element>(
   items: T[],
   make: (item: T) => gsap.core.Timeline,
   calm = false,
-  pace: Pace = BUILD,
 ): Map<T, gsap.core.Timeline> {
   const timelines = new Map(items.map((item) => [item, make(item)]));
-  gsap.set(items, { pointerEvents: "none" });
+  for (const item of items) item.toggleAttribute("data-down", true);
   /** The pending start of each item, cancelled when the scroll turns before it plays. */
   const waits = new Map<T, gsap.core.Tween>();
   /** The share of the screen height below which an item leaves on the way back up. */
@@ -231,7 +227,7 @@ export function buildEach<T extends Element>(
           } else if (calm) {
             // A plain reverse starts on the build's slow tail and shows nothing for a third of a second, so the playhead sets off quicker and the exit is seen at once.
             timeline.tweenTo(0, {
-              duration: pace.exit * timeline.progress(),
+              duration: BUILD.exit * timeline.progress(),
               ease: "power1.out",
             });
           } else timeline.timeScale(BUILD.strike).reverse();
@@ -239,15 +235,15 @@ export function buildEach<T extends Element>(
       );
       // An item the scroll has already carried off the screen takes no turn, so the ones on it do not wait.
       const { top, bottom } = item.getBoundingClientRect();
-      if (forwards && bottom > 0) at += pace.step;
-      if (!forwards && top < innerHeight) at += pace.leave;
+      if (forwards && bottom > 0) at += BUILD.step;
+      if (!forwards && top < innerHeight) at += BUILD.leave;
     }
     queue.free = now + at;
   };
   // Late enough that an item is on screen when it rises, and early enough that it is gone before the bottom edge on the way back up.
   const exit = `top ${String(line * 100)}%`;
   // A list that builds lower down than it leaves has two lines, and both work in both directions, so an item that turns back between them is never left behind.
-  for (const start of new Set([calm ? pace.enter : exit, exit])) {
+  for (const start of new Set([calm ? BUILD.enter : exit, exit])) {
     ScrollTrigger.batch(items, {
       start,
       onEnter: (batch) => {

@@ -131,6 +131,13 @@
     @apply outline-2 outline-offset-4 outline-current;
   }
 
+  /* An item that has yet to rise, or is on its way out, takes no pointer, though the keyboard can still reach it. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-down] {
+      pointer-events: none;
+    }
+  }
+
   /* Hides the native cursor where the custom platform cursor takes over, including over links and buttons. */
   [data-cursor="platform"],
   [data-cursor="platform"] :where(a, button, label, summary) {
