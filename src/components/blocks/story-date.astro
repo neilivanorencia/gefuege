@@ -3,10 +3,10 @@ import { formatDay, storyDay } from "@/lib/season";
 
 /** The props of the day a Journal story went up. */
 interface Props {
-  /** Whole weeks before the newest story. */
+  /** Weeks before the newest story, where a fraction reaches a day of the week the story was written in. */
   weeksAgo: number;
   /** One of the `data-date-format` names. */
-  format: "day-month" | "day-month-year";
+  format: "day-month" | "day-month-year" | "weekday-day-month";
 }
 
 const { weeksAgo, format } = Astro.props;

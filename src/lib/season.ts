@@ -157,7 +157,7 @@ const STORY_HOUR = 9;
 /**
  * The Thursday a Journal story went up, counted back from the latest one.
  * @param now - The current moment, the build time for the published page.
- * @param weeksAgo - Whole weeks before the newest story.
+ * @param weeksAgo - Weeks before the newest story, where a fraction reaches a day of the week the story was written in.
  * @returns The calendar day as a UTC midnight.
  */
 export function storyDay(now: Date, weeksAgo: number): Date {
@@ -168,7 +168,9 @@ export function storyDay(now: Date, weeksAgo: number): Date {
   // Thursday is weekday 4, and the remainder is how many days ago the last one was.
   const sinceThursday =
     (new Date(Date.UTC(year, month, day)).getUTCDay() + 3) % 7;
-  return new Date(Date.UTC(year, month, day - sinceThursday - weeksAgo * 7));
+  return new Date(
+    Date.UTC(year, month, day - sinceThursday - Math.round(weeksAgo * 7)),
+  );
 }
 
 /** The ways the design sets a concert day, keyed by `data-date-format`, in normal case so an element sets any capitals with its `uppercase` class. */
