@@ -6,13 +6,10 @@ import { buildReveal } from "@/lib/reveal";
 /** The Journal's first screen. */
 const hero = document.querySelector<HTMLElement>("[data-journal-hero]");
 
-/** Seconds between one part of the screen and the next. */
-const STEP = 0.13;
-
 if (hero) {
   withMotion(() => {
-    // The copy rises in reading order, the photo zooms in beside it, and each number counts up as its column lands.
-    const entrance = buildReveal(hero, STEP);
+    // The copy rises in reading order, the photo zooms in beside it, and each number counts up from nothing as its column lands.
+    const entrance = buildReveal(hero);
     entrance.from(
       hero.querySelectorAll("[data-count]"),
       {
@@ -20,10 +17,9 @@ if (hero) {
         snap: { textContent: 1 },
         duration: 1.6,
         ease: "power3.out",
-        stagger: STEP,
+        stagger: 0.09,
       },
-      // The numbers are the fourth mark onwards.
-      3 * STEP,
+      0.3,
     );
     // The stamp's ring turns as the page scrolls past it, like a dial being wound on to the next Thursday.
     gsap.to(hero.querySelector("[data-stamp-ring]"), {
