@@ -1,4 +1,4 @@
-import { addBuild } from "@/lib/build";
+import { addBuild, BUILT, BUILT_PROPS, SUNK } from "@/lib/build";
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 
 /**
@@ -8,6 +8,13 @@ import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 export function loosen(split: SplitText) {
   gsap.set(split.masks, { paddingBottom: "0.3em", marginBottom: "-0.3em" });
 }
+
+/** Measures every scroll position again once the last text has settled, because a new width re-breaks the lines only after ScrollTrigger has measured, which changes the height of the page. */
+const remeasure = gsap
+  .delayedCall(0.1, () => {
+    ScrollTrigger.refresh(true);
+  })
+  .pause();
 
 /** Adds the entrance of one mark to a timeline at the given time. */
 type Entrance = (
@@ -24,12 +31,7 @@ type Entrance = (
  */
 const rise: Entrance = (timeline, mark, at) => {
   // Buttons carry a CSS transform transition, which would lag behind every frame and strand them short, so it is held off until they land.
-  timeline.fromTo(
-    mark,
-    { y: 40, autoAlpha: 0, transition: "none" },
-    { y: 0, autoAlpha: 1, clearProps: "transform,transition" },
-    at,
-  );
+  timeline.fromTo(mark, SUNK, { ...BUILT, clearProps: BUILT_PROPS }, at);
 };
 
 /** The entrance for each `data-reveal` kind. */
@@ -47,6 +49,7 @@ const ENTRANCES: Record<string, Entrance> = {
       autoSplit: true,
       onSplit: (self) => {
         loosen(self);
+        if (rise) remeasure.restart(true);
         rise?.kill();
         rise = gsap.from(self.lines, {
           // Far enough to clear the loosened mask, so the dots of an umlaut or a tall ascender never peek out before the line rises.
@@ -91,6 +94,15 @@ const ENTRANCES: Record<string, Entrance> = {
       at,
     );
   },
+  post: (timeline, mark, at) => {
+    // A post draws down from the top, for a bar that stands beside a block of text.
+    timeline.fromTo(
+      mark,
+      { scaleY: 0, transformOrigin: "50% 0%" },
+      { scaleY: 1, duration: 0.8, ease: "power2.inOut" },
+      at,
+    );
+  },
   pop: (timeline, mark, at) => {
     // A pop grows from 60% of its size while fading in.
     timeline.from(mark, { scale: 0.6, autoAlpha: 0, ease: "expo.out" }, at);
@@ -131,6 +143,10 @@ export function buildReveal(
  * @param animation - A paused entrance.
  */
 export function playOnScroll(trigger: Element, animation: gsap.core.Animation) {
+  // The keyboard can land inside a block without the scroll crossing a line, so the block enters for it too.
+  trigger.addEventListener("focusin", () => {
+    animation.timeScale(1).play();
+  });
   // Both lines play on the way down and run the outro on the way up, so a visitor who turns back before the higher line still sees it.
   for (const start of ["top 75%", "top 40%"]) {
     ScrollTrigger.create({
