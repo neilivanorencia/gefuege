@@ -1,0 +1,44 @@
+---
+import { getCollection } from "astro:content";
+
+import Plan from "@/components/brand/plan.astro";
+import type { StoryBlock } from "@/lib/journal";
+
+/** The props of one layout's full plan beside its facts. */
+interface Props {
+  block: Extract<StoryBlock, { type: "plan" }>;
+}
+
+const { layout, specs } = Astro.props.block;
+const layouts = await getCollection("layouts");
+const name = layouts.find((entry) => entry.data.code === layout)?.data.name;
+---
+
+<div
+  data-item="block"
+  class="mt-10 grid items-center gap-x-10 gap-y-8 rounded-card bg-ink p-6 text-paper sm:p-8 md:grid-cols-2 xl:gap-x-14 xl:p-10"
+>
+  <div data-part="drawing">
+    <Plan code={layout} class="mx-auto w-full max-w-md" />
+  </div>
+  <div>
+    <p data-part="words" class="font-mono text-label-xs text-citron uppercase">
+      {layout} • {name}
+    </p>
+    <dl class="mt-3">
+      {
+        specs.map((spec) => (
+          <div
+            data-part="words"
+            class="flex items-baseline justify-between gap-6 border-b border-ink-3 py-3 last:border-b-0"
+          >
+            <dt class="font-mono text-label-xs text-mist uppercase">
+              {spec.key}
+            </dt>
+            <dd class="text-right text-caption">{spec.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</div>
