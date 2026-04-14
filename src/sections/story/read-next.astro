@@ -1,0 +1,50 @@
+---
+import StoryCard from "@/components/blocks/story-card.astro";
+import Button from "@/components/ui/button.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { storiesAfter, type Story } from "@/lib/journal";
+
+/** The props of the two stories to go on to. */
+interface Props {
+  story: Story;
+}
+
+const next = await storiesAfter(Astro.props.story);
+---
+
+<section data-read-next aria-labelledby="read-next-title" class="bg-paper">
+  <SectionEdge shape="mount-right" class="text-citron" />
+  <div class="bg-citron">
+    <div
+      class="mx-auto max-w-page px-gutter pt-10 pb-16 md:pb-20 lg:pt-12 lg:pb-25"
+    >
+      <div
+        data-read-next-head
+        data-reveal-root
+        class="flex flex-col items-start gap-x-10 gap-y-7 md:flex-row md:items-end md:justify-between"
+      >
+        <div>
+          <p data-reveal="build" class="font-mono text-label uppercase">
+            Read next
+          </p>
+          <h2
+            id="read-next-title"
+            data-reveal="lines"
+            class="mt-6 text-display-lg font-medium"
+          >
+            More from <span class="accent">the</span> Journal.
+          </h2>
+        </div>
+        <Button href="/journal" data-reveal="build">All stories</Button>
+      </div>
+
+      <ul class="mt-8 grid gap-5 md:mt-10 lg:grid-cols-2">
+        {next.map((story) => <StoryCard story={story} wide />)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/story/read-next.ts";
+</script>
