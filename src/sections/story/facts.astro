@@ -1,0 +1,36 @@
+---
+import type { Story } from "@/lib/journal";
+
+/** The props of the story in three numbers. */
+interface Props {
+  facts: Story["data"]["facts"];
+}
+---
+
+<!-- Each number stands under a line of its own, side by side, and on phones beside its label. The turns finish one column before the next begins. -->
+<dl data-item="block" class="mt-9 grid sm:grid-cols-3 sm:gap-x-4 md:gap-x-6">
+  {
+    Astro.props.facts.map((fact, index) => (
+      <div class="relative flex items-center justify-between gap-6 py-3.5 sm:flex-col-reverse sm:items-start sm:justify-end sm:gap-2 sm:pt-5 sm:pb-0">
+        <dt
+          data-part="words"
+          data-turn={index * 3 + 2}
+          class="font-mono text-label-xs uppercase"
+        >
+          {fact.label}
+        </dt>
+        <dd class="text-[2.5rem] leading-none font-light tracking-[-0.04em] whitespace-nowrap tabular-nums md:text-[3rem]">
+          <span
+            data-part="rule"
+            data-turn={index * 3}
+            class="absolute inset-x-0 top-0 h-px bg-ink"
+            aria-hidden="true"
+          />
+          <span data-part="words" data-turn={index * 3 + 1} class="block">
+            <span data-count>{fact.count}</span> {fact.unit}
+          </span>
+        </dd>
+      </div>
+    ))
+  }
+</dl>

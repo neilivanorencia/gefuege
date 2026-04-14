@@ -1,0 +1,44 @@
+---
+import type { StoryBlock } from "@/lib/journal";
+
+/** The props of a few measurements set against each other. */
+interface Props {
+  block: Extract<StoryBlock, { type: "scale" }>;
+}
+
+const { label, unit, rows } = Astro.props.block;
+const longest = Math.max(...rows.map((row) => row.value));
+---
+
+<div data-item="block" class="mt-10 rounded-card bg-stone p-6 sm:p-7">
+  <p data-part="words" class="font-mono text-label-xs text-muted uppercase">
+    {label}
+  </p>
+  <!-- The last row is where the story ends up, so it takes the accent. -->
+  <dl class="mt-5 flex flex-col gap-5">
+    {
+      rows.map((row, index) => (
+        <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2.5">
+          <dt data-part="words" class="text-body font-medium">
+            {row.label}
+          </dt>
+          <dd
+            data-part="words"
+            class="font-mono text-label text-muted tabular-nums"
+          >
+            {row.value} {unit}
+          </dd>
+          <span
+            data-part="rule"
+            class:list={[
+              "col-span-2 h-5 rounded-sm",
+              index === rows.length - 1 ? "bg-citron" : "bg-ink-4",
+            ]}
+            style={`width: ${String((row.value / longest) * 100)}%`}
+            aria-hidden="true"
+          />
+        </div>
+      ))
+    }
+  </dl>
+</div>

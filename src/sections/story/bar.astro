@@ -1,0 +1,63 @@
+---
+import type { StoryBlock } from "@/lib/journal";
+
+/** The props of a stretch of time cut into its parts. */
+interface Props {
+  block: Extract<StoryBlock, { type: "bar" }>;
+}
+
+const { label, parts } = Astro.props.block;
+/** The colour of each part, in order. */
+const FILLS = ["bg-ink", "bg-ink-4", "bg-mist", "bg-citron"] as const;
+
+/**
+ * Writes a length of time the way the crew says it.
+ * @param minutes - Whole minutes.
+ * @returns Minutes under an hour, otherwise hours and minutes, such as `1 h 50`.
+ */
+const lengthOf = (minutes: number) =>
+  minutes < 60
+    ? `${String(minutes)} min`
+    : `${String(Math.floor(minutes / 60))} h ${String(minutes % 60).padStart(2, "0")}`;
+
+const total = parts.reduce((sum, part) => sum + part.minutes, 0);
+---
+
+<div data-item="block" class="mt-10 rounded-card bg-stone p-6 sm:p-7">
+  <p data-part="words" class="font-mono text-label-xs text-muted uppercase">
+    {label} • {lengthOf(total)}
+  </p>
+  <div class="mt-4 flex gap-1" aria-hidden="true">
+    {
+      parts.map((part, index) => (
+        <span
+          data-part="rule"
+          data-turn={index * 2 + 1}
+          class:list={["h-5 rounded-sm", FILLS[index]]}
+          style={`flex: ${String(part.minutes)} 1 0`}
+        />
+      ))
+    }
+  </div>
+  <!-- Each part is named once its stretch is drawn. Phones give each part a line, and from there up they share one. -->
+  <dl class="mt-5 grid gap-x-8 gap-y-3 sm:flex sm:flex-wrap">
+    {
+      parts.map((part, index) => (
+        <div
+          data-part="words"
+          data-turn={index * 2 + 2}
+          class="flex items-center gap-2.5"
+        >
+          <span
+            class:list={["size-2.5 rounded-full", FILLS[index]]}
+            aria-hidden="true"
+          />
+          <dt class="text-caption font-medium">{part.label}</dt>
+          <dd class="font-mono text-label-xs text-muted uppercase max-sm:ml-auto">
+            {lengthOf(part.minutes)}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
