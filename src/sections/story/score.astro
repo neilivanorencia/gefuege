@@ -1,0 +1,124 @@
+---
+/** How far apart the notes stand, and where the first one is. */
+const STEP = 52;
+const FIRST = 103;
+/** The height of each note's head in a 960 by 240 viewBox, where the lines of the staff stand at 97 to 145. */
+const HEADS = [
+  151, 145, 139, 133, 133, 127, 121, 115, 121, 115, 109, 103, 103, 97, 91, 85,
+] as const;
+/** How far the stem of a group's first note reaches above its head, where the others follow the slope of the beam. */
+const STEM = 34;
+/** The middle line of the staff, where the notes stand in a row before they lift into the run. */
+const MIDDLE = 121;
+/** How much a beam rises over its four notes. */
+const RISE = 18;
+
+/** The sixteen notes in groups of four, each with the two beams that join it. */
+const GROUPS = [0, 1, 2, 3].map((group) => {
+  const heads = HEADS.slice(group * 4, group * 4 + 4);
+  const x = (index: number) => FIRST + (group * 4 + index) * STEP;
+  const top = (heads[0] ?? 0) - STEM;
+  /** The beam's height over one of the group's notes. */
+  const beam = (index: number) => top - (RISE * index) / 3;
+  const left = x(0) + 6;
+  const right = x(3) + 8;
+  return {
+    beams: [0, 10].map(
+      (drop) =>
+        `M${String(left)} ${String(beam(0) + drop)}L${String(right)} ${String(beam(3) + drop)}v6L${String(left)} ${String(beam(0) + drop + 6)}z`,
+    ),
+    notes: heads.map((y, index) => ({ x: x(index), y, stem: beam(index) })),
+  };
+});
+
+/** The fingering that stuck, one number under the first note of each group. */
+const FINGERS = [1, 2, 4, 2] as const;
+---
+
+<!-- Bar 112 as it stands in the part: four groups of four climbing the staff, the fingering under them and the composer's pencil last. Phones scroll it sideways rather than shrink it past reading. -->
+<figure data-item="score" class="mt-10 overflow-hidden rounded-card bg-stone">
+  <figcaption
+    data-caption
+    class="px-6 pt-6 font-mono text-label-xs text-muted uppercase sm:px-7"
+  >
+    Bar 112 • viola
+  </figcaption>
+  <div class="overflow-x-auto px-4 pb-5 sm:px-0">
+    <svg
+      viewBox="0 36 960 204"
+      class="w-full min-w-150"
+      role="img"
+      aria-label="Sixteen rising sixteenth notes in four groups, fingered one, two, four, two, with the word yes written beside them"
+    >
+      <g class="stroke-ink" stroke-width="1.6">
+        {
+          [97, 109, 121, 133, 145].map((y) => (
+            <path data-staff d={`M28 ${String(y)}h904`} />
+          ))
+        }
+        <path data-bar-line d="M29 97v48" stroke-width="2"></path>
+        <path data-bar-line d="M931 97v48" stroke-width="2"></path>
+      </g>
+      {
+        GROUPS.map((group, index) => (
+          <g data-group class="fill-ink">
+            {group.notes.map((note) => (
+              <g data-note={MIDDLE - note.y}>
+                <path
+                  data-stem
+                  d={`M${String(note.x + 7)} ${String(note.y)}V${String(note.stem + 3)}`}
+                  class="stroke-ink"
+                  stroke-width="1.8"
+                />
+                <g data-head>
+                  <ellipse
+                    cx={note.x}
+                    cy={note.y}
+                    rx="8"
+                    ry="5.6"
+                    transform={`rotate(-14 ${String(note.x)} ${String(note.y)})`}
+                  />
+                  {/* The last note stands above the staff, on a line of its own. */}
+                  {note.y < 91 && (
+                    <path
+                      d={`M${String(note.x - 13)} ${String(note.y)}h26`}
+                      class="stroke-ink"
+                      stroke-width="1.6"
+                    />
+                  )}
+                </g>
+              </g>
+            ))}
+            {group.beams.map((d) => (
+              <path data-beam d={d} />
+            ))}
+            <text
+              data-finger
+              x={group.notes[0]?.x}
+              y="177"
+              text-anchor="middle"
+              font-size="14"
+              class:list={[
+                "font-mono",
+                index === 1 || index === 3 ? "fill-vermilion" : "fill-muted",
+              ]}
+            >
+              {FINGERS[index]}
+            </text>
+          </g>
+        ))
+      }
+      <!-- The word is uncovered from its first letter on, as if it were being written. -->
+      <clipPath id="score-ink">
+        <rect data-ink x="800" y="160" width="130" height="80"></rect>
+      </clipPath>
+      <text
+        clip-path="url(#score-ink)"
+        x="818"
+        y="215"
+        font-size="50"
+        class="fill-vermilion font-accent italic">yes</text
+      >
+    </svg>
+  </div>
+</figure>
