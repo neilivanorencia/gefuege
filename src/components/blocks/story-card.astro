@@ -10,17 +10,31 @@ interface Props {
   story: Story;
   /** Keeps the card out of the page until a filter asks for it. */
   hidden?: boolean;
+  /** Keeps the picture beside the words on large screens too, for a row of two. */
+  wide?: boolean;
 }
 
-const { story, hidden = false } = Astro.props;
+const { story, hidden = false, wide = false } = Astro.props;
 const { title, kind, weeksAgo, minutes, summary, cover, layout } = story.data;
+/** How the picture gives up the full width to stand beside the words. */
+const picture = wide
+  ? "sm:w-[44%] sm:shrink-0 lg:aspect-auto"
+  : "sm:max-lg:w-[44%] sm:max-lg:shrink-0";
 ---
 
-<!-- The card, its photo and its arrow each keep a layer of their own at all times, because gaining one on hover makes the browser redraw the photos in the cards beside it. The picture sits over the words on phones and large screens, and beside them in between, where three columns would be too narrow. -->
-<li data-story data-kind={kind} hidden={hidden} class="[[hidden]]:hidden">
+<!-- The card, its photo and its arrow each keep a layer of their own at all times, because gaining one on hover makes the browser redraw the photos in the cards beside it. The picture sits over the words on phones and large screens, and beside them in between, where three columns would be too narrow, or all the way up in a wide card. -->
+<li
+  data-story
+  data-kind={kind}
+  hidden={hidden}
+  class="min-w-0 [[hidden]]:hidden"
+>
   <a
     href={`/journal/${story.id}`}
-    class="group/story flex h-full flex-col rounded-card bg-paper p-3 will-change-transform sm:max-lg:flex-row lg:min-h-136"
+    class:list={[
+      "group/story flex h-full flex-col rounded-card bg-paper p-3 will-change-transform",
+      wide ? "sm:flex-row lg:min-h-100" : "sm:max-lg:flex-row lg:min-h-136",
+    ]}
   >
     {
       cover ? (
@@ -28,14 +42,17 @@ const { title, kind, weeksAgo, minutes, summary, cover, layout } = story.data;
           data-story-part
           src={cover}
           sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 42vw, 100vw"
-          class="aspect-13/9 w-full rounded-tile sm:max-lg:w-[44%] sm:max-lg:shrink-0"
+          class={`aspect-13/9 w-full rounded-tile ${picture}`}
           imageClass="will-change-transform group-hover/story:scale-[1.04] motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-glide"
         />
       ) : (
         layout && (
           <span
             data-story-part
-            class="relative aspect-13/9 w-full overflow-hidden rounded-tile bg-ink sm:max-lg:w-[44%] sm:max-lg:shrink-0"
+            class:list={[
+              "relative aspect-13/9 w-full overflow-hidden rounded-tile bg-ink",
+              picture,
+            ]}
           >
             <Mark code={layout} trim class="absolute inset-[17%] size-[66%]" />
           </span>
@@ -43,7 +60,10 @@ const { title, kind, weeksAgo, minutes, summary, cover, layout } = story.data;
       )
     }
     <span
-      class="flex flex-1 flex-col px-3 pt-4 pb-2 sm:max-lg:py-3 sm:max-lg:pl-6 lg:pb-3"
+      class:list={[
+        "flex flex-1 flex-col px-3 pt-4 pb-2",
+        wide ? "sm:py-3 sm:pl-6" : "sm:max-lg:py-3 sm:max-lg:pl-6 lg:pb-3",
+      ]}
     >
       <span data-story-part class="block"
         ><span class="flex gap-3 font-mono text-label-xs uppercase">
