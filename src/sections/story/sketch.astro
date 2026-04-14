@@ -1,0 +1,84 @@
+---
+/** The four squares, drawn by hand and so never quite square. */
+const SQUARES = [
+  "M212 96c26-3 52-2 77-1 1 24 2 47 0 71-26 2-51 2-77 1-1-24-2-48 1-73",
+  "M418 62c25-1 50-3 76 0 2 23 1 47 1 70-25 3-51 1-76 2-2-24-1-49 0-74",
+  "M604 118c26-2 52-1 78-2 0 24 2 48-1 71-25 2-51 0-76 2-2-24-2-48 0-72",
+  "M398 206c26-2 51-2 77-1 1 24 0 47 0 71-26 1-51 2-77 0 0-24-2-47 1-71",
+] as const;
+
+/** The arrows between them, each a bent line and its tip. */
+const ARROWS = [
+  "M300 116c36-26 70-32 106-24M392 80l15 12-17 9",
+  "M506 92c38 2 68 14 88 38M576 122l19 9 1-20",
+  "M596 176c-32 32-66 48-108 56M504 218l-17 14 20 9",
+  "M388 244c-46-6-84-26-116-62M270 202l1-21 19 8",
+] as const;
+---
+
+<!-- The back of a train ticket with the first sketch of the piece, drawn in the order it was thought of. -->
+<figure
+  data-item="block"
+  class="mt-10 overflow-hidden rounded-card bg-stone px-4 py-8 sm:px-10 sm:py-10"
+>
+  <svg
+    viewBox="60 20 780 310"
+    class="mx-auto w-full max-w-200"
+    role="img"
+    aria-label="Four hand-drawn squares joined by arrows on the back of a train ticket"
+  >
+    <g data-part="words">
+      <path
+        d="M84 30H816q14 0 14 14V146a24 24 0 0 0 0 48V306q0 14-14 14H84q-14 0-14-14V194a24 24 0 0 0 0-48V44q0-14 14-14z"
+        class="fill-paper"></path>
+      <path
+        d="M146 44v262"
+        class="stroke-line"
+        stroke-width="2"
+        stroke-dasharray="1 9"
+        stroke-linecap="round"></path>
+      <text
+        x="112"
+        y="175"
+        text-anchor="middle"
+        font-size="13"
+        letter-spacing="1"
+        transform="rotate(-90 112 175)"
+        class="fill-muted font-mono uppercase">Zürich – Basel</text
+      >
+    </g>
+    <g
+      fill="none"
+      stroke-width="3.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      {
+        SQUARES.map((d, index) => (
+          <>
+            <path data-part="stroke" d={d} pathLength="1" class="stroke-ink" />
+            <path
+              data-part="stroke"
+              d={ARROWS[index]}
+              pathLength="1"
+              class="stroke-vermilion"
+            />
+          </>
+        ))
+      }
+    </g>
+    <text
+      data-part="pencil"
+      x="580"
+      y="284"
+      font-size="34"
+      class="fill-ink font-accent italic">who answers?</text
+    >
+  </svg>
+  <figcaption
+    data-part="words"
+    class="mt-5 text-center font-mono text-label-xs text-muted uppercase"
+  >
+    The ticket, as she drew it
+  </figcaption>
+</figure>
