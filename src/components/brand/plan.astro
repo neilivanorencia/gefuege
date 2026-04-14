@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+
+import { boundsOf, PLAN_PROJECTION, platformsOf } from "@/lib/isometric";
+
+/** The props of a layout's full plan, all 64 platforms drawn for an ink background. */
+interface Props {
+  /** The layout to draw, such as `L09`. */
+  code: string;
+  class?: string;
+  /** Data attributes forwarded to the svg root. */
+  [data: `data-${string}`]: string | boolean | undefined;
+}
+
+const { code, class: className, ...rest } = Astro.props;
+const layouts = await getCollection("layouts");
+const plan = layouts.find((entry) => entry.data.code === code)?.data.plan;
+if (!plan) throw new Error(`Layout ${code} needs a plan to be drawn in full.`);
+
+/** The left, right and top fills of a platform by what it is set up as. */
+const FILLS = {
+  floor: ["fill-ink-4", "fill-ink-3", "fill-paper"],
+  seat: ["fill-ink-4", "fill-ink-3", "fill-vermilion"],
+  stage: ["fill-citron-2", "fill-citron-3", "fill-citron"],
+} as const;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={boundsOf(plan, PLAN_PROJECTION)}
+  class:list={["overflow-visible", className]}
+  aria-hidden="true"
+  {...rest}
+>
+  {
+    platformsOf(plan, PLAN_PROJECTION).map((platform, index) => {
+      const [left, right, top] = FILLS[platform.role];
+      return (
+        <g data-platform={index} data-role={platform.role}>
+          <path d={platform.faces.left} class={left} />
+          <path d={platform.faces.right} class={right} />
+          <path
+            d={platform.faces.top}
+            class:list={["stroke-ink stroke-2 [stroke-linejoin:round]", top]}
+          />
+        </g>
+      );
+    })
+  }
+</svg>
