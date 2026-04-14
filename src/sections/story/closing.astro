@@ -1,0 +1,71 @@
+---
+import { getEntry } from "astro:content";
+
+import Button from "@/components/ui/button.astro";
+import { kindOf } from "@/lib/concert";
+import { priceRange } from "@/lib/format";
+import type { StoryBlock } from "@/lib/journal";
+import { builtDay } from "@/lib/season";
+
+/** The props of the panel that closes a story. */
+interface Props {
+  block: Extract<StoryBlock, { type: "closing" }>;
+  /** Sets the panel in stone rather than ink. */
+  light: boolean;
+}
+
+const { block, light } = Astro.props;
+const { label, text, concert: link } = block;
+const concert = link && (await getEntry(link));
+const evening = concert?.data;
+---
+
+<div
+  data-item="block"
+  class:list={[
+    "mt-12 rounded-card p-6 sm:p-8",
+    light ? "bg-stone" : "bg-ink text-paper",
+  ]}
+>
+  <p
+    data-part="words"
+    class:list={[
+      "font-mono text-label-xs uppercase",
+      light ? "text-muted" : "text-citron",
+    ]}
+  >
+    {label}
+  </p>
+  <p data-part="words" class="mt-3 text-title-sm font-medium">{text}</p>
+  {
+    concert && evening && (
+      <div class="mt-6 flex flex-col items-start gap-x-8 gap-y-5 md:flex-row md:items-center md:justify-between">
+        <p
+          data-part="words"
+          class:list={[
+            "font-mono text-label-sm leading-relaxed uppercase",
+            light ? "text-muted" : "text-mist",
+          ]}
+        >
+          <span
+            data-date={evening.date.toISOString()}
+            data-date-format="weekday-day-month"
+          >
+            {builtDay(evening.date, "weekday-day-month")}
+          </span>{" "}
+          • {evening.room} •{" "}
+          <span class="whitespace-nowrap">
+            {priceRange(evening.price.from, evening.price.to)}
+          </span>
+        </p>
+        <Button
+          href={`/programme/${concert.id}`}
+          tone={light ? "primary" : "citron"}
+          data-part="words"
+        >
+          {kindOf(concert) === "late" ? "Get tickets" : `Book ${evening.title}`}
+        </Button>
+      </div>
+    )
+  }
+</div>

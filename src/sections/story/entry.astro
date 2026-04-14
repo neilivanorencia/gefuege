@@ -1,0 +1,32 @@
+---
+import StoryDate from "@/components/blocks/story-date.astro";
+import type { StoryBlock } from "@/lib/journal";
+
+/** The props of the line above a diary entry. */
+interface Props {
+  block: Extract<StoryBlock, { type: "entry" }>;
+  /** When the story went up, which the entry's day counts back from. */
+  weeksAgo: number;
+}
+
+const { block, weeksAgo } = Astro.props;
+---
+
+<p
+  data-item
+  class="mt-14 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-label-xs uppercase"
+>
+  <span class="rounded-full bg-ink px-3 py-1.5 text-citron">
+    {
+      typeof block.when === "number" ? (
+        <StoryDate
+          weeksAgo={weeksAgo + block.when / 7}
+          format="weekday-day-month"
+        />
+      ) : (
+        block.when
+      )
+    }
+  </span>
+  <span class="text-muted">{block.where}</span>
+</p>
