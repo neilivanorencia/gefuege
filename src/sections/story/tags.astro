@@ -1,0 +1,24 @@
+---
+import { TAG_LINKS, type Story } from "@/lib/journal";
+
+/** The props of the subjects a story is filed under. */
+interface Props {
+  tags: Story["data"]["tags"];
+}
+---
+
+<!-- Each subject leads to the part of the site it is about. -->
+<ul class="flex flex-wrap gap-2">
+  {
+    Astro.props.tags.map((tag) => (
+      <li>
+        <a
+          href={TAG_LINKS[tag]}
+          class="block rounded-full px-3.5 py-2 text-caption leading-none font-medium text-ink ring-1 ring-ink ring-inset hover:bg-ink hover:text-paper motion-safe:transition-colors motion-safe:duration-300"
+        >
+          {tag}
+        </a>
+      </li>
+    ))
+  }
+</ul>

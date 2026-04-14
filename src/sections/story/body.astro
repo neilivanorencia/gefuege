@@ -1,0 +1,393 @@
+---
+import { render } from "astro:content";
+
+import StoryDate from "@/components/blocks/story-date.astro";
+import Icon from "@/components/ui/icon.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { initialsOf, piecesOf, storiesAfter, type Story } from "@/lib/journal";
+import Bar from "@/sections/story/bar.astro";
+import Closing from "@/sections/story/closing.astro";
+import Contents from "@/sections/story/contents.astro";
+import Entry from "@/sections/story/entry.astro";
+import Facts from "@/sections/story/facts.astro";
+import Layouts from "@/sections/story/layouts.astro";
+import Notes from "@/sections/story/notes.astro";
+import Pictures from "@/sections/story/pictures.astro";
+import PlanCard from "@/sections/story/plan-card.astro";
+import Quote from "@/sections/story/quote.astro";
+import Scale from "@/sections/story/scale.astro";
+import Score from "@/sections/story/score.astro";
+import Sketch from "@/sections/story/sketch.astro";
+import Tags from "@/sections/story/tags.astro";
+
+/** The props of a story's text. */
+interface Props {
+  story: Story;
+}
+
+const { story } = Astro.props;
+const { kind, weeksAgo, minutes, by, contents, facts, tags } = story.data;
+const pieces = piecesOf(story);
+const [next] = await storiesAfter(story);
+const { headings } = await render(story);
+
+// A diary's entries come in the same order as its headings, so each heading finds its own by position.
+const entries = pieces.flatMap((piece) =>
+  "block" in piece && piece.block.type === "entry" ? [piece.block] : [],
+);
+const parts = headings
+  .filter((heading) => heading.depth === 2)
+  .map((heading, index) => ({
+    slug: heading.slug,
+    name: contents?.[index] ?? heading.text,
+    when: entries[index]?.when,
+    number:
+      kind === "Interview"
+        ? `Q${String(index + 1)}`
+        : String(index + 1).padStart(2, "0"),
+  }));
+
+/** What the contents list is called, where a diary kept over several days is a week. */
+const contentsLabel =
+  typeof entries[0]?.when === "number"
+    ? "This week"
+    : {
+        Essay: "In this essay",
+        Diary: "In this diary",
+        Layouts: "In this piece",
+        Interview: "In this interview",
+      }[kind];
+---
+
+<section data-story-body aria-label="The story" class="bg-paper">
+  <SectionEdge shape="dip-right" class="bg-ink text-paper" />
+  <!-- Overlaps the edge above by a pixel, so none of its ink shows along the seam. -->
+  <div class="relative -mt-px bg-paper">
+    <div
+      class="mx-auto grid max-w-page gap-x-10 px-gutter pt-10 pb-20 md:pt-12 md:pb-24 lg:grid-cols-[13rem_minmax(0,1fr)] lg:pt-14 lg:pb-26 xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-x-20"
+    >
+      <!-- Wide screens keep the contents beside the text and mark the part being read, with the next story waiting where the text ends. Under the pointer, ink spreads over that story's card from its arrow and draws back after. -->
+      <aside class="hidden lg:flex lg:flex-col">
+        <div data-item="rail" data-reveal-root class="flex-1">
+          <div class="sticky top-10">
+            <nav aria-label={contentsLabel}>
+              <p
+                data-reveal="build"
+                class="font-mono text-label-sm text-muted uppercase"
+              >
+                {contentsLabel}
+              </p>
+              <div data-reveal="build" class="mt-3.5" aria-hidden="true">
+                <div class="h-0.75 overflow-hidden rounded-full bg-line">
+                  <div
+                    data-progress
+                    class="h-full origin-left scale-x-0 bg-ink"
+                  >
+                  </div>
+                </div>
+                <p
+                  data-progress-text
+                  data-minutes={minutes}
+                  class="mt-3 font-mono text-label-xs text-muted uppercase tabular-nums"
+                >
+                  {minutes} min read
+                </p>
+              </div>
+              <ol class="relative mt-3.5 flex flex-col gap-3.5">
+                {
+                  parts.map((part) => (
+                    <li data-reveal="build">
+                      <a
+                        href={`#${part.slug}`}
+                        data-part-link
+                        class="group/part relative flex gap-3 py-2.5 pl-3.5 text-caption text-muted hover:text-ink aria-current:font-semibold aria-current:text-ink motion-safe:transition-colors motion-safe:duration-500"
+                      >
+                        <span
+                          class="absolute inset-y-0 left-0 w-px bg-line"
+                          aria-hidden="true"
+                        />
+                        {part.when === undefined ? (
+                          <>
+                            <span class="pt-1 font-mono text-label-xs font-normal">
+                              {part.number}
+                            </span>
+                            <span>{part.name}</span>
+                          </>
+                        ) : (
+                          <span>
+                            <span class="mb-1 block font-mono text-label-xs font-normal uppercase">
+                              {typeof part.when === "number" ? (
+                                <StoryDate
+                                  weeksAgo={weeksAgo + part.when / 7}
+                                  format="weekday-day-month"
+                                />
+                              ) : (
+                                part.when
+                              )}
+                            </span>
+                            {part.name}
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  ))
+                }
+                <!-- Stands at the part being read and glides to the next one. -->
+                <li
+                  data-reveal="build"
+                  class="pointer-events-none absolute inset-0"
+                  aria-hidden="true"
+                >
+                  <span
+                    data-part-marker
+                    class="invisible absolute top-0 left-0 w-0.75 bg-ink"
+                  ></span>
+                </li>
+              </ol>
+            </nav>
+            <div data-reveal="build" class="mt-8">
+              <p class="mb-3.5 font-mono text-label-sm text-muted uppercase">
+                Filed under
+              </p>
+              <Tags tags={tags} />
+            </div>
+          </div>
+        </div>
+
+        {
+          next && (
+            <a
+              data-item="block"
+              href={`/journal/${next.id}`}
+              class="group/next relative isolate mt-14 flex flex-col gap-2.5 overflow-hidden rounded-card bg-stone p-5 hover:text-paper focus-visible:text-paper motion-safe:transition-colors motion-safe:delay-100 motion-safe:duration-300"
+            >
+              <span
+                class="absolute inset-0 -z-10 bg-ink [clip-path:circle(0%_at_calc(100%-2.375rem)_calc(100%-2.375rem))] group-hover/next:[clip-path:circle(150%_at_calc(100%-2.375rem)_calc(100%-2.375rem))] group-focus-visible/next:[clip-path:circle(150%_at_calc(100%-2.375rem)_calc(100%-2.375rem))] motion-safe:transition-[clip-path] motion-safe:duration-700 motion-safe:ease-in-out"
+                aria-hidden="true"
+              />
+              <span
+                data-part="words"
+                class="font-mono text-label-xs text-muted uppercase group-hover/next:text-mist group-focus-visible/next:text-mist motion-safe:transition-colors motion-safe:delay-100 motion-safe:duration-300"
+              >
+                Next in the Journal
+              </span>
+              <span
+                data-part="words"
+                class="text-body leading-[1.3] font-medium"
+              >
+                {next.data.title}
+              </span>
+              <span
+                data-part="words"
+                class="flex items-center justify-between gap-3"
+              >
+                <span class="font-mono text-label-xs text-muted uppercase group-hover/next:text-mist group-focus-visible/next:text-mist motion-safe:transition-colors motion-safe:delay-100 motion-safe:duration-300">
+                  {next.data.kind} • {next.data.minutes} min
+                </span>
+                <span class="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-citron group-hover/next:bg-citron group-hover/next:text-ink group-focus-visible/next:bg-citron group-focus-visible/next:text-ink motion-safe:transition-colors motion-safe:duration-500">
+                  <Icon
+                    name="arrow-up-right"
+                    class="size-4 group-hover/next:rotate-45 group-focus-visible/next:rotate-45 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-glide"
+                  />
+                </span>
+              </span>
+            </a>
+          )
+        }
+      </aside>
+
+      <!-- The padding on narrow screens is the room the contents bar rests in. -->
+      <article
+        data-story-text
+        data-kind={kind}
+        class="relative flex min-w-0 flex-col max-lg:pt-23"
+      >
+        <Contents parts={parts} label={contentsLabel} weeksAgo={weeksAgo} />
+
+        {
+          pieces.map((piece, index) => {
+            if ("html" in piece) {
+              if (index > 0) return <div data-prose set:html={piece.html} />;
+              // The numbers follow the opening paragraph, so the first stretch of text is cut after it.
+              const cut = piece.html.indexOf("</p>") + 4;
+              return (
+                <>
+                  <div data-prose set:html={piece.html.slice(0, cut)} />
+                  <Facts facts={facts} />
+                  <div data-prose set:html={piece.html.slice(cut)} />
+                </>
+              );
+            }
+            const { block } = piece;
+            switch (block.type) {
+              case "pictures": {
+                return <Pictures block={block} />;
+              }
+              case "quote": {
+                return <Quote block={block} />;
+              }
+              case "bar": {
+                return <Bar block={block} />;
+              }
+              case "scale": {
+                return <Scale block={block} />;
+              }
+              case "layouts": {
+                return <Layouts block={block} />;
+              }
+              case "plan": {
+                return <PlanCard block={block} />;
+              }
+              case "notes": {
+                return <Notes block={block} />;
+              }
+              case "entry": {
+                return <Entry block={block} weeksAgo={weeksAgo} />;
+              }
+              case "score": {
+                return <Score />;
+              }
+              case "sketch": {
+                return <Sketch />;
+              }
+              case "closing": {
+                return <Closing block={block} light={kind === "Interview"} />;
+              }
+            }
+          })
+        }
+
+        <!-- Narrow screens have no column beside the text, so the subjects come after it. -->
+        <div
+          data-item
+          class="mt-12 flex flex-wrap items-center gap-x-5 gap-y-3 lg:hidden"
+        >
+          <p class="font-mono text-label-sm text-muted uppercase">
+            Filed under
+          </p>
+          <Tags tags={tags} />
+        </div>
+
+        <footer
+          data-item
+          class="mt-10 flex items-center gap-3.5 border-t border-line pt-6"
+        >
+          <span
+            class="grid size-10 shrink-0 place-items-center rounded-full bg-citron text-caption font-medium"
+            aria-hidden="true">{initialsOf(by.name)}</span
+          >
+          <p class="text-body text-muted">{by.about}</p>
+        </footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  [data-story-text] {
+    counter-reset: part;
+  }
+
+  [data-prose] :global(p) {
+    color: var(--color-ink-2);
+    font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+    line-height: 1.65;
+  }
+
+  [data-prose] :global(p + p) {
+    margin-top: 1.3em;
+  }
+
+  /* Text that follows a picture or a panel keeps clear of it. */
+  [data-prose]:not(:first-of-type) :global(p:first-child) {
+    margin-top: 2.25rem;
+  }
+
+  /* The first paragraph opens the story, so it is set larger than the rest. */
+  [data-prose]:first-of-type :global(p:first-child) {
+    color: var(--color-ink);
+    font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+  }
+
+  [data-prose] :global(h2) {
+    position: relative;
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+    padding-left: 2.0625rem;
+    font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    counter-increment: part;
+    /* Clear of the contents bar that stays at the top of narrow screens. */
+    scroll-margin-top: 6.75rem;
+  }
+
+  @media (min-width: 64rem) {
+    [data-prose] :global(h2) {
+      scroll-margin-top: 2.5rem;
+    }
+  }
+
+  [data-prose] :global(h2::before) {
+    content: counter(part, decimal-leading-zero);
+    position: absolute;
+    top: 0.35em;
+    left: 0;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.046em;
+  }
+
+  /* An interview's questions carry their number in a citron disc. */
+  [data-kind="Interview"] [data-prose] :global(h2) {
+    padding-left: 3.25rem;
+    font-size: clamp(1.375rem, 1.85vw, 1.625rem);
+    line-height: 1.25;
+    letter-spacing: -0.024em;
+  }
+
+  [data-kind="Interview"] [data-prose] :global(h2::before) {
+    content: "Q" counter(part);
+    top: -0.2rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--color-citron);
+    color: var(--color-ink);
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+
+  /* The day or time above a diary's heading stays in view too. */
+  [data-kind="Diary"] [data-prose] :global(h2) {
+    scroll-margin-top: 9rem;
+  }
+
+  @media (min-width: 64rem) {
+    [data-kind="Diary"] [data-prose] :global(h2) {
+      scroll-margin-top: 5.5rem;
+    }
+  }
+
+  /* A diary's headings follow the day or time above them instead of a number. */
+  [data-kind="Diary"] [data-prose] :global(h2) {
+    margin-top: 0.875rem;
+    padding-left: 0;
+  }
+
+  [data-kind="Diary"] [data-prose] :global(h2::before) {
+    content: none;
+  }
+</style>
+
+<script>
+  import "@/sections/story/body.ts";
+</script>
