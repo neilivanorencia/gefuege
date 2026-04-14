@@ -1,0 +1,74 @@
+---
+import { getCollection } from "astro:content";
+
+import Mark from "@/components/brand/mark.astro";
+import Photo from "@/components/ui/photo.astro";
+import type { StoryBlock } from "@/lib/journal";
+
+/** The props of one or two pictures set across the text. */
+interface Props {
+  block: Extract<StoryBlock, { type: "pictures" }>;
+}
+
+const { items } = Astro.props.block;
+const layouts = await getCollection("layouts");
+const pair = items.length === 2;
+// A layout's mark needs less room than a photo, so beside one it takes the narrower column.
+const mixed = pair && items.some((item) => "src" in item);
+const uneven = mixed && items.some((item) => "layout" in item);
+---
+
+<!-- Each picture arrives by itself, so a pair opens one after the other. Phones stack two photos, and keep two marks side by side. -->
+<div
+  class:list={[
+    "mt-10 grid gap-3 sm:gap-5",
+    uneven
+      ? "sm:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]"
+      : mixed
+        ? "sm:grid-cols-2"
+        : pair && "grid-cols-2",
+  ]}
+>
+  {
+    items.map((item) => {
+      const height = pair
+        ? uneven
+          ? "h-64 sm:h-56 md:h-64 xl:h-75"
+          : "h-64 sm:h-72 xl:h-85"
+        : "aspect-3/2 sm:aspect-12/5";
+      if ("src" in item)
+        return (
+          <Photo
+            data-item="picture"
+            src={item.src}
+            alt={item.alt}
+            sizes={
+              pair
+                ? "(min-width: 64rem) 40vw, (min-width: 40rem) 60vw, 100vw"
+                : "(min-width: 64rem) 70vw, 100vw"
+            }
+            class={`w-full ${height}`}
+          />
+        );
+      const name = layouts.find((entry) => entry.data.code === item.layout)
+        ?.data.name;
+      return (
+        <div
+          data-item="picture"
+          class:list={[
+            "flex flex-col items-center justify-between rounded-photo bg-ink px-4 pt-6 pb-5 text-citron",
+            height,
+          ]}
+        >
+          <Mark code={item.layout} trim class="min-h-0 w-[62%] flex-1" />
+          <p
+            data-caption
+            class="mt-4 text-center font-mono text-label-xs uppercase"
+          >
+            {item.layout} • {name}
+          </p>
+        </div>
+      );
+    })
+  }
+</div>

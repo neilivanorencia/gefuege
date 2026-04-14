@@ -1,0 +1,33 @@
+---
+import type { StoryBlock } from "@/lib/journal";
+
+/** The props of a line lifted out of the text. */
+interface Props {
+  block: Extract<StoryBlock, { type: "quote" }>;
+}
+
+const { text, accent } = Astro.props.block;
+/** Where the last plain word starts, which stays on one line with the italic so that never stands alone. */
+const last = text.lastIndexOf(" ") + 1;
+---
+
+<!-- The line repeats what the text says, so screen readers skip it. -->
+<div
+  data-item="quote"
+  data-reveal-root
+  class="relative mt-12 pl-6 sm:pl-8"
+  aria-hidden="true"
+>
+  <span
+    data-reveal="post"
+    class="absolute inset-y-0 left-0 w-1.5 rounded-full bg-citron"></span>
+  <p
+    data-reveal="lines"
+    class="text-[clamp(1.875rem,3.6vw,3.25rem)] leading-[1.12] font-medium tracking-[-0.038em]"
+  >
+    {text.slice(0, last)}<span class="whitespace-nowrap"
+      >{text.slice(last)}
+      <span class="accent">{accent}</span></span
+    >
+  </p>
+</div>
