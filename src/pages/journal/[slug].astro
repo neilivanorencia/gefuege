@@ -1,0 +1,30 @@
+---
+import Base from "@/layouts/base.astro";
+import { stories, type Story } from "@/lib/journal";
+import Body from "@/sections/story/body.astro";
+import Hero from "@/sections/story/hero.astro";
+import ReadNext from "@/sections/story/read-next.astro";
+
+/**
+ * Builds one page per story, at the link every card and row of the Journal already points to.
+ * @returns A path for each story, carrying the story itself.
+ */
+export async function getStaticPaths() {
+  const all = await stories();
+  return all.map((story) => ({ params: { slug: story.id }, props: { story } }));
+}
+
+/** The props of a story's page. */
+interface Props {
+  story: Story;
+}
+
+const { story } = Astro.props;
+---
+
+<!-- The story's title and picture, its text, and the two stories to go on to. -->
+<Base title={story.data.title} description={story.data.summary}>
+  <Hero story={story} />
+  <Body story={story} />
+  <ReadNext story={story} />
+</Base>
