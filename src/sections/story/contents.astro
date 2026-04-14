@@ -1,0 +1,145 @@
+---
+import StoryDate from "@/components/blocks/story-date.astro";
+
+/** One part of the story, as the contents list it. */
+interface Part {
+  slug: string;
+  name: string;
+  /** The part's number, such as `02` or `Q2`. */
+  number: string;
+  /** When a diary entry was written, in whole days before the story went up or as a clock time. */
+  when: number | string | undefined;
+}
+
+/** The props of the contents on phones and tablets. */
+interface Props {
+  parts: Part[];
+  /** What the contents are called, such as `In this essay`. */
+  label: string;
+  weeksAgo: number;
+}
+
+const { parts, label, weeksAgo } = Astro.props;
+---
+
+<!-- Phones and tablets have no room for a column, so the contents are a bar that stays at the top of the screen, names the part being read and unfolds into the whole list. The bar keeps its own height in the text, and the list opens over it, so nothing below moves.
+
+The bar's track runs one screen past the end of the article, so the bar stays put while it slides away instead of being dragged off with the last lines. It lets the pointer through to what lies under it. -->
+<nav
+  aria-label={label}
+  class="pointer-events-none absolute inset-x-0 top-0 -bottom-[100svh] z-20 lg:hidden"
+>
+  <div
+    data-item
+    data-contents
+    class="sticky top-0 h-14 has-aria-expanded:drop-shadow-[0_0.25rem_0.625rem_--alpha(var(--color-ink)/10%)] motion-safe:transition-[filter] motion-safe:duration-500"
+  >
+    <!-- Citron stands apart from the paper, stone and ink the bar passes over. Its top corners square off against the edge of the screen, so no text shows above it. An open list casts a shadow, because it can reach down over the citron of the next section. -->
+    <div
+      data-contents-card
+      class="absolute inset-x-0 top-0 bg-citron text-ink [clip-path:inset(0_0_calc(var(--fold,1)*(100%-3.5rem))_0_round_var(--top,1.25rem)_var(--top,1.25rem)_1.25rem_1.25rem)] [:not([data-down])>&]:pointer-events-auto"
+    >
+      <button
+        type="button"
+        data-contents-toggle
+        aria-expanded="false"
+        aria-controls="story-contents"
+        class="flex h-14 w-full items-center gap-4 pr-4 pl-5 text-left -outline-offset-4!"
+      >
+        <span class="min-w-0 flex-1 overflow-hidden">
+          <span
+            data-contents-now
+            data-label={label}
+            class="flex items-baseline gap-3 py-1"
+          >
+            <span
+              data-contents-number
+              class="font-mono text-label-xs uppercase empty:hidden"></span>
+            <span data-contents-name class="truncate text-body font-medium"
+              >{label}</span
+            >
+          </span>
+        </span>
+        <span
+          class="shrink-0 font-mono text-label-xs text-ink/70 uppercase max-sm:hidden"
+        >
+          {parts.length} parts
+        </span>
+        <!-- The ring fills as the story is read, around a plus that turns into a minus. -->
+        <span class="relative grid size-8 shrink-0 place-items-center">
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke-width="2"
+            class="absolute inset-0 -rotate-90"
+            aria-hidden="true"
+          >
+            <circle cx="16" cy="16" r="14" class="stroke-ink/20"></circle>
+            <circle
+              data-contents-ring
+              cx="16"
+              cy="16"
+              r="14"
+              pathLength="1"
+              stroke-dasharray="1 2"
+              stroke-dashoffset="1"
+              class="stroke-ink"></circle>
+          </svg>
+          <span class="h-0.5 w-2.5 bg-current"></span>
+          <span data-contents-plus class="absolute h-2.5 w-0.5 bg-current"
+          ></span>
+        </span>
+      </button>
+
+      <div
+        id="story-contents"
+        data-contents-list
+        data-lenis-prevent
+        inert
+        class="max-h-[calc(100svh-6rem)] overflow-y-auto overscroll-contain px-2 pb-2"
+      >
+        <ol class="relative isolate border-t border-ink/15 pt-2">
+          <!-- Stands behind the part being read and glides to the next one. -->
+          <li
+            data-contents-row
+            class="pointer-events-none absolute inset-0 -z-10"
+            aria-hidden="true"
+          >
+            <span
+              data-contents-marker
+              class="invisible absolute inset-x-0 top-0 rounded-tile bg-ink"
+            ></span>
+          </li>
+          {
+            parts.map((part) => (
+              <li data-contents-row>
+                <a
+                  href={`#${part.slug}`}
+                  data-contents-link
+                  class="group/row relative flex min-h-12 items-baseline gap-4 rounded-tile px-3 py-3 text-body -outline-offset-2! aria-current:font-medium aria-current:text-citron motion-safe:transition-colors motion-safe:duration-300"
+                >
+                  <span
+                    class:list={[
+                      "shrink-0 font-mono text-label-xs text-ink/70 uppercase group-aria-current/row:text-citron",
+                      part.when === undefined ? "w-6" : "w-20",
+                    ]}
+                  >
+                    {typeof part.when === "number" ? (
+                      <StoryDate
+                        weeksAgo={weeksAgo + part.when / 7}
+                        format="weekday-day-month"
+                      />
+                    ) : (
+                      (part.when ?? part.number)
+                    )}
+                  </span>
+                  <span data-contents-part={part.number}>{part.name}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</nav>
