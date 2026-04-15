@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/base.astro";
 import { stories, type Story } from "@/lib/journal";
+import { storyDate, storyNode } from "@/lib/seo";
 import Body from "@/sections/story/body.astro";
 import Hero from "@/sections/story/hero.astro";
 import ReadNext from "@/sections/story/read-next.astro";
@@ -23,7 +24,12 @@ const { story } = Astro.props;
 ---
 
 <!-- The story's title and picture, its text, and the two stories to go on to. -->
-<Base title={story.data.title} description={story.data.summary}>
+<Base
+  title={story.data.title}
+  description={`${story.data.standfirst} From the Journal of Gefüge, Basel.`}
+  published={storyDate(story)}
+  schema={[storyNode(story)]}
+>
   <Hero story={story} />
   <Body story={story} />
   <ReadNext story={story} />

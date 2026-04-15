@@ -4,6 +4,7 @@ import { getCollection, render } from "astro:content";
 import Base from "@/layouts/base.astro";
 import { kindOf } from "@/lib/concert";
 import type { Concert } from "@/lib/programme";
+import { concertDescription, concertNode } from "@/lib/seo";
 import Before from "@/sections/concert/before.astro";
 import Floor from "@/sections/concert/floor.astro";
 import Hall from "@/sections/concert/hall.astro";
@@ -40,8 +41,10 @@ const standing = kind === "late" || kind === "probe";
 
 <!-- The evening at a glance, its running order and note, the tickets in whatever form the room sells them, who plays, and the night hour by hour. -->
 <Base
-  title={concert.data.title}
-  description={concert.data.summary}
+  title={`${concert.data.title} at the ${concert.data.room}, Basel`}
+  name={concert.data.title}
+  description={concertDescription(concert)}
+  schema={[concertNode(concert)]}
   dark={kind === "late"}
 >
   <Hero concert={concert} kind={kind} layout={layout} />
