@@ -1,0 +1,174 @@
+---
+import Mark from "@/components/brand/mark.astro";
+import Wordmark from "@/components/brand/wordmark.astro";
+import Icon from "@/components/ui/icon.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+
+/** The logo on each colour it may stand on, where the two light ones share a file because its background is transparent. */
+const LOCKUPS = [
+  {
+    ground: "On paper",
+    file: "gefuege-logo",
+    card: "ring-1 ring-line ring-inset",
+  },
+  { ground: "On citron", file: "gefuege-logo", card: "bg-citron" },
+  {
+    ground: "On ink",
+    file: "gefuege-logo-on-ink",
+    card: "bg-ink text-paper",
+  },
+];
+
+/** What must never happen to the mark, each shown by a mark it has happened to. */
+const NEVER = [
+  { rule: "two-seats", label: "Never: two seats" },
+  { rule: "rotated", label: "Never: rotated" },
+  { rule: "recoloured", label: "Never: stage recoloured" },
+];
+
+/** The shape of the four small tiles, each a container so its drawing keeps its share of the width. */
+const TILE =
+  "@container flex min-h-45 flex-col items-center justify-between gap-3 rounded-card p-3 sm:min-h-57.5 sm:p-5";
+---
+
+<section data-logo aria-labelledby="logo-title" class="bg-ink">
+  <SectionEdge shape="mount-right" class="text-paper" />
+  <div class="bg-paper">
+    <div
+      class="mx-auto max-w-page px-gutter pt-8 pb-20 md:pt-6 md:pb-24 lg:pt-12 lg:pb-15"
+    >
+      <div
+        data-logo-head
+        data-reveal-root
+        class="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,35rem)] lg:items-end"
+      >
+        <div>
+          <p data-reveal="build" class="font-mono text-label uppercase">
+            03 — The logo
+          </p>
+          <h2
+            id="logo-title"
+            data-reveal="lines"
+            class="mt-6 text-display-lg font-medium"
+          >
+            Give it <span class="accent">room.</span>
+          </h2>
+        </div>
+        <p data-reveal="build" class="text-lede">
+          Keep half a platform clear on every side, and never set the mark
+          smaller than 24 pixels.
+        </p>
+      </div>
+
+      <ul class="mt-10 grid gap-4 md:mt-12 md:grid-cols-3 lg:gap-5">
+        {
+          LOCKUPS.map(({ ground, file, card }) => (
+            <li
+              data-lockup
+              class:list={[
+                "@container flex min-h-60 flex-col rounded-card lg:min-h-72.5",
+                card,
+              ]}
+            >
+              {/* The sizes follow the card's width, in the proportions of the downloaded files. */}
+              <div class="flex flex-1 items-center justify-center gap-[3.3cqw] pt-6">
+                <Mark code="L07" trim class="w-[29.2cqw]" />
+                <span data-word class="mb-[2.1cqw] overflow-hidden">
+                  <Wordmark class="block py-[0.12em] text-[17.5cqw] leading-none" />
+                </span>
+              </div>
+              <div
+                data-files
+                class="flex flex-wrap items-center justify-between gap-2 p-5 lg:px-7"
+              >
+                <h3 class="font-mono text-label-xs uppercase">{ground}</h3>
+                <p class="flex gap-2">
+                  {["SVG", "PNG"].map((type) => (
+                    <a
+                      href={`/press/${file}.${type.toLowerCase()}`}
+                      download
+                      aria-label={`${type}: download the logo ${ground.toLowerCase()}`}
+                      class="flex h-8 items-center rounded-full px-3.5 font-mono text-label-xs ring-1 ring-current ring-inset hover:bg-ink hover:text-paper in-[.bg-ink]:hover:bg-paper in-[.bg-ink]:hover:text-ink motion-safe:transition-colors motion-safe:duration-300"
+                    >
+                      {type}
+                    </a>
+                  ))}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <ul class="mt-4 grid grid-cols-2 gap-4 lg:mt-5 lg:grid-cols-4 lg:gap-5">
+        <li data-rule-tile class:list={[TILE, "ring-1 ring-line ring-inset"]}>
+          <!-- The outline stands off the mark by 31 of its 206 units, which is half the width of a platform. -->
+          <div class="grid flex-1 place-items-center">
+            <div class="relative p-[7.8cqw]">
+              <div
+                data-zone
+                class="absolute inset-0 bg-vermilion/6 ring-1 ring-vermilion"
+                aria-hidden="true"
+              >
+              </div>
+              <Mark code="L07" trim class="relative w-[52cqw]" />
+            </div>
+          </div>
+          <p data-note class="w-full font-mono text-label-xs uppercase">
+            Half a platform clear
+          </p>
+        </li>
+        {
+          NEVER.map(({ rule, label }) => (
+            <li data-rule-tile class:list={[TILE, "bg-stone"]}>
+              <div data-never={rule} class="grid flex-1 place-items-center">
+                <Mark code="L07" trim class="w-[52cqw]" />
+              </div>
+              <p
+                data-note
+                class="flex w-full items-center gap-2 font-mono text-label-xs uppercase"
+              >
+                <span data-cross class="shrink-0 text-vermilion">
+                  <Icon name="xmark" class="size-4" />
+                </span>
+                {label}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* The sixth platform is the corner opposite the seat. */
+  [data-never="two-seats"]
+    :global([data-platform="5"])
+    :global([data-face="top"]) {
+    fill: var(--color-vermilion);
+  }
+
+  /* A blue that belongs to no Gefüge colour, which is the mistake. */
+  [data-never="recoloured"] :global([data-role="stage"]) {
+    :global([data-face="top"]) {
+      fill: #7fa7d9;
+    }
+
+    :global([data-face="left"]) {
+      fill: #5e86b8;
+    }
+
+    :global([data-face="right"]) {
+      fill: #4a6f9e;
+    }
+  }
+
+  [data-never="rotated"] {
+    rotate: 15deg;
+  }
+</style>
+
+<script>
+  import "@/sections/press/logo.ts";
+</script>
