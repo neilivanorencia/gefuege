@@ -1,0 +1,114 @@
+---
+import Button from "@/components/ui/button.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+
+/** The hall described three times, each longer than the one before and on a card that stands higher, like the platforms. */
+const TEXTS = [
+  {
+    kind: "One line",
+    text: "Gefüge is a concert hall in Basel that rebuilds its room for every concert.",
+    card: "bg-citron lg:row-start-2 lg:min-h-77.5",
+    size: "text-title-lg font-medium",
+    tone: "primary",
+  },
+  {
+    kind: "One paragraph",
+    text: "Gefüge is a concert hall in a former grain warehouse on the Klybeckquai in Basel. It has two rooms: the Grosser Saal, a fixed timber hall with an organ, and the Fugenraum, whose 64 oak-and-steel platforms are locked into a new layout before every concert.",
+    card: "bg-paper lg:row-start-2 lg:min-h-110",
+    size: "text-lede",
+    tone: "primary",
+  },
+  {
+    kind: "One column",
+    text: "Gefüge is a concert hall in a former grain warehouse on the Klybeckquai in Basel. The Grosser Saal is a fixed timber hall with 900 seats and a four-manual organ. The Fugenraum has no fixed floor: 64 oak-and-steel platforms, each 2.4 metres square, lock into one of twelve layouts. A crew of nine rebuilds it by hand in about four hours. Twelve resident players, Ensemble Gefüge, give six first performances a season and rehearse with the doors open.",
+    card: "bg-ink text-paper lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:min-h-142.5",
+    size: "text-lede",
+    tone: "citron",
+  },
+] as const;
+---
+
+<!-- Pulled up by the height of its edge, over the foot of the hero, whose citron and photo show above the curve. -->
+<section
+  data-texts
+  aria-labelledby="texts-title"
+  class="relative -mt-[6.667vw]"
+>
+  <SectionEdge shape="mount-right" class="text-stone" />
+  <div class="bg-stone">
+    <!-- On wide screens the tallest card stands beside the heading, so the three rise from left to right off one floor. -->
+    <div
+      class="mx-auto grid max-w-page gap-x-5 gap-y-5 px-gutter pt-8 pb-20 md:pt-6 md:pb-24 lg:grid-cols-3 lg:pt-12 lg:pb-15"
+    >
+      <div
+        data-texts-head
+        data-reveal-root
+        class="mb-5 md:mb-7 lg:col-span-2 lg:row-start-1"
+      >
+        <p data-reveal="build" class="font-mono text-label uppercase">
+          01 — The hall in short
+        </p>
+        <h2
+          id="texts-title"
+          data-reveal="lines"
+          class="mt-6 text-display-lg font-medium"
+        >
+          One hall, three <span class="accent">lengths.</span>
+        </h2>
+        <p data-reveal="build" class="mt-5 text-lede">
+          Use any of these as it stands, in print or online.
+        </p>
+      </div>
+
+      {
+        TEXTS.map(({ kind, text, card, size, tone }) => (
+          <article
+            data-text
+            class:list={[
+              "flex flex-col items-start justify-between gap-10 rounded-card p-6 sm:p-7 lg:self-end",
+              card,
+            ]}
+          >
+            <div class="w-full">
+              <div
+                data-text-part
+                class="flex justify-between gap-4 font-mono text-label-xs uppercase"
+              >
+                <h3>{kind}</h3>
+                <p class="opacity-75">{text.split(" ").length} words</p>
+              </div>
+              <p data-text-part data-copy-text class:list={["mt-6", size]}>
+                {text}
+              </p>
+            </div>
+            <div data-text-part>
+              <Button
+                tone={tone}
+                icon="copy"
+                data-copy=""
+                aria-label={`Copy text: ${kind.toLowerCase()}`}
+              >
+                {/* The answer to a press slides in where the label was, so the button keeps its width. */}
+                <span class="grid *:col-start-1 *:row-start-1 motion-safe:*:transition-[opacity,translate] motion-safe:*:duration-500 motion-safe:*:ease-glide">
+                  <span class="group-data-copied/button:-translate-y-2 group-data-copied/button:opacity-0">
+                    Copy text
+                  </span>
+                  <span
+                    data-copy-answer
+                    class="translate-y-2 opacity-0 group-data-copied/button:translate-y-0 group-data-copied/button:opacity-100"
+                  />
+                </span>
+              </Button>
+            </div>
+          </article>
+        ))
+      }
+      <!-- Reads out what happened after a press. -->
+      <p data-copy-status role="status" class="sr-only"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/press/texts.ts";
+</script>
