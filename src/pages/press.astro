@@ -1,0 +1,22 @@
+---
+import Base from "@/layouts/base.astro";
+import { hallNode } from "@/lib/seo";
+import Facts from "@/sections/press/facts.astro";
+import Hero from "@/sections/press/hero.astro";
+import Logo from "@/sections/press/logo.astro";
+import Photographs from "@/sections/press/photographs.astro";
+import Texts from "@/sections/press/texts.astro";
+---
+
+<!-- Everything a journalist needs: the hall described in three lengths, the photographs, the logo and its rules, then the facts and who to ask. -->
+<Base
+  title="Press: photographs, texts and logos to use"
+  schema={[hallNode]}
+  description="Press material for Gefüge, the concert hall in Basel: six photographs, three texts to paste, the logo as SVG and PNG, the key facts, and who to write to."
+>
+  <Hero />
+  <Texts />
+  <Photographs />
+  <Logo />
+  <Facts />
+</Base>
