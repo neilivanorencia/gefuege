@@ -3,32 +3,75 @@
 import "@/styles/global.css";
 
 import { site } from "@/config/site";
+import { absolute, cardOf, graphOf, pageUrl, type SchemaNode } from "@/lib/seo";
 
 /** The props of the document head, which the page shell fills from its own props. */
 interface Props {
   /** The page's own title, which the site name follows. */
   title?: string | undefined;
+  /** The page's short name for its breadcrumb, for a page whose title says more than its name. */
+  name?: string | undefined;
   /** Overrides the default site description in the meta and social tags. */
   description?: string | undefined;
+  /** The day a story went up, which marks the page as an article. */
+  published?: string | undefined;
+  /** What the page is about as JSON-LD, added to what every page says about the hall. */
+  schema?: SchemaNode[] | undefined;
+  /** Keeps the page out of search results, for the error pages. */
+  noindex?: boolean | undefined;
 }
 
-const { title, description = site.description } = Astro.props;
-// A page without a title, such as the home page, gets the site name and its tagline.
-const fullTitle = title
-  ? `${title} • ${site.name}`
-  : `${site.name} — Built to be rebuilt`;
+const {
+  title,
+  name = title,
+  description = site.description,
+  published,
+  schema = [],
+  noindex = false,
+} = Astro.props;
+// The home page has no title of its own, so it says what the hall is instead.
+const homeTitle = `${site.name} • Concert hall in Basel, rebuilt for every concert`;
+const { pathname } = Astro.url;
+const card = cardOf(pathname);
 ---
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>{fullTitle}</title>
+<title>{title ? `${title} • ${site.name}` : homeTitle}</title>
 <meta name="description" content={description} />
+<!-- An error page has no address of its own, so it gets neither a canonical link nor structured data. -->
+{
+  noindex ? (
+    <meta name="robots" content="noindex" />
+  ) : (
+    <Fragment>
+      <meta name="robots" content="max-image-preview:large" />
+      <link rel="canonical" href={pageUrl(pathname)} />
+      <meta property="og:url" content={pageUrl(pathname)} />
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={graphOf(pathname, name, schema)}
+      />
+    </Fragment>
+  )
+}
 <!-- The citron brand colour, which tints the browser chrome on mobile. -->
 <meta name="theme-color" content="#ece77a" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<!-- Open Graph tags, which set how a shared link previews. -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content={fullTitle} />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<!-- Open Graph tags, which set how a shared link previews. The title leaves out the site name, which has a tag of its own. -->
+<meta property="og:type" content={published ? "article" : "website"} />
+<meta property="og:title" content={title ?? homeTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:image" content={absolute(card.src)} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content={String(card.width)} />
+<meta property="og:image:height" content={String(card.height)} />
+<meta property="og:image:alt" content={title ?? homeTitle} />
+{published && <meta property="article:published_time" content={published} />}
+<!-- X reads the title, text and picture from the tags above, and only needs to know to show the picture large. -->
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="generator" content={Astro.generator} />
