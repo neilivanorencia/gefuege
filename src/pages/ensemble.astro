@@ -1,15 +1,24 @@
 ---
+import { getCollection } from "astro:content";
+
 import Base from "@/layouts/base.astro";
+import { ensembleNode } from "@/lib/seo";
 import Commissions from "@/sections/ensemble/commissions.astro";
 import Hero from "@/sections/ensemble/hero.astro";
 import Players from "@/sections/ensemble/players.astro";
 import Probe from "@/sections/ensemble/probe.astro";
+
+const entries = await getCollection("ensemble");
+const players = entries
+  .toSorted((a, b) => a.data.order - b.data.order)
+  .map((entry) => entry.data.name);
 ---
 
 <!-- The ensemble in numbers, its twelve players, the season's new works, then the open rehearsals where they are made. -->
 <Base
-  title="Ensemble"
+  title="Ensemble: twelve resident players in Basel"
   description="Ensemble Gefüge, the twelve resident players of Gefüge in Basel. They commission six new works a season, rehearse them with the doors open and play them first, here."
+  schema={[ensembleNode(players)]}
 >
   <Hero />
   <Players />

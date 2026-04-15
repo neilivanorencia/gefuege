@@ -1,5 +1,6 @@
 ---
 import Base from "@/layouts/base.astro";
+import { hallNode } from "@/lib/seo";
 import Building from "@/sections/rooms/building.astro";
 import Foyer from "@/sections/rooms/foyer.astro";
 import Fugenraum from "@/sections/rooms/fugenraum.astro";
@@ -9,8 +10,9 @@ import Hero from "@/sections/rooms/hero.astro";
 
 <!-- The two rooms side by side, the warehouse that holds them, then each room and the foyer in turn. -->
 <Base
-  title="The Rooms"
+  title="The Rooms: Grosser Saal and Fugenraum, Basel"
   description="Gefüge's two rooms on the Klybeckquai: the Grosser Saal, a fixed timber hall with an organ, and the Fugenraum, 64 platforms rebuilt for every concert."
+  schema={[hallNode]}
 >
   <Hero />
   <Building />

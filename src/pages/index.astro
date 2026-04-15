@@ -1,5 +1,6 @@
 ---
 import Base from "@/layouts/base.astro";
+import { hallNode } from "@/lib/seo";
 import Ensemble from "@/sections/home/ensemble.astro";
 import Fugenraum from "@/sections/home/fugenraum.astro";
 import Hero from "@/sections/home/hero.astro";
@@ -10,7 +11,7 @@ import Visit from "@/sections/home/visit.astro";
 ---
 
 <!-- The sections in page order, and the numbered labels of every section after the hero count along with it. -->
-<Base>
+<Base schema={[hallNode]}>
   <Hero />
   <OneRoom />
   <Programme />
