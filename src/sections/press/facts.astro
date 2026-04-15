@@ -1,0 +1,104 @@
+---
+import Button from "@/components/ui/button.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+import { site } from "@/config/site";
+import { FLOOR_CAPACITY, HALL_SEATS, PLATFORMS } from "@/lib/concert";
+
+/** The facts a writer checks before going to print, from the building down to the players. */
+const FACTS = [
+  { name: "Building", value: "A grain warehouse from the 1920s" },
+  { name: "Address", value: `${site.address.street}, ${site.address.city}` },
+  {
+    name: "Grosser Saal",
+    value: `${String(HALL_SEATS)} seats, four-manual organ`,
+  },
+  { name: "Fugenraum", value: `Up to ${String(FLOOR_CAPACITY)} people` },
+  {
+    name: "Floor",
+    value: `${String(PLATFORMS)} platforms, each 2.4 × 2.4 m`,
+  },
+  { name: "Layouts", value: "Twelve" },
+  { name: "Rebuild", value: "Nine people, about four hours" },
+  { name: "Ensemble", value: "Twelve players, six premieres a season" },
+];
+---
+
+<section data-facts aria-labelledby="facts-title" class="bg-paper">
+  <SectionEdge shape="dip-right" class="text-citron" />
+  <div class="bg-citron">
+    <!-- On narrow screens the contact card follows the facts, and on wide ones it stands under the heading on the same floor as the last fact. -->
+    <div
+      class="mx-auto grid max-w-page gap-x-15 gap-y-10 px-gutter pt-8 pb-20 md:pt-6 md:pb-24 lg:grid-cols-[minmax(0,23fr)_minmax(0,38fr)] lg:grid-rows-[1fr_auto] lg:pt-0 lg:pb-15"
+    >
+      <div data-facts-head data-reveal-root>
+        <p data-reveal="build" class="font-mono text-label uppercase">
+          04 — Facts and contact
+        </p>
+        <h2
+          id="facts-title"
+          data-reveal="lines"
+          class="mt-6 text-display-lg font-medium lg:mt-11"
+        >
+          <span class="lg:block">Check a fact,</span>
+          <span class="lg:block"
+            >or <span class="accent whitespace-nowrap">ask us.</span></span
+          >
+        </h2>
+      </div>
+
+      <dl
+        class="flex flex-col gap-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-11"
+      >
+        {
+          FACTS.map((fact) => (
+            <div
+              data-fact
+              class="flex flex-col justify-center gap-x-6 gap-y-1 rounded-photo bg-paper px-5 py-4 sm:min-h-20 sm:flex-row sm:items-center sm:justify-between sm:px-7"
+            >
+              <dt class="shrink-0 text-body text-muted">{fact.name}</dt>
+              <dd class="text-[1.25rem] leading-tight font-medium tracking-[-0.02em] sm:text-right xl:text-title-md">
+                {fact.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div
+        data-contact
+        class="@container flex flex-col items-start justify-between gap-8 rounded-photo bg-ink p-6 text-paper sm:p-7 lg:col-start-1 lg:row-start-2 lg:min-h-80"
+      >
+        <div>
+          <h3
+            data-contact-part
+            class="font-mono text-label-xs text-citron uppercase"
+          >
+            Press
+          </h3>
+          <!-- The address is sized by the card's width, so it stays on one line. -->
+          <p
+            data-contact-part
+            class="mt-4 text-[clamp(1.25rem,8.6cqw,2.25rem)] leading-tight font-medium tracking-[-0.034em]"
+          >
+            <a
+              href={site.press}
+              class="underline decoration-transparent decoration-2 underline-offset-6 hover:decoration-current motion-safe:transition-colors motion-safe:duration-300"
+              >{site.email}</a
+            >
+          </p>
+          <p data-contact-part class="mt-4 text-body text-paper/80">
+            For interviews, filming and seats for critics. Tell us the concert
+            and your deadline, and we will find the right person.
+          </p>
+        </div>
+        <div data-contact-part>
+          <Button href={site.press} tone="citron">Write to us</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/press/facts.ts";
+</script>
