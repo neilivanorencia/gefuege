@@ -27,6 +27,12 @@ export const ticketsLink = {
   href: "/tickets",
 } as const satisfies NavLink;
 
+/** The page for journalists, which only the footer links to. */
+export const pressLink = {
+  label: "Press",
+  href: "/press",
+} as const satisfies NavLink;
+
 /** The footer link columns. */
 export const footerNav: NavGroup[] = [
   {
@@ -53,7 +59,7 @@ export const footerNav: NavGroup[] = [
       { label: site.email, href: `mailto:${site.email}` },
       // The opening hours are plain text, so this entry has no link.
       { label: site.boxOffice },
-      { label: "Press", href: "/press" },
+      pressLink,
     ],
   },
 ];

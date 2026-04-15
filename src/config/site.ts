@@ -20,6 +20,8 @@ export const site = {
   email: "contact@gefuege.ch",
   /** A message to the contact address about hiring a room, which the Rooms page links from both of its hire buttons. */
   hire: "mailto:contact@gefuege.ch?subject=Hiring%20a%20room",
+  /** A message to the contact address from a journalist, which the Press page links from both of its write buttons. */
+  press: "mailto:contact@gefuege.ch?subject=Press",
   /** The box office hours, printed as plain text. */
   boxOffice: "Box office from 12:00",
   /** The social profiles the footer links to, each with the icon it shows. */
