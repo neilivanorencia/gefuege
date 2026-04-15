@@ -1,0 +1,161 @@
+---
+import lichtbogen from "@/assets/concerts/lichtbogen.jpg";
+import soloist from "@/assets/ensemble/player-09.jpg";
+import balcony from "@/assets/journal/from-the-balcony.jpg";
+import foyer from "@/assets/rooms/foyer.jpg";
+import hall from "@/assets/rooms/hall.jpg";
+import strings from "@/assets/tickets/violist.jpg";
+import Icon from "@/components/ui/icon.astro";
+import Photo from "@/components/ui/photo.astro";
+import SectionEdge from "@/components/ui/section-edge.astro";
+
+/** The photographs to download, in the order the mosaic lays them, with the first and the last twice as wide as the others. */
+const PHOTOGRAPHS = [
+  {
+    src: hall,
+    title: "Grosser Saal",
+    credit: "Hert Niks",
+    alt: "The Grosser Saal seen from the seats, with the organ in the middle and rings of light over the stage",
+    file: "gefuege-grosser-saal.jpg",
+    wide: true,
+  },
+  {
+    src: balcony,
+    title: "From the balcony",
+    credit: "Cottonbro Studio",
+    alt: "The ensemble playing on a dark floor under a tall window, seen from the balcony",
+    file: "gefuege-from-the-balcony.jpg",
+    wide: false,
+  },
+  {
+    src: lichtbogen,
+    title: "Sharing a stand",
+    credit: "Cottonbro Studio",
+    alt: "Three string players reading from one music stand",
+    file: "gefuege-sharing-a-stand.jpg",
+    wide: false,
+  },
+  {
+    src: foyer,
+    title: "The foyer",
+    credit: "Hert Niks",
+    alt: "The foyer, its timber columns branching out under the roof beside tall windows",
+    file: "gefuege-the-foyer.jpg",
+    wide: false,
+  },
+  {
+    src: soloist,
+    title: "A soloist",
+    credit: "Cottonbro Studio",
+    alt: "A violinist in the middle of a solo, with other players in the dark behind",
+    file: "gefuege-a-soloist.jpg",
+    wide: false,
+  },
+  {
+    src: strings,
+    title: "The string section",
+    credit: "Cottonbro Studio",
+    alt: "The string section in the middle of a phrase, violas and cellos side by side",
+    file: "gefuege-the-string-section.jpg",
+    wide: true,
+  },
+] as const;
+---
+
+<section
+  id="photographs"
+  data-photographs
+  aria-labelledby="photographs-title"
+  class="bg-stone"
+>
+  <SectionEdge shape="dip-right" class="text-ink" />
+  <div class="bg-ink text-paper">
+    <div
+      class="mx-auto max-w-page px-gutter pt-8 pb-20 md:pt-6 md:pb-24 lg:pt-0 lg:pb-15"
+    >
+      <div
+        data-photographs-head
+        data-reveal-root
+        class="grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,35rem)] lg:items-end"
+      >
+        <div>
+          <p
+            data-reveal="build"
+            class="font-mono text-label text-citron uppercase"
+          >
+            02 — Photographs
+          </p>
+          <h2
+            id="photographs-title"
+            data-reveal="lines"
+            class="mt-6 text-display-lg font-medium"
+          >
+            <span class="lg:block">Six pictures,</span>
+            <span class="lg:block"
+              >take <span class="accent text-citron">any.</span></span
+            >
+          </h2>
+        </div>
+        <p data-reveal="build" class="text-lede text-paper/80">
+          Every file is 1800 pixels wide. Please name the photographer beside
+          the picture.
+        </p>
+      </div>
+
+      <ul
+        class="mt-10 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4 lg:gap-5"
+      >
+        {
+          PHOTOGRAPHS.map(({ src, title, credit, alt, file, wide }) => (
+            <li data-photograph class:list={[wide && "sm:col-span-2"]}>
+              {/* The whole picture is the link, and it hands over the original file rather than the copy the page shows. */}
+              <a
+                href={src.src}
+                download={file}
+                class="group/photo relative block aspect-3/2 overflow-hidden rounded-card sm:aspect-auto sm:h-62.5"
+              >
+                <Photo
+                  src={src}
+                  alt={alt}
+                  bleed
+                  sizes={
+                    wide
+                      ? "(min-width: 64rem) 45vw, 100vw"
+                      : "(min-width: 64rem) 23vw, (min-width: 40rem) 45vw, 100vw"
+                  }
+                  class="size-full"
+                  imageClass="group-hover/photo:scale-104 motion-safe:transition-[scale] motion-safe:duration-700 motion-safe:ease-glide"
+                />
+                <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-linear-to-t from-ink/90 to-transparent pt-16 pr-4 pb-4 pl-5">
+                  <span data-caption class="grid gap-1.5">
+                    <span
+                      class:list={[
+                        "font-medium",
+                        wide ? "text-body sm:text-title-sm" : "text-body",
+                      ]}
+                    >
+                      <span class="sr-only">Download</span> {title}
+                    </span>
+                    <span class="font-mono text-label-xs text-paper/80 uppercase">
+                      {credit}
+                    </span>
+                  </span>
+                  <span
+                    data-download
+                    class="grid size-10 shrink-0 place-items-center rounded-full bg-paper text-ink group-hover/photo:bg-citron motion-safe:transition-colors motion-safe:duration-300"
+                  >
+                    <Icon name="download" class="size-4.5" />
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "@/sections/press/photographs.ts";
+</script>
