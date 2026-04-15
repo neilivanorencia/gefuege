@@ -112,6 +112,23 @@ function baselInstant(
   return new Date(wanted - (shown - wanted));
 }
 
+/**
+ * Writes an instant as Basel's clock shows it with the offset in force, the form search engines read event times in.
+ * @param date - The instant to write.
+ * @returns An ISO 8601 time.
+ */
+export function baselIso(date: Date): string {
+  // Swedish writes dates the ISO way, with a space where ISO has a `T`.
+  const local = date
+    .toLocaleString("sv-SE", { timeZone: TIME_ZONE })
+    .replace(" ", "T");
+  // Basel is one hour ahead of UTC in winter and two in summer.
+  const ahead = Math.round(
+    (Date.parse(`${local}Z`) - date.getTime()) / 3_600_000,
+  );
+  return `${local}+0${String(ahead)}:00`;
+}
+
 /** How many months a season runs, from the month after today. */
 export const SEASON_MONTHS = 8;
 
