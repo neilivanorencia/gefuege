@@ -1,0 +1,3340 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 960 712"
+  width="960"
+  height="712"
+  role="img"
+  aria-labelledby="t"
+>
+  <title id="t">
+    The twelve layouts of the Fugenraum: long stage, wide stage, thrust, corner,
+    islands, diagonal, in the round, ring, standing floor, two stages, corridor,
+    terrace. Each one sinks to the floor and is rebuilt in turn.
+  </title>
+  <style>
+    .w {
+      transform: translate(28px, 28px);
+    }
+    .h42 {
+      transform: translateY(-42px);
+    }
+    .h20 {
+      transform: translateY(-20px);
+    }
+    .h30 {
+      transform: translateY(-30px);
+    }
+    .h24 {
+      transform: translateY(-24px);
+    }
+    .h38 {
+      transform: translateY(-38px);
+    }
+    .h28 {
+      transform: translateY(-28px);
+    }
+    .h36 {
+      transform: translateY(-36px);
+    }
+    .h44 {
+      transform: translateY(-44px);
+    }
+    .h16 {
+      transform: translateY(-16px);
+    }
+    .h34 {
+      transform: translateY(-34px);
+    }
+    .h26 {
+      transform: translateY(-26px);
+    }
+    .h46 {
+      transform: translateY(-46px);
+    }
+    .h32 {
+      transform: translateY(-32px);
+    }
+    .h22 {
+      transform: translateY(-22px);
+    }
+    .h18 {
+      transform: translateY(-18px);
+    }
+    .h52 {
+      transform: translateY(-52px);
+    }
+    .h40 {
+      transform: translateY(-40px);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .w {
+        animation: k0 20.4s linear infinite;
+      }
+      .c {
+        animation: k1 20.4s linear infinite;
+      }
+      .h42 {
+        animation: k2 20.4s linear infinite;
+      }
+      .u {
+        animation: k3 20.4s linear infinite;
+      }
+      .h20 {
+        animation: k4 20.4s linear infinite;
+      }
+      .h30 {
+        animation: k5 20.4s linear infinite;
+      }
+      .h24 {
+        animation: k6 20.4s linear infinite;
+      }
+      .h38 {
+        animation: k7 20.4s linear infinite;
+      }
+      .h28 {
+        animation: k8 20.4s linear infinite;
+      }
+      .h36 {
+        animation: k9 20.4s linear infinite;
+      }
+      .h44 {
+        animation: ka 20.4s linear infinite;
+      }
+      .h16 {
+        animation: kb 20.4s linear infinite;
+      }
+      .h34 {
+        animation: kc 20.4s linear infinite;
+      }
+      .h26 {
+        animation: kd 20.4s linear infinite;
+      }
+      .h46 {
+        animation: ke 20.4s linear infinite;
+      }
+      .h32 {
+        animation: kf 20.4s linear infinite;
+      }
+      .h22 {
+        animation: kg 20.4s linear infinite;
+      }
+      .h18 {
+        animation: kh 20.4s linear infinite;
+      }
+      .h52 {
+        animation: ki 20.4s linear infinite;
+      }
+      .h40 {
+        animation: kj 20.4s linear infinite;
+      }
+      .d112 {
+        animation-delay: -1.12s;
+      }
+      .d117 {
+        animation-delay: -1.17s;
+      }
+      .d130 {
+        animation-delay: -1.3s;
+      }
+      .d152 {
+        animation-delay: -1.52s;
+      }
+      .d1982 {
+        animation-delay: -19.82s;
+      }
+      .d1987 {
+        animation-delay: -19.87s;
+      }
+      .d2000 {
+        animation-delay: -20s;
+      }
+      .d2022 {
+        animation-delay: -20.22s;
+      }
+      .d1812 {
+        animation-delay: -18.12s;
+      }
+      .d1817 {
+        animation-delay: -18.17s;
+      }
+      .d1830 {
+        animation-delay: -18.3s;
+      }
+      .d1852 {
+        animation-delay: -18.52s;
+      }
+      .d1642 {
+        animation-delay: -16.42s;
+      }
+      .d1647 {
+        animation-delay: -16.47s;
+      }
+      .d1660 {
+        animation-delay: -16.6s;
+      }
+      .d1682 {
+        animation-delay: -16.82s;
+      }
+      .d282 {
+        animation-delay: -2.82s;
+      }
+      .d287 {
+        animation-delay: -2.87s;
+      }
+      .d300 {
+        animation-delay: -3s;
+      }
+      .d322 {
+        animation-delay: -3.22s;
+      }
+      .d792 {
+        animation-delay: -7.92s;
+      }
+      .d797 {
+        animation-delay: -7.97s;
+      }
+      .d810 {
+        animation-delay: -8.1s;
+      }
+      .d832 {
+        animation-delay: -8.32s;
+      }
+      .d962 {
+        animation-delay: -9.62s;
+      }
+      .d967 {
+        animation-delay: -9.67s;
+      }
+      .d980 {
+        animation-delay: -9.8s;
+      }
+      .d1002 {
+        animation-delay: -10.02s;
+      }
+      .d1472 {
+        animation-delay: -14.72s;
+      }
+      .d1477 {
+        animation-delay: -14.77s;
+      }
+      .d1490 {
+        animation-delay: -14.9s;
+      }
+      .d1512 {
+        animation-delay: -15.12s;
+      }
+      .d452 {
+        animation-delay: -4.52s;
+      }
+      .d457 {
+        animation-delay: -4.57s;
+      }
+      .d470 {
+        animation-delay: -4.7s;
+      }
+      .d492 {
+        animation-delay: -4.92s;
+      }
+      .d622 {
+        animation-delay: -6.22s;
+      }
+      .d627 {
+        animation-delay: -6.27s;
+      }
+      .d640 {
+        animation-delay: -6.4s;
+      }
+      .d662 {
+        animation-delay: -6.62s;
+      }
+      .d1132 {
+        animation-delay: -11.32s;
+      }
+      .d1137 {
+        animation-delay: -11.37s;
+      }
+      .d1150 {
+        animation-delay: -11.5s;
+      }
+      .d1172 {
+        animation-delay: -11.72s;
+      }
+      .d1302 {
+        animation-delay: -13.02s;
+      }
+      .d1307 {
+        animation-delay: -13.07s;
+      }
+      .d1320 {
+        animation-delay: -13.2s;
+      }
+      .d1342 {
+        animation-delay: -13.42s;
+      }
+    }
+    @keyframes k0 {
+      0% {
+        transform: translate(28px, 28px);
+      }
+      0.16% {
+        transform: translate(28px, 28px);
+      }
+      0.33% {
+        transform: translate(28.3px, 28px);
+      }
+      0.49% {
+        transform: translate(29.4px, 28px);
+      }
+      0.65% {
+        transform: translate(32.5px, 28px);
+      }
+      0.82% {
+        transform: translate(38.9px, 28px);
+      }
+      0.98% {
+        transform: translate(50.6px, 28px);
+      }
+      1.14% {
+        transform: translate(69.9px, 28px);
+      }
+      1.31% {
+        transform: translate(99.5px, 28px);
+      }
+      1.47% {
+        transform: translate(142.5px, 28px);
+      }
+      1.63% {
+        transform: translate(185.5px, 28px);
+      }
+      1.8% {
+        transform: translate(215.1px, 28px);
+      }
+      1.96% {
+        transform: translate(234.4px, 28px);
+      }
+      2.12% {
+        transform: translate(246.1px, 28px);
+      }
+      2.29% {
+        transform: translate(252.5px, 28px);
+      }
+      2.45% {
+        transform: translate(255.6px, 28px);
+      }
+      2.61% {
+        transform: translate(256.7px, 28px);
+      }
+      2.78% {
+        transform: translate(257px, 28px);
+      }
+      8.5% {
+        transform: translate(257px, 28px);
+      }
+      8.66% {
+        transform: translate(257.3px, 28px);
+      }
+      8.82% {
+        transform: translate(258.4px, 28px);
+      }
+      8.99% {
+        transform: translate(261.5px, 28px);
+      }
+      9.15% {
+        transform: translate(267.9px, 28px);
+      }
+      9.31% {
+        transform: translate(279.6px, 28px);
+      }
+      9.48% {
+        transform: translate(298.9px, 28px);
+      }
+      9.64% {
+        transform: translate(328.5px, 28px);
+      }
+      9.8% {
+        transform: translate(371.5px, 28px);
+      }
+      9.97% {
+        transform: translate(414.5px, 28px);
+      }
+      10.13% {
+        transform: translate(444.1px, 28px);
+      }
+      10.29% {
+        transform: translate(463.4px, 28px);
+      }
+      10.46% {
+        transform: translate(475.1px, 28px);
+      }
+      10.62% {
+        transform: translate(481.5px, 28px);
+      }
+      10.78% {
+        transform: translate(484.6px, 28px);
+      }
+      10.95% {
+        transform: translate(485.7px, 28px);
+      }
+      11.11% {
+        transform: translate(486px, 28px);
+      }
+      16.83% {
+        transform: translate(486px, 28px);
+      }
+      16.99% {
+        transform: translate(486.3px, 28px);
+      }
+      17.16% {
+        transform: translate(487.4px, 28px);
+      }
+      17.32% {
+        transform: translate(490.5px, 28px);
+      }
+      17.48% {
+        transform: translate(496.9px, 28px);
+      }
+      17.65% {
+        transform: translate(508.6px, 28px);
+      }
+      17.81% {
+        transform: translate(527.9px, 28px);
+      }
+      17.97% {
+        transform: translate(557.5px, 28px);
+      }
+      18.14% {
+        transform: translate(600.5px, 28px);
+      }
+      18.3% {
+        transform: translate(643.5px, 28px);
+      }
+      18.46% {
+        transform: translate(673.1px, 28px);
+      }
+      18.63% {
+        transform: translate(692.4px, 28px);
+      }
+      18.79% {
+        transform: translate(704.1px, 28px);
+      }
+      18.95% {
+        transform: translate(710.5px, 28px);
+      }
+      19.12% {
+        transform: translate(713.6px, 28px);
+      }
+      19.28% {
+        transform: translate(714.7px, 28px);
+      }
+      19.44% {
+        transform: translate(715px, 28px);
+      }
+      25.16% {
+        transform: translate(715px, 28px);
+      }
+      25.33% {
+        transform: translate(715px, 28.3px);
+      }
+      25.49% {
+        transform: translate(715px, 29.4px);
+      }
+      25.65% {
+        transform: translate(715px, 32.3px);
+      }
+      25.82% {
+        transform: translate(715px, 38.6px);
+      }
+      25.98% {
+        transform: translate(715px, 49.9px);
+      }
+      26.14% {
+        transform: translate(715px, 68.6px);
+      }
+      26.31% {
+        transform: translate(715px, 97.3px);
+      }
+      26.47% {
+        transform: translate(715px, 139px);
+      }
+      26.63% {
+        transform: translate(715px, 180.7px);
+      }
+      26.8% {
+        transform: translate(715px, 209.4px);
+      }
+      26.96% {
+        transform: translate(715px, 228.1px);
+      }
+      27.12% {
+        transform: translate(715px, 239.4px);
+      }
+      27.29% {
+        transform: translate(715px, 245.7px);
+      }
+      27.45% {
+        transform: translate(715px, 248.6px);
+      }
+      27.61% {
+        transform: translate(715px, 249.7px);
+      }
+      27.78% {
+        transform: translate(715px, 250px);
+      }
+      33.5% {
+        transform: translate(715px, 250px);
+      }
+      33.66% {
+        transform: translate(715px, 250.3px);
+      }
+      33.82% {
+        transform: translate(715px, 251.4px);
+      }
+      33.99% {
+        transform: translate(715px, 254.3px);
+      }
+      34.15% {
+        transform: translate(715px, 260.6px);
+      }
+      34.31% {
+        transform: translate(715px, 271.9px);
+      }
+      34.48% {
+        transform: translate(715px, 290.6px);
+      }
+      34.64% {
+        transform: translate(715px, 319.3px);
+      }
+      34.8% {
+        transform: translate(715px, 361px);
+      }
+      34.97% {
+        transform: translate(715px, 402.7px);
+      }
+      35.13% {
+        transform: translate(715px, 431.4px);
+      }
+      35.29% {
+        transform: translate(715px, 450.1px);
+      }
+      35.46% {
+        transform: translate(715px, 461.4px);
+      }
+      35.62% {
+        transform: translate(715px, 467.7px);
+      }
+      35.78% {
+        transform: translate(715px, 470.6px);
+      }
+      35.95% {
+        transform: translate(715px, 471.7px);
+      }
+      36.11% {
+        transform: translate(715px, 472px);
+      }
+      41.83% {
+        transform: translate(715px, 472px);
+      }
+      41.99% {
+        transform: translate(714.7px, 472px);
+      }
+      42.16% {
+        transform: translate(713.6px, 472px);
+      }
+      42.32% {
+        transform: translate(710.5px, 472px);
+      }
+      42.48% {
+        transform: translate(704.1px, 472px);
+      }
+      42.65% {
+        transform: translate(692.4px, 472px);
+      }
+      42.81% {
+        transform: translate(673.1px, 472px);
+      }
+      42.97% {
+        transform: translate(643.5px, 472px);
+      }
+      43.14% {
+        transform: translate(600.5px, 472px);
+      }
+      43.3% {
+        transform: translate(557.5px, 472px);
+      }
+      43.46% {
+        transform: translate(527.9px, 472px);
+      }
+      43.63% {
+        transform: translate(508.6px, 472px);
+      }
+      43.79% {
+        transform: translate(496.9px, 472px);
+      }
+      43.95% {
+        transform: translate(490.5px, 472px);
+      }
+      44.12% {
+        transform: translate(487.4px, 472px);
+      }
+      44.28% {
+        transform: translate(486.3px, 472px);
+      }
+      44.44% {
+        transform: translate(486px, 472px);
+      }
+      50.16% {
+        transform: translate(486px, 472px);
+      }
+      50.33% {
+        transform: translate(486px, 471.7px);
+      }
+      50.49% {
+        transform: translate(486px, 470.6px);
+      }
+      50.65% {
+        transform: translate(486px, 467.7px);
+      }
+      50.82% {
+        transform: translate(486px, 461.4px);
+      }
+      50.98% {
+        transform: translate(486px, 450.1px);
+      }
+      51.14% {
+        transform: translate(486px, 431.4px);
+      }
+      51.31% {
+        transform: translate(486px, 402.7px);
+      }
+      51.47% {
+        transform: translate(486px, 361px);
+      }
+      51.63% {
+        transform: translate(486px, 319.3px);
+      }
+      51.8% {
+        transform: translate(486px, 290.6px);
+      }
+      51.96% {
+        transform: translate(486px, 271.9px);
+      }
+      52.12% {
+        transform: translate(486px, 260.6px);
+      }
+      52.29% {
+        transform: translate(486px, 254.3px);
+      }
+      52.45% {
+        transform: translate(486px, 251.4px);
+      }
+      52.61% {
+        transform: translate(486px, 250.3px);
+      }
+      52.78% {
+        transform: translate(486px, 250px);
+      }
+      58.5% {
+        transform: translate(486px, 250px);
+      }
+      58.66% {
+        transform: translate(485.7px, 250px);
+      }
+      58.82% {
+        transform: translate(484.6px, 250px);
+      }
+      58.99% {
+        transform: translate(481.5px, 250px);
+      }
+      59.15% {
+        transform: translate(475.1px, 250px);
+      }
+      59.31% {
+        transform: translate(463.4px, 250px);
+      }
+      59.48% {
+        transform: translate(444.1px, 250px);
+      }
+      59.64% {
+        transform: translate(414.5px, 250px);
+      }
+      59.8% {
+        transform: translate(371.5px, 250px);
+      }
+      59.97% {
+        transform: translate(328.5px, 250px);
+      }
+      60.13% {
+        transform: translate(298.9px, 250px);
+      }
+      60.29% {
+        transform: translate(279.6px, 250px);
+      }
+      60.46% {
+        transform: translate(267.9px, 250px);
+      }
+      60.62% {
+        transform: translate(261.5px, 250px);
+      }
+      60.78% {
+        transform: translate(258.4px, 250px);
+      }
+      60.95% {
+        transform: translate(257.3px, 250px);
+      }
+      61.11% {
+        transform: translate(257px, 250px);
+      }
+      66.83% {
+        transform: translate(257px, 250px);
+      }
+      66.99% {
+        transform: translate(257px, 250.3px);
+      }
+      67.16% {
+        transform: translate(257px, 251.4px);
+      }
+      67.32% {
+        transform: translate(257px, 254.3px);
+      }
+      67.48% {
+        transform: translate(257px, 260.6px);
+      }
+      67.65% {
+        transform: translate(257px, 271.9px);
+      }
+      67.81% {
+        transform: translate(257px, 290.6px);
+      }
+      67.97% {
+        transform: translate(257px, 319.3px);
+      }
+      68.14% {
+        transform: translate(257px, 361px);
+      }
+      68.3% {
+        transform: translate(257px, 402.7px);
+      }
+      68.46% {
+        transform: translate(257px, 431.4px);
+      }
+      68.63% {
+        transform: translate(257px, 450.1px);
+      }
+      68.79% {
+        transform: translate(257px, 461.4px);
+      }
+      68.95% {
+        transform: translate(257px, 467.7px);
+      }
+      69.12% {
+        transform: translate(257px, 470.6px);
+      }
+      69.28% {
+        transform: translate(257px, 471.7px);
+      }
+      69.44% {
+        transform: translate(257px, 472px);
+      }
+      75.16% {
+        transform: translate(257px, 472px);
+      }
+      75.33% {
+        transform: translate(256.7px, 472px);
+      }
+      75.49% {
+        transform: translate(255.6px, 472px);
+      }
+      75.65% {
+        transform: translate(252.5px, 472px);
+      }
+      75.82% {
+        transform: translate(246.1px, 472px);
+      }
+      75.98% {
+        transform: translate(234.4px, 472px);
+      }
+      76.14% {
+        transform: translate(215.1px, 472px);
+      }
+      76.31% {
+        transform: translate(185.5px, 472px);
+      }
+      76.47% {
+        transform: translate(142.5px, 472px);
+      }
+      76.63% {
+        transform: translate(99.5px, 472px);
+      }
+      76.8% {
+        transform: translate(69.9px, 472px);
+      }
+      76.96% {
+        transform: translate(50.6px, 472px);
+      }
+      77.12% {
+        transform: translate(38.9px, 472px);
+      }
+      77.29% {
+        transform: translate(32.5px, 472px);
+      }
+      77.45% {
+        transform: translate(29.4px, 472px);
+      }
+      77.61% {
+        transform: translate(28.3px, 472px);
+      }
+      77.78% {
+        transform: translate(28px, 472px);
+      }
+      83.5% {
+        transform: translate(28px, 472px);
+      }
+      83.66% {
+        transform: translate(28px, 471.7px);
+      }
+      83.82% {
+        transform: translate(28px, 470.6px);
+      }
+      83.99% {
+        transform: translate(28px, 467.7px);
+      }
+      84.15% {
+        transform: translate(28px, 461.4px);
+      }
+      84.31% {
+        transform: translate(28px, 450.1px);
+      }
+      84.48% {
+        transform: translate(28px, 431.4px);
+      }
+      84.64% {
+        transform: translate(28px, 402.7px);
+      }
+      84.8% {
+        transform: translate(28px, 361px);
+      }
+      84.97% {
+        transform: translate(28px, 319.3px);
+      }
+      85.13% {
+        transform: translate(28px, 290.6px);
+      }
+      85.29% {
+        transform: translate(28px, 271.9px);
+      }
+      85.46% {
+        transform: translate(28px, 260.6px);
+      }
+      85.62% {
+        transform: translate(28px, 254.3px);
+      }
+      85.78% {
+        transform: translate(28px, 251.4px);
+      }
+      85.95% {
+        transform: translate(28px, 250.3px);
+      }
+      86.11% {
+        transform: translate(28px, 250px);
+      }
+      91.83% {
+        transform: translate(28px, 250px);
+      }
+      91.99% {
+        transform: translate(28px, 249.7px);
+      }
+      92.16% {
+        transform: translate(28px, 248.6px);
+      }
+      92.32% {
+        transform: translate(28px, 245.7px);
+      }
+      92.48% {
+        transform: translate(28px, 239.4px);
+      }
+      92.65% {
+        transform: translate(28px, 228.1px);
+      }
+      92.81% {
+        transform: translate(28px, 209.4px);
+      }
+      92.97% {
+        transform: translate(28px, 180.7px);
+      }
+      93.14% {
+        transform: translate(28px, 139px);
+      }
+      93.3% {
+        transform: translate(28px, 97.3px);
+      }
+      93.46% {
+        transform: translate(28px, 68.6px);
+      }
+      93.63% {
+        transform: translate(28px, 49.9px);
+      }
+      93.79% {
+        transform: translate(28px, 38.6px);
+      }
+      93.95% {
+        transform: translate(28px, 32.3px);
+      }
+      94.12% {
+        transform: translate(28px, 29.4px);
+      }
+      94.28% {
+        transform: translate(28px, 28.3px);
+      }
+      94.44% {
+        transform: translate(28px, 28px);
+      }
+      100% {
+        transform: translate(28px, 28px);
+      }
+    }
+    @keyframes k1 {
+      0%,
+      9.56%,
+      100% {
+        fill: #6a6d7c;
+      }
+      1.23%,
+      8.33% {
+        fill: #121833;
+      }
+    }
+    @keyframes k2 {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-42px);
+      }
+      0.33% {
+        transform: translateY(-41.81px);
+      }
+      0.57% {
+        transform: translateY(-41px);
+      }
+      0.74% {
+        transform: translateY(-39.88px);
+      }
+      0.82% {
+        transform: translateY(-39.09px);
+      }
+      0.98% {
+        transform: translateY(-36.96px);
+      }
+      1.14% {
+        transform: translateY(-34px);
+      }
+      1.23% {
+        transform: translateY(-32.16px);
+      }
+      1.31% {
+        transform: translateY(-30.06px);
+      }
+      1.39% {
+        transform: translateY(-27.68px);
+      }
+      1.55% {
+        transform: translateY(-22.32px);
+      }
+      1.63% {
+        transform: translateY(-19.94px);
+      }
+      1.72% {
+        transform: translateY(-17.84px);
+      }
+      1.8% {
+        transform: translateY(-16px);
+      }
+      1.88% {
+        transform: translateY(-14.4px);
+      }
+      1.96% {
+        transform: translateY(-13.04px);
+      }
+      2.12% {
+        transform: translateY(-10.91px);
+      }
+      2.29% {
+        transform: translateY(-9.49px);
+      }
+      2.45% {
+        transform: translateY(-8.63px);
+      }
+      2.7% {
+        transform: translateY(-8.08px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.1% {
+        transform: translateY(-8.43px);
+      }
+      3.19% {
+        transform: translateY(-9.02px);
+      }
+      3.27% {
+        transform: translateY(-9.94px);
+      }
+      3.35% {
+        transform: translateY(-11.23px);
+      }
+      3.43% {
+        transform: translateY(-12.96px);
+      }
+      3.51% {
+        transform: translateY(-15.11px);
+      }
+      3.59% {
+        transform: translateY(-17.63px);
+      }
+      3.84% {
+        transform: translateY(-25.85px);
+      }
+      3.92% {
+        transform: translateY(-28.31px);
+      }
+      4% {
+        transform: translateY(-30.51px);
+      }
+      4.08% {
+        transform: translateY(-32.46px);
+      }
+      4.25% {
+        transform: translateY(-35.64px);
+      }
+      4.41% {
+        transform: translateY(-38.04px);
+      }
+      4.58% {
+        transform: translateY(-39.85px);
+      }
+      4.74% {
+        transform: translateY(-41.18px);
+      }
+      4.9% {
+        transform: translateY(-42.14px);
+      }
+      5.07% {
+        transform: translateY(-42.78px);
+      }
+      5.39% {
+        transform: translateY(-43.35px);
+      }
+      7.11% {
+        transform: translateY(-42.24px);
+      }
+    }
+    @keyframes k3 {
+      0%,
+      0.25%,
+      6.62%,
+      100% {
+        opacity: 1;
+      }
+      0.65% {
+        opacity: 0.89;
+      }
+      0.9% {
+        opacity: 0.71;
+      }
+      1.23% {
+        opacity: 0.37;
+      }
+      1.47% {
+        opacity: 0.16;
+      }
+      1.72%,
+      4.74% {
+        opacity: 0.04;
+      }
+      1.96%,
+      4.41% {
+        opacity: 0;
+      }
+      5.07% {
+        opacity: 0.18;
+      }
+      5.8% {
+        opacity: 0.73;
+      }
+      6.05% {
+        opacity: 0.87;
+      }
+      6.37% {
+        opacity: 0.98;
+      }
+    }
+    @keyframes k4 {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-20px);
+      }
+      0.49% {
+        transform: translateY(-19.78px);
+      }
+      0.82% {
+        transform: translateY(-18.97px);
+      }
+      1.06% {
+        transform: translateY(-17.74px);
+      }
+      1.23% {
+        transform: translateY(-16.53px);
+      }
+      1.39% {
+        transform: translateY(-14.95px);
+      }
+      1.63% {
+        transform: translateY(-12.21px);
+      }
+      1.8% {
+        transform: translateY(-10.82px);
+      }
+      1.96% {
+        transform: translateY(-9.78px);
+      }
+      2.12% {
+        transform: translateY(-9.03px);
+      }
+      2.37% {
+        transform: translateY(-8.35px);
+      }
+      2.61% {
+        transform: translateY(-8.07px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.19% {
+        transform: translateY(-8.36px);
+      }
+      3.35% {
+        transform: translateY(-9.14px);
+      }
+      3.51% {
+        transform: translateY(-10.51px);
+      }
+      3.84% {
+        transform: translateY(-14.3px);
+      }
+      4.08% {
+        transform: translateY(-16.63px);
+      }
+      4.25% {
+        transform: translateY(-17.75px);
+      }
+      4.41% {
+        transform: translateY(-18.6px);
+      }
+      4.74% {
+        transform: translateY(-19.71px);
+      }
+      5.07% {
+        transform: translateY(-20.28px);
+      }
+      5.39% {
+        transform: translateY(-20.48px);
+      }
+    }
+    @keyframes k5 {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-30px);
+      }
+      0.25% {
+        transform: translateY(-29.95px);
+      }
+      0.49% {
+        transform: translateY(-29.59px);
+      }
+      0.65% {
+        transform: translateY(-29.03px);
+      }
+      0.82% {
+        transform: translateY(-28.11px);
+      }
+      0.98% {
+        transform: translateY(-26.74px);
+      }
+      1.06% {
+        transform: translateY(-25.86px);
+      }
+      1.23% {
+        transform: translateY(-23.63px);
+      }
+      1.39% {
+        transform: translateY(-20.73px);
+      }
+      1.55% {
+        transform: translateY(-17.27px);
+      }
+      1.63% {
+        transform: translateY(-15.73px);
+      }
+      1.8% {
+        transform: translateY(-13.18px);
+      }
+      1.96% {
+        transform: translateY(-11.26px);
+      }
+      2.12% {
+        transform: translateY(-9.89px);
+      }
+      2.37% {
+        transform: translateY(-8.65px);
+      }
+      2.61% {
+        transform: translateY(-8.12px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.1% {
+        transform: translateY(-8.28px);
+      }
+      3.19% {
+        transform: translateY(-8.66px);
+      }
+      3.27% {
+        transform: translateY(-9.25px);
+      }
+      3.35% {
+        transform: translateY(-10.09px);
+      }
+      3.43% {
+        transform: translateY(-11.21px);
+      }
+      3.51% {
+        transform: translateY(-12.6px);
+      }
+      3.84% {
+        transform: translateY(-19.55px);
+      }
+      3.92% {
+        transform: translateY(-21.14px);
+      }
+      4.08% {
+        transform: translateY(-23.83px);
+      }
+      4.25% {
+        transform: translateY(-25.88px);
+      }
+      4.41% {
+        transform: translateY(-27.44px);
+      }
+      4.58% {
+        transform: translateY(-28.61px);
+      }
+      4.74% {
+        transform: translateY(-29.47px);
+      }
+      5.07% {
+        transform: translateY(-30.51px);
+      }
+      5.39% {
+        transform: translateY(-30.87px);
+      }
+      7.11% {
+        transform: translateY(-30.16px);
+      }
+    }
+    @keyframes k6 {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-24px);
+      }
+      0.49% {
+        transform: translateY(-23.7px);
+      }
+      0.65% {
+        transform: translateY(-23.3px);
+      }
+      0.82% {
+        transform: translateY(-22.63px);
+      }
+      1.06% {
+        transform: translateY(-20.99px);
+      }
+      1.23% {
+        transform: translateY(-19.37px);
+      }
+      1.39% {
+        transform: translateY(-17.26px);
+      }
+      1.63% {
+        transform: translateY(-13.62px);
+      }
+      1.8% {
+        transform: translateY(-11.76px);
+      }
+      1.96% {
+        transform: translateY(-10.37px);
+      }
+      2.12% {
+        transform: translateY(-9.37px);
+      }
+      2.37% {
+        transform: translateY(-8.47px);
+      }
+      2.61% {
+        transform: translateY(-8.09px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.19% {
+        transform: translateY(-8.48px);
+      }
+      3.35% {
+        transform: translateY(-9.52px);
+      }
+      3.51% {
+        transform: translateY(-11.35px);
+      }
+      3.84% {
+        transform: translateY(-16.4px);
+      }
+      3.92% {
+        transform: translateY(-17.56px);
+      }
+      4.08% {
+        transform: translateY(-19.51px);
+      }
+      4.25% {
+        transform: translateY(-21.01px);
+      }
+      4.41% {
+        transform: translateY(-22.14px);
+      }
+      4.74% {
+        transform: translateY(-23.61px);
+      }
+      5.07% {
+        transform: translateY(-24.37px);
+      }
+      5.39% {
+        transform: translateY(-24.63px);
+      }
+    }
+    @keyframes k7 {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-38px);
+      }
+      0.25% {
+        transform: translateY(-37.93px);
+      }
+      0.49% {
+        transform: translateY(-37.44px);
+      }
+      0.65% {
+        transform: translateY(-36.68px);
+      }
+      0.82% {
+        transform: translateY(-35.43px);
+      }
+      0.98% {
+        transform: translateY(-33.56px);
+      }
+      1.06% {
+        transform: translateY(-32.35px);
+      }
+      1.23% {
+        transform: translateY(-29.32px);
+      }
+      1.31% {
+        transform: translateY(-27.47px);
+      }
+      1.39% {
+        transform: translateY(-25.36px);
+      }
+      1.55% {
+        transform: translateY(-20.64px);
+      }
+      1.63% {
+        transform: translateY(-18.53px);
+      }
+      1.8% {
+        transform: translateY(-15.06px);
+      }
+      1.96% {
+        transform: translateY(-12.44px);
+      }
+      2.12% {
+        transform: translateY(-10.57px);
+      }
+      2.21% {
+        transform: translateY(-9.88px);
+      }
+      2.37% {
+        transform: translateY(-8.88px);
+      }
+      2.61% {
+        transform: translateY(-8.16px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.1% {
+        transform: translateY(-8.38px);
+      }
+      3.19% {
+        transform: translateY(-8.9px);
+      }
+      3.27% {
+        transform: translateY(-9.71px);
+      }
+      3.35% {
+        transform: translateY(-10.85px);
+      }
+      3.43% {
+        transform: translateY(-12.38px);
+      }
+      3.51% {
+        transform: translateY(-14.27px);
+      }
+      3.59% {
+        transform: translateY(-16.5px);
+      }
+      3.84% {
+        transform: translateY(-23.75px);
+      }
+      3.92% {
+        transform: translateY(-25.92px);
+      }
+      4.08% {
+        transform: translateY(-29.58px);
+      }
+      4.25% {
+        transform: translateY(-32.38px);
+      }
+      4.41% {
+        transform: translateY(-34.51px);
+      }
+      4.58% {
+        transform: translateY(-36.1px);
+      }
+      4.74% {
+        transform: translateY(-37.28px);
+      }
+      4.9% {
+        transform: translateY(-38.12px);
+      }
+      5.07% {
+        transform: translateY(-38.69px);
+      }
+      5.39% {
+        transform: translateY(-39.19px);
+      }
+      7.11% {
+        transform: translateY(-38.22px);
+      }
+    }
+    @keyframes k8 {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-28px);
+      }
+      0.25% {
+        transform: translateY(-27.95px);
+      }
+      0.49% {
+        transform: translateY(-27.63px);
+      }
+      0.65% {
+        transform: translateY(-27.12px);
+      }
+      0.82% {
+        transform: translateY(-26.29px);
+      }
+      0.98% {
+        transform: translateY(-25.04px);
+      }
+      1.06% {
+        transform: translateY(-24.23px);
+      }
+      1.23% {
+        transform: translateY(-22.21px);
+      }
+      1.39% {
+        transform: translateY(-19.58px);
+      }
+      1.63% {
+        transform: translateY(-15.02px);
+      }
+      1.8% {
+        transform: translateY(-12.71px);
+      }
+      1.96% {
+        transform: translateY(-10.96px);
+      }
+      2.12% {
+        transform: translateY(-9.71px);
+      }
+      2.37% {
+        transform: translateY(-8.59px);
+      }
+      2.61% {
+        transform: translateY(-8.11px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.1% {
+        transform: translateY(-8.25px);
+      }
+      3.19% {
+        transform: translateY(-8.6px);
+      }
+      3.35% {
+        transform: translateY(-9.9px);
+      }
+      3.43% {
+        transform: translateY(-10.92px);
+      }
+      3.51% {
+        transform: translateY(-12.18px);
+      }
+      3.84% {
+        transform: translateY(-18.5px);
+      }
+      3.92% {
+        transform: translateY(-19.95px);
+      }
+      4.08% {
+        transform: translateY(-22.39px);
+      }
+      4.25% {
+        transform: translateY(-24.26px);
+      }
+      4.41% {
+        transform: translateY(-25.67px);
+      }
+      4.58% {
+        transform: translateY(-26.73px);
+      }
+      4.74% {
+        transform: translateY(-27.52px);
+      }
+      5.07% {
+        transform: translateY(-28.46px);
+      }
+      5.39% {
+        transform: translateY(-28.79px);
+      }
+      7.11% {
+        transform: translateY(-28.14px);
+      }
+    }
+    @keyframes k9 {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-36px);
+      }
+      0.25% {
+        transform: translateY(-35.94px);
+      }
+      0.49% {
+        transform: translateY(-35.48px);
+      }
+      0.65% {
+        transform: translateY(-34.77px);
+      }
+      0.82% {
+        transform: translateY(-33.6px);
+      }
+      0.98% {
+        transform: translateY(-31.85px);
+      }
+      1.06% {
+        transform: translateY(-30.73px);
+      }
+      1.23% {
+        transform: translateY(-27.9px);
+      }
+      1.39% {
+        transform: translateY(-24.21px);
+      }
+      1.55% {
+        transform: translateY(-19.79px);
+      }
+      1.63% {
+        transform: translateY(-17.83px);
+      }
+      1.8% {
+        transform: translateY(-14.59px);
+      }
+      1.96% {
+        transform: translateY(-12.15px);
+      }
+      2.12% {
+        transform: translateY(-10.4px);
+      }
+      2.21% {
+        transform: translateY(-9.75px);
+      }
+      2.37% {
+        transform: translateY(-8.82px);
+      }
+      2.61% {
+        transform: translateY(-8.15px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.1% {
+        transform: translateY(-8.35px);
+      }
+      3.19% {
+        transform: translateY(-8.84px);
+      }
+      3.27% {
+        transform: translateY(-9.6px);
+      }
+      3.35% {
+        transform: translateY(-10.66px);
+      }
+      3.43% {
+        transform: translateY(-12.08px);
+      }
+      3.51% {
+        transform: translateY(-13.85px);
+      }
+      3.59% {
+        transform: translateY(-15.93px);
+      }
+      3.84% {
+        transform: translateY(-22.7px);
+      }
+      3.92% {
+        transform: translateY(-24.73px);
+      }
+      4.08% {
+        transform: translateY(-28.14px);
+      }
+      4.25% {
+        transform: translateY(-30.76px);
+      }
+      4.41% {
+        transform: translateY(-32.74px);
+      }
+      4.58% {
+        transform: translateY(-34.23px);
+      }
+      4.74% {
+        transform: translateY(-35.33px);
+      }
+      4.9% {
+        transform: translateY(-36.11px);
+      }
+      5.07% {
+        transform: translateY(-36.65px);
+      }
+      5.39% {
+        transform: translateY(-37.11px);
+      }
+      7.11% {
+        transform: translateY(-36.2px);
+      }
+    }
+    @keyframes ka {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-44px);
+      }
+      0.25% {
+        transform: translateY(-43.92px);
+      }
+      0.49% {
+        transform: translateY(-43.33px);
+      }
+      0.65% {
+        transform: translateY(-42.42px);
+      }
+      0.82% {
+        transform: translateY(-40.91px);
+      }
+      0.98% {
+        transform: translateY(-38.67px);
+      }
+      1.06% {
+        transform: translateY(-37.22px);
+      }
+      1.14% {
+        transform: translateY(-35.53px);
+      }
+      1.23% {
+        transform: translateY(-33.58px);
+      }
+      1.31% {
+        transform: translateY(-31.36px);
+      }
+      1.39% {
+        transform: translateY(-28.84px);
+      }
+      1.55% {
+        transform: translateY(-23.16px);
+      }
+      1.63% {
+        transform: translateY(-20.64px);
+      }
+      1.72% {
+        transform: translateY(-18.42px);
+      }
+      1.8% {
+        transform: translateY(-16.47px);
+      }
+      1.88% {
+        transform: translateY(-14.78px);
+      }
+      1.96% {
+        transform: translateY(-13.33px);
+      }
+      2.12% {
+        transform: translateY(-11.09px);
+      }
+      2.21% {
+        transform: translateY(-10.25px);
+      }
+      2.37% {
+        transform: translateY(-9.06px);
+      }
+      2.61% {
+        transform: translateY(-8.2px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.02% {
+        transform: translateY(-8.11px);
+      }
+      3.1% {
+        transform: translateY(-8.45px);
+      }
+      3.19% {
+        transform: translateY(-9.08px);
+      }
+      3.27% {
+        transform: translateY(-10.05px);
+      }
+      3.35% {
+        transform: translateY(-11.42px);
+      }
+      3.43% {
+        transform: translateY(-13.25px);
+      }
+      3.51% {
+        transform: translateY(-15.53px);
+      }
+      3.59% {
+        transform: translateY(-18.2px);
+      }
+      3.84% {
+        transform: translateY(-26.9px);
+      }
+      3.92% {
+        transform: translateY(-29.51px);
+      }
+      4% {
+        transform: translateY(-31.83px);
+      }
+      4.08% {
+        transform: translateY(-33.9px);
+      }
+      4.25% {
+        transform: translateY(-37.26px);
+      }
+      4.41% {
+        transform: translateY(-39.81px);
+      }
+      4.58% {
+        transform: translateY(-41.72px);
+      }
+      4.74% {
+        transform: translateY(-43.13px);
+      }
+      4.9% {
+        transform: translateY(-44.14px);
+      }
+      5.07% {
+        transform: translateY(-44.83px);
+      }
+      5.39% {
+        transform: translateY(-45.43px);
+      }
+      7.11% {
+        transform: translateY(-44.26px);
+      }
+    }
+    @keyframes kb {
+      0%,
+      0.08%,
+      7.92%,
+      100% {
+        transform: translateY(-16px);
+      }
+      0.57% {
+        transform: translateY(-15.76px);
+      }
+      0.9% {
+        transform: translateY(-15.09px);
+      }
+      1.23% {
+        transform: translateY(-13.69px);
+      }
+      1.63% {
+        transform: translateY(-10.81px);
+      }
+      1.96% {
+        transform: translateY(-9.19px);
+      }
+      2.37%,
+      3.19% {
+        transform: translateY(-8.24px);
+      }
+      2.86%,
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.35% {
+        transform: translateY(-8.76px);
+      }
+      3.51% {
+        transform: translateY(-9.67px);
+      }
+      3.84% {
+        transform: translateY(-12.2px);
+      }
+      4.08% {
+        transform: translateY(-13.76px);
+      }
+      4.41% {
+        transform: translateY(-15.07px);
+      }
+      4.74% {
+        transform: translateY(-15.81px);
+      }
+      5.07% {
+        transform: translateY(-16.18px);
+      }
+      5.39% {
+        transform: translateY(-16.32px);
+      }
+    }
+    @keyframes kc {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-34px);
+      }
+      0.25% {
+        transform: translateY(-33.94px);
+      }
+      0.49% {
+        transform: translateY(-33.52px);
+      }
+      0.65% {
+        transform: translateY(-32.86px);
+      }
+      0.82% {
+        transform: translateY(-31.77px);
+      }
+      0.98% {
+        transform: translateY(-30.15px);
+      }
+      1.06% {
+        transform: translateY(-29.1px);
+      }
+      1.23% {
+        transform: translateY(-26.48px);
+      }
+      1.39% {
+        transform: translateY(-23.05px);
+      }
+      1.55% {
+        transform: translateY(-18.95px);
+      }
+      1.63% {
+        transform: translateY(-17.13px);
+      }
+      1.8% {
+        transform: translateY(-14.12px);
+      }
+      1.96% {
+        transform: translateY(-11.85px);
+      }
+      2.12% {
+        transform: translateY(-10.23px);
+      }
+      2.37% {
+        transform: translateY(-8.76px);
+      }
+      2.61% {
+        transform: translateY(-8.14px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.1% {
+        transform: translateY(-8.33px);
+      }
+      3.19% {
+        transform: translateY(-8.78px);
+      }
+      3.27% {
+        transform: translateY(-9.48px);
+      }
+      3.35% {
+        transform: translateY(-10.47px);
+      }
+      3.43% {
+        transform: translateY(-11.79px);
+      }
+      3.51% {
+        transform: translateY(-13.44px);
+      }
+      3.59% {
+        transform: translateY(-15.36px);
+      }
+      3.84% {
+        transform: translateY(-21.65px);
+      }
+      3.92% {
+        transform: translateY(-23.53px);
+      }
+      4.08% {
+        transform: translateY(-26.7px);
+      }
+      4.25% {
+        transform: translateY(-29.13px);
+      }
+      4.41% {
+        transform: translateY(-30.97px);
+      }
+      4.58% {
+        transform: translateY(-32.35px);
+      }
+      4.74% {
+        transform: translateY(-33.37px);
+      }
+      5.07% {
+        transform: translateY(-34.6px);
+      }
+      5.39% {
+        transform: translateY(-35.03px);
+      }
+      7.11% {
+        transform: translateY(-34.19px);
+      }
+    }
+    @keyframes kd {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-26px);
+      }
+      0.25% {
+        transform: translateY(-25.96px);
+      }
+      0.49% {
+        transform: translateY(-25.67px);
+      }
+      0.65% {
+        transform: translateY(-25.21px);
+      }
+      0.82% {
+        transform: translateY(-24.46px);
+      }
+      1.06% {
+        transform: translateY(-22.61px);
+      }
+      1.23% {
+        transform: translateY(-20.79px);
+      }
+      1.39% {
+        transform: translateY(-18.42px);
+      }
+      1.63% {
+        transform: translateY(-14.32px);
+      }
+      1.8% {
+        transform: translateY(-12.23px);
+      }
+      1.96% {
+        transform: translateY(-10.67px);
+      }
+      2.12% {
+        transform: translateY(-9.54px);
+      }
+      2.37% {
+        transform: translateY(-8.53px);
+      }
+      2.61% {
+        transform: translateY(-8.1px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.1% {
+        transform: translateY(-8.23px);
+      }
+      3.19% {
+        transform: translateY(-8.54px);
+      }
+      3.35% {
+        transform: translateY(-9.71px);
+      }
+      3.51% {
+        transform: translateY(-11.76px);
+      }
+      3.84% {
+        transform: translateY(-17.45px);
+      }
+      3.92% {
+        transform: translateY(-18.75px);
+      }
+      4.08% {
+        transform: translateY(-20.95px);
+      }
+      4.25% {
+        transform: translateY(-22.63px);
+      }
+      4.41% {
+        transform: translateY(-23.91px);
+      }
+      4.58% {
+        transform: translateY(-24.86px);
+      }
+      4.74% {
+        transform: translateY(-25.57px);
+      }
+      5.07% {
+        transform: translateY(-26.41px);
+      }
+      5.39% {
+        transform: translateY(-26.71px);
+      }
+      7.11% {
+        transform: translateY(-26.13px);
+      }
+    }
+    @keyframes ke {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-46px);
+      }
+      0.25% {
+        transform: translateY(-45.91px);
+      }
+      0.49% {
+        transform: translateY(-45.3px);
+      }
+      0.65% {
+        transform: translateY(-44.33px);
+      }
+      0.82% {
+        transform: translateY(-42.74px);
+      }
+      0.98% {
+        transform: translateY(-40.37px);
+      }
+      1.06% {
+        transform: translateY(-38.84px);
+      }
+      1.14% {
+        transform: translateY(-37.06px);
+      }
+      1.23% {
+        transform: translateY(-35px);
+      }
+      1.31% {
+        transform: translateY(-32.66px);
+      }
+      1.39% {
+        transform: translateY(-29.99px);
+      }
+      1.55% {
+        transform: translateY(-24.01px);
+      }
+      1.63% {
+        transform: translateY(-21.34px);
+      }
+      1.72% {
+        transform: translateY(-19px);
+      }
+      1.8% {
+        transform: translateY(-16.94px);
+      }
+      1.88% {
+        transform: translateY(-15.16px);
+      }
+      1.96% {
+        transform: translateY(-13.63px);
+      }
+      2.12% {
+        transform: translateY(-11.26px);
+      }
+      2.21% {
+        transform: translateY(-10.38px);
+      }
+      2.37% {
+        transform: translateY(-9.12px);
+      }
+      2.61% {
+        transform: translateY(-8.21px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.02% {
+        transform: translateY(-8.11px);
+      }
+      3.1% {
+        transform: translateY(-8.48px);
+      }
+      3.19% {
+        transform: translateY(-9.14px);
+      }
+      3.27% {
+        transform: translateY(-10.17px);
+      }
+      3.35% {
+        transform: translateY(-11.61px);
+      }
+      3.43% {
+        transform: translateY(-13.54px);
+      }
+      3.51% {
+        transform: translateY(-15.95px);
+      }
+      3.59% {
+        transform: translateY(-18.76px);
+      }
+      3.84% {
+        transform: translateY(-27.96px);
+      }
+      3.92% {
+        transform: translateY(-30.7px);
+      }
+      4% {
+        transform: translateY(-33.16px);
+      }
+      4.08% {
+        transform: translateY(-35.34px);
+      }
+      4.17% {
+        transform: translateY(-37.24px);
+      }
+      4.25% {
+        transform: translateY(-38.89px);
+      }
+      4.41% {
+        transform: translateY(-41.58px);
+      }
+      4.58% {
+        transform: translateY(-43.59px);
+      }
+      4.74% {
+        transform: translateY(-45.09px);
+      }
+      4.9% {
+        transform: translateY(-46.15px);
+      }
+      5.07% {
+        transform: translateY(-46.88px);
+      }
+      5.23% {
+        transform: translateY(-47.31px);
+      }
+      5.39% {
+        transform: translateY(-47.51px);
+      }
+      7.11% {
+        transform: translateY(-46.27px);
+      }
+    }
+    @keyframes kf {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-32px);
+      }
+      0.25% {
+        transform: translateY(-31.94px);
+      }
+      0.49% {
+        transform: translateY(-31.56px);
+      }
+      0.65% {
+        transform: translateY(-30.95px);
+      }
+      0.82% {
+        transform: translateY(-29.94px);
+      }
+      0.98% {
+        transform: translateY(-28.44px);
+      }
+      1.06% {
+        transform: translateY(-27.48px);
+      }
+      1.23% {
+        transform: translateY(-25.06px);
+      }
+      1.39% {
+        transform: translateY(-21.89px);
+      }
+      1.55% {
+        transform: translateY(-18.11px);
+      }
+      1.63% {
+        transform: translateY(-16.43px);
+      }
+      1.8% {
+        transform: translateY(-13.65px);
+      }
+      1.96% {
+        transform: translateY(-11.56px);
+      }
+      2.12% {
+        transform: translateY(-10.06px);
+      }
+      2.37% {
+        transform: translateY(-8.71px);
+      }
+      2.61% {
+        transform: translateY(-8.13px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.1% {
+        transform: translateY(-8.3px);
+      }
+      3.19% {
+        transform: translateY(-8.72px);
+      }
+      3.27% {
+        transform: translateY(-9.37px);
+      }
+      3.35% {
+        transform: translateY(-10.28px);
+      }
+      3.43% {
+        transform: translateY(-11.5px);
+      }
+      3.51% {
+        transform: translateY(-13.02px);
+      }
+      3.84% {
+        transform: translateY(-20.6px);
+      }
+      3.92% {
+        transform: translateY(-22.34px);
+      }
+      4.08% {
+        transform: translateY(-25.27px);
+      }
+      4.25% {
+        transform: translateY(-27.51px);
+      }
+      4.41% {
+        transform: translateY(-29.21px);
+      }
+      4.58% {
+        transform: translateY(-30.48px);
+      }
+      4.74% {
+        transform: translateY(-31.42px);
+      }
+      5.07% {
+        transform: translateY(-32.55px);
+      }
+      5.39% {
+        transform: translateY(-32.95px);
+      }
+      7.11% {
+        transform: translateY(-32.17px);
+      }
+    }
+    @keyframes kg {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-22px);
+      }
+      0.49% {
+        transform: translateY(-21.74px);
+      }
+      0.82% {
+        transform: translateY(-20.8px);
+      }
+      1.06% {
+        transform: translateY(-19.36px);
+      }
+      1.23% {
+        transform: translateY(-17.95px);
+      }
+      1.39% {
+        transform: translateY(-16.1px);
+      }
+      1.63% {
+        transform: translateY(-12.92px);
+      }
+      1.8% {
+        transform: translateY(-11.29px);
+      }
+      1.96% {
+        transform: translateY(-10.07px);
+      }
+      2.12% {
+        transform: translateY(-9.2px);
+      }
+      2.37% {
+        transform: translateY(-8.41px);
+      }
+      2.61% {
+        transform: translateY(-8.08px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.19% {
+        transform: translateY(-8.42px);
+      }
+      3.35% {
+        transform: translateY(-9.33px);
+      }
+      3.51% {
+        transform: translateY(-10.93px);
+      }
+      3.84% {
+        transform: translateY(-15.35px);
+      }
+      4.08% {
+        transform: translateY(-18.07px);
+      }
+      4.25% {
+        transform: translateY(-19.38px);
+      }
+      4.41% {
+        transform: translateY(-20.37px);
+      }
+      4.74% {
+        transform: translateY(-21.66px);
+      }
+      5.07% {
+        transform: translateY(-22.32px);
+      }
+      5.39% {
+        transform: translateY(-22.55px);
+      }
+    }
+    @keyframes kh {
+      0%,
+      0.08%,
+      8.09%,
+      100% {
+        transform: translateY(-18px);
+      }
+      0.57% {
+        transform: translateY(-17.71px);
+      }
+      0.82% {
+        transform: translateY(-17.14px);
+      }
+      0.98% {
+        transform: translateY(-16.52px);
+      }
+      1.14% {
+        transform: translateY(-15.65px);
+      }
+      1.31% {
+        transform: translateY(-14.49px);
+      }
+      1.72% {
+        transform: translateY(-10.89px);
+      }
+      1.88% {
+        transform: translateY(-9.88px);
+      }
+      2.04% {
+        transform: translateY(-9.14px);
+      }
+      2.37% {
+        transform: translateY(-8.29px);
+      }
+      2.86%,
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.19% {
+        transform: translateY(-8.3px);
+      }
+      3.35% {
+        transform: translateY(-8.95px);
+      }
+      3.51% {
+        transform: translateY(-10.09px);
+      }
+      3.84% {
+        transform: translateY(-13.25px);
+      }
+      4.08% {
+        transform: translateY(-15.19px);
+      }
+      4.41% {
+        transform: translateY(-16.84px);
+      }
+      4.74% {
+        transform: translateY(-17.76px);
+      }
+      5.07% {
+        transform: translateY(-18.23px);
+      }
+      5.39% {
+        transform: translateY(-18.4px);
+      }
+    }
+    @keyframes ki {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-52px);
+      }
+      0.25% {
+        transform: translateY(-51.9px);
+      }
+      0.49% {
+        transform: translateY(-51.19px);
+      }
+      0.65% {
+        transform: translateY(-50.07px);
+      }
+      0.82% {
+        transform: translateY(-48.23px);
+      }
+      0.9% {
+        transform: translateY(-46.98px);
+      }
+      0.98% {
+        transform: translateY(-45.48px);
+      }
+      1.06% {
+        transform: translateY(-43.71px);
+      }
+      1.14% {
+        transform: translateY(-41.65px);
+      }
+      1.23% {
+        transform: translateY(-39.27px);
+      }
+      1.31% {
+        transform: translateY(-36.55px);
+      }
+      1.39% {
+        transform: translateY(-33.47px);
+      }
+      1.55% {
+        transform: translateY(-26.53px);
+      }
+      1.63% {
+        transform: translateY(-23.45px);
+      }
+      1.72% {
+        transform: translateY(-20.73px);
+      }
+      1.8% {
+        transform: translateY(-18.35px);
+      }
+      1.88% {
+        transform: translateY(-16.29px);
+      }
+      1.96% {
+        transform: translateY(-14.52px);
+      }
+      2.04% {
+        transform: translateY(-13.02px);
+      }
+      2.12% {
+        transform: translateY(-11.77px);
+      }
+      2.21% {
+        transform: translateY(-10.75px);
+      }
+      2.37% {
+        transform: translateY(-9.29px);
+      }
+      2.45% {
+        transform: translateY(-8.81px);
+      }
+      2.61% {
+        transform: translateY(-8.24px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.02% {
+        transform: translateY(-8.13px);
+      }
+      3.1% {
+        transform: translateY(-8.55px);
+      }
+      3.19% {
+        transform: translateY(-9.33px);
+      }
+      3.27% {
+        transform: translateY(-10.51px);
+      }
+      3.35% {
+        transform: translateY(-12.18px);
+      }
+      3.43% {
+        transform: translateY(-14.42px);
+      }
+      3.51% {
+        transform: translateY(-17.2px);
+      }
+      3.59% {
+        transform: translateY(-20.46px);
+      }
+      3.84% {
+        transform: translateY(-31.11px);
+      }
+      3.92% {
+        transform: translateY(-34.29px);
+      }
+      4% {
+        transform: translateY(-37.13px);
+      }
+      4.08% {
+        transform: translateY(-39.65px);
+      }
+      4.17% {
+        transform: translateY(-41.85px);
+      }
+      4.25% {
+        transform: translateY(-43.76px);
+      }
+      4.41% {
+        transform: translateY(-46.88px);
+      }
+      4.58% {
+        transform: translateY(-49.21px);
+      }
+      4.74% {
+        transform: translateY(-50.94px);
+      }
+      4.9% {
+        transform: translateY(-52.18px);
+      }
+      5.07% {
+        transform: translateY(-53.01px);
+      }
+      5.23% {
+        transform: translateY(-53.52px);
+      }
+      5.39% {
+        transform: translateY(-53.74px);
+      }
+      7.11% {
+        transform: translateY(-52.32px);
+      }
+    }
+    @keyframes kj {
+      0%,
+      8.09%,
+      100% {
+        transform: translateY(-40px);
+      }
+      0.25% {
+        transform: translateY(-39.93px);
+      }
+      0.49% {
+        transform: translateY(-39.41px);
+      }
+      0.65% {
+        transform: translateY(-38.6px);
+      }
+      0.82% {
+        transform: translateY(-37.26px);
+      }
+      0.98% {
+        transform: translateY(-35.26px);
+      }
+      1.06% {
+        transform: translateY(-33.97px);
+      }
+      1.23% {
+        transform: translateY(-30.74px);
+      }
+      1.31% {
+        transform: translateY(-28.76px);
+      }
+      1.39% {
+        transform: translateY(-26.52px);
+      }
+      1.55% {
+        transform: translateY(-21.48px);
+      }
+      1.63% {
+        transform: translateY(-19.24px);
+      }
+      1.72% {
+        transform: translateY(-17.26px);
+      }
+      1.8% {
+        transform: translateY(-15.53px);
+      }
+      1.96% {
+        transform: translateY(-12.74px);
+      }
+      2.12% {
+        transform: translateY(-10.74px);
+      }
+      2.21% {
+        transform: translateY(-10px);
+      }
+      2.37% {
+        transform: translateY(-8.94px);
+      }
+      2.61% {
+        transform: translateY(-8.18px);
+      }
+      2.94% {
+        transform: translateY(-8px);
+      }
+      3.1% {
+        transform: translateY(-8.4px);
+      }
+      3.19% {
+        transform: translateY(-8.96px);
+      }
+      3.27% {
+        transform: translateY(-9.82px);
+      }
+      3.35% {
+        transform: translateY(-11.04px);
+      }
+      3.43% {
+        transform: translateY(-12.67px);
+      }
+      3.51% {
+        transform: translateY(-14.69px);
+      }
+      3.59% {
+        transform: translateY(-17.06px);
+      }
+      3.84% {
+        transform: translateY(-24.8px);
+      }
+      3.92% {
+        transform: translateY(-27.12px);
+      }
+      4.08% {
+        transform: translateY(-31.02px);
+      }
+      4.25% {
+        transform: translateY(-34.01px);
+      }
+      4.41% {
+        transform: translateY(-36.28px);
+      }
+      4.58% {
+        transform: translateY(-37.97px);
+      }
+      4.74% {
+        transform: translateY(-39.23px);
+      }
+      4.9% {
+        transform: translateY(-40.13px);
+      }
+      5.07% {
+        transform: translateY(-40.74px);
+      }
+      5.39% {
+        transform: translateY(-41.27px);
+      }
+      7.11% {
+        transform: translateY(-40.23px);
+      }
+    }
+  </style>
+  <defs>
+    <clipPath id="r"><rect width="960" height="712" rx="28" /></clipPath>
+    <clipPath id="mc">
+      <path d="M-32.1-99H32.1V1.1L0 16.6L-32.1 1.1Z" />
+    </clipPath>
+    <g id="mf">
+      <path d="M-31 0L0 15.5V95.5L-31 80Z" fill="#3a4166" />
+      <path d="M31 0L0 15.5V95.5L31 80Z" fill="#121833" />
+      <path
+        d="M0-15.5L31 0L0 15.5L-31 0Z"
+        fill="#f2efe7"
+        stroke="#121833"
+        stroke-width="2.2"
+        stroke-linejoin="round"
+      />
+    </g>
+    <g id="ms">
+      <path d="M-31 0L0 15.5V95.5L-31 80Z" fill="#c8c14a" />
+      <path d="M31 0L0 15.5V95.5L31 80Z" fill="#a39d34" />
+      <path
+        d="M0-15.5L31 0L0 15.5L-31 0Z"
+        fill="#ece77a"
+        stroke="#121833"
+        stroke-width="2.2"
+        stroke-linejoin="round"
+      />
+    </g>
+    <path
+      id="mv"
+      d="M0-15.5L31 0L0 15.5L-31 0Z"
+      fill="#e5482c"
+      stroke="#121833"
+      stroke-width="2.2"
+      stroke-linejoin="round"
+    />
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="960" height="712" fill="#f2efe7" />
+    <rect x="28" y="28" width="217" height="210" rx="20" fill="#e6e2d6" />
+    <rect x="257" y="28" width="217" height="210" rx="20" fill="#e6e2d6" />
+    <rect x="486" y="28" width="217" height="210" rx="20" fill="#e6e2d6" />
+    <rect x="715" y="28" width="217" height="210" rx="20" fill="#e6e2d6" />
+    <rect x="28" y="250" width="217" height="210" rx="20" fill="#e6e2d6" />
+    <rect x="257" y="250" width="217" height="210" rx="20" fill="#e6e2d6" />
+    <rect x="486" y="250" width="217" height="210" rx="20" fill="#e6e2d6" />
+    <rect x="715" y="250" width="217" height="210" rx="20" fill="#e6e2d6" />
+    <rect x="28" y="472" width="217" height="210" rx="20" fill="#e6e2d6" />
+    <rect x="257" y="472" width="217" height="210" rx="20" fill="#e6e2d6" />
+    <rect x="486" y="472" width="217" height="210" rx="20" fill="#e6e2d6" />
+    <rect x="715" y="472" width="217" height="210" rx="20" fill="#e6e2d6" />
+    <rect class="w" width="217" height="210" rx="20" fill="#ece77a" />
+    <g transform="translate(28 28)">
+      <g transform="translate(108.5 78.3) scale(.778)">
+        <g transform="translate(0 0)" clip-path="url(#mc)">
+          <g class="h42 d112">
+            <use href="#mf" />
+            <use href="#ms" class="u d112" />
+          </g>
+        </g>
+        <g transform="translate(-36 18)" clip-path="url(#mc)">
+          <g class="h20 d117"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 18)" clip-path="url(#mc)">
+          <g class="h42 d117">
+            <use href="#mf" />
+            <use href="#ms" class="u d117" />
+          </g>
+        </g>
+        <g transform="translate(-72 36)" clip-path="url(#mc)">
+          <g class="h30 d112">
+            <use href="#mf" />
+            <use href="#mv" class="u d112" />
+          </g>
+        </g>
+        <g transform="translate(0 36)" clip-path="url(#mc)">
+          <g class="h20 d130"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(72 36)" clip-path="url(#mc)">
+          <g class="h42 d112">
+            <use href="#mf" />
+            <use href="#ms" class="u d112" />
+          </g>
+        </g>
+        <g transform="translate(-36 54)" clip-path="url(#mc)">
+          <g class="h30 d117"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 54)" clip-path="url(#mc)">
+          <g class="h20 d117"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(0 72)" clip-path="url(#mc)">
+          <g class="h30 d112"><use href="#mf" /></g>
+        </g>
+      </g>
+      <path
+        transform="translate(18 188)"
+        fill="#121833"
+        d="M1.3 0V-15.4H3.7V-1.9H10.7V0H1.3ZM17 0.3Q15.4 0.3 14.1 -0.5Q12.8 -1.2 12 -2.5Q11.3 -3.8 11.3 -5.5Q11.3 -7.2 12 -8.5Q12.8 -9.7 14.1 -10.5Q15.4 -11.2 17 -11.2Q18.6 -11.2 19.9 -10.5Q21.2 -9.7 22 -8.5Q22.7 -7.2 22.7 -5.5Q22.7 -3.8 22 -2.5Q21.2 -1.2 19.9 -0.5Q18.6 0.3 17 0.3ZM17 -1.8Q17.9 -1.8 18.6 -2.2Q19.4 -2.6 19.8 -3.4Q20.2 -4.3 20.2 -5.4Q20.2 -6.7 19.8 -7.5Q19.4 -8.3 18.6 -8.7Q17.9 -9.1 17 -9.1Q16.1 -9.1 15.4 -8.7Q14.7 -8.3 14.2 -7.5Q13.8 -6.7 13.8 -5.5Q13.8 -4.3 14.2 -3.4Q14.6 -2.6 15.4 -2.2Q16.1 -1.8 17 -1.8ZM24 0V-10.9H26.4V-9.2Q27 -10.1 27.9 -10.6Q28.9 -11.2 30.1 -11.2Q32.1 -11.2 33.2 -9.9Q34.3 -8.7 34.3 -6.2V0H31.9V-6Q31.9 -7.5 31.3 -8.3Q30.7 -9.1 29.4 -9.1Q28.1 -9.1 27.3 -8.2Q26.4 -7.3 26.4 -5.6V0H24ZM41.8 5.1Q40.4 5.1 39.2 4.6Q37.9 4.2 37.1 3.2Q36.3 2.2 36.1 0.8H38.4Q38.7 1.8 39.6 2.4Q40.5 3 41.8 3Q42.7 3 43.5 2.6Q44.2 2.2 44.7 1.4Q45.1 0.6 45.1 -0.6V-2Q44.8 -1.5 44.3 -1Q43.7 -0.5 42.9 -0.2Q42.2 0.1 41.2 0.1Q39.6 0.1 38.4 -0.6Q37.1 -1.4 36.4 -2.6Q35.7 -3.9 35.7 -5.5Q35.7 -7.2 36.4 -8.4Q37.1 -9.7 38.4 -10.4Q39.6 -11.2 41.2 -11.2Q42.5 -11.2 43.6 -10.6Q44.6 -10 45.1 -9.2V-10.9H47.6V-0.7Q47.6 1.2 46.8 2.5Q46 3.8 44.7 4.4Q43.4 5.1 41.8 5.1ZM41.6 -2Q42.7 -2 43.4 -2.4Q44.2 -2.9 44.7 -3.7Q45.1 -4.5 45.1 -5.5Q45.1 -6.6 44.7 -7.4Q44.2 -8.2 43.4 -8.6Q42.7 -9.1 41.6 -9.1Q40.6 -9.1 39.8 -8.6Q39.1 -8.2 38.6 -7.4Q38.2 -6.6 38.2 -5.5Q38.2 -4.5 38.6 -3.7Q39.1 -2.9 39.8 -2.4Q40.6 -2 41.6 -2ZM60.1 0.3Q58 0.3 56.7 -0.7Q55.3 -1.7 55.1 -3.4H57.6Q57.7 -2.6 58.4 -2.1Q59.1 -1.6 60.2 -1.6Q61.2 -1.6 61.8 -2.1Q62.4 -2.5 62.4 -3.1Q62.4 -3.6 62 -3.9Q61.6 -4.1 60.7 -4.3Q60.3 -4.4 59.8 -4.4Q59.3 -4.5 58.9 -4.6Q58.1 -4.8 57.3 -5.1Q56.6 -5.5 56.1 -6.2Q55.7 -6.8 55.7 -7.8Q55.7 -9.2 56.7 -10.2Q57.8 -11.2 59.8 -11.2Q61.7 -11.2 62.9 -10.3Q64.2 -9.4 64.3 -7.7H62Q61.9 -8.5 61.3 -8.9Q60.7 -9.3 59.8 -9.3Q58.9 -9.3 58.4 -8.9Q57.8 -8.5 57.8 -8Q57.8 -7 59.4 -6.7Q59.7 -6.6 60 -6.6Q60.3 -6.5 60.7 -6.5Q61 -6.4 61.2 -6.4Q61.8 -6.3 62.4 -6.1Q63 -5.9 63.5 -5.6Q64 -5.3 64.3 -4.7Q64.6 -4.2 64.6 -3.3Q64.6 -2.3 64.1 -1.5Q63.6 -0.7 62.5 -0.2Q61.5 0.3 60.1 0.3ZM69.8 0Q68.8 0 68.1 -0.2Q67.4 -0.5 67.1 -1.2Q66.7 -1.9 66.7 -3.1V-8.9H64.8V-10.9H66.7V-13.7H69.1V-10.9H72.1V-8.9H69.1V-3.5Q69.1 -2.8 69.3 -2.5Q69.4 -2.2 69.7 -2.2Q70 -2.1 70.6 -2.1H72V0H69.8ZM76.5 0.3Q75.2 0.3 74.3 -0.2Q73.4 -0.6 72.9 -1.4Q72.5 -2.1 72.5 -3Q72.5 -4.8 73.7 -5.7Q75 -6.6 77 -6.6Q78 -6.6 78.7 -6.5Q79.4 -6.4 79.9 -6.2V-6.7Q79.9 -8 79.2 -8.6Q78.5 -9.2 77.4 -9.2Q76.5 -9.2 75.8 -8.9Q75.2 -8.5 75 -7.6H72.7Q72.8 -8.8 73.5 -9.6Q74.1 -10.4 75.2 -10.8Q76.2 -11.2 77.4 -11.2Q79.7 -11.2 81 -10Q82.3 -8.8 82.3 -6.7V-3.8Q82.3 -3 82.4 -2.6Q82.5 -2.3 82.7 -2.2Q83 -2.1 83.3 -2.1H83.5V0H82.9Q81.8 0 81.1 -0.3Q80.4 -0.7 80.1 -1.6Q79.5 -0.8 78.6 -0.3Q77.8 0.3 76.5 0.3ZM76.9 -1.6Q77.8 -1.6 78.4 -2Q79 -2.4 79.3 -3.1Q79.7 -3.8 79.8 -4.6Q79.3 -4.7 78.6 -4.8Q78 -4.9 77.3 -4.9Q76.1 -4.9 75.5 -4.5Q74.9 -4 74.9 -3.2Q74.9 -2.5 75.5 -2.1Q76 -1.6 76.9 -1.6ZM90.3 5.1Q88.9 5.1 87.7 4.6Q86.4 4.2 85.6 3.2Q84.8 2.2 84.6 0.8H87Q87.2 1.8 88.1 2.4Q89 3 90.3 3Q91.2 3 92 2.6Q92.8 2.2 93.2 1.4Q93.7 0.6 93.7 -0.6V-2Q93.3 -1.5 92.8 -1Q92.2 -0.5 91.5 -0.2Q90.7 0.1 89.7 0.1Q88.2 0.1 86.9 -0.6Q85.7 -1.4 84.9 -2.6Q84.2 -3.9 84.2 -5.5Q84.2 -7.2 84.9 -8.4Q85.7 -9.7 86.9 -10.4Q88.2 -11.2 89.7 -11.2Q91 -11.2 92.1 -10.6Q93.1 -10 93.7 -9.2V-10.9H96.1V-0.7Q96.1 1.2 95.3 2.5Q94.5 3.8 93.2 4.4Q91.9 5.1 90.3 5.1ZM90.1 -2Q91.2 -2 91.9 -2.4Q92.7 -2.9 93.2 -3.7Q93.6 -4.5 93.6 -5.5Q93.6 -6.6 93.2 -7.4Q92.7 -8.2 91.9 -8.6Q91.2 -9.1 90.1 -9.1Q89.1 -9.1 88.4 -8.6Q87.6 -8.2 87.1 -7.4Q86.7 -6.6 86.7 -5.5Q86.7 -4.5 87.1 -3.7Q87.6 -2.9 88.4 -2.4Q89.1 -2 90.1 -2ZM102.9 0.3Q101.3 0.3 100 -0.5Q98.8 -1.2 98.1 -2.4Q97.4 -3.7 97.4 -5.4Q97.4 -7.1 98.1 -8.4Q98.8 -9.7 100 -10.4Q101.3 -11.2 102.9 -11.2Q104.5 -11.2 105.7 -10.5Q106.9 -9.8 107.6 -8.6Q108.2 -7.4 108.2 -5.9Q108.2 -5.7 108.2 -5.4Q108.2 -5.2 108.2 -4.9H99.1V-6.5H105.8Q105.7 -7.8 104.9 -8.5Q104.1 -9.2 102.9 -9.2Q102.1 -9.2 101.3 -8.8Q100.6 -8.4 100.2 -7.7Q99.7 -6.9 99.7 -5.8V-5.2Q99.7 -4.1 100.2 -3.3Q100.6 -2.5 101.3 -2.1Q102 -1.7 102.9 -1.7Q103.9 -1.7 104.5 -2.2Q105.2 -2.6 105.5 -3.4H107.9Q107.6 -2.3 106.9 -1.5Q106.3 -0.7 105.2 -0.2Q104.2 0.3 102.9 0.3Z"
+      />
+      <path
+        transform="translate(166.6 187)"
+        fill="#121833"
+        class="c d152"
+        d="M1.8 0V-12.8H3.7V-0.7L2.5 -1.8H9.8V0H1.8ZM13 -1.9 17.9 -11 19.4 -10.9 14.5 -1.8 13 -1.9ZM16.2 0.3Q14.8 0.3 13.8 -0.5Q12.8 -1.3 12.2 -2.8Q11.7 -4.3 11.7 -6.4Q11.7 -8.4 12.2 -9.9Q12.8 -11.4 13.8 -12.3Q14.8 -13.1 16.2 -13.1Q17.6 -13.1 18.6 -12.3Q19.6 -11.4 20.2 -9.9Q20.7 -8.4 20.7 -6.4Q20.7 -4.3 20.2 -2.8Q19.6 -1.3 18.6 -0.5Q17.6 0.3 16.2 0.3ZM16.2 -1.5Q17 -1.5 17.6 -2.1Q18.2 -2.6 18.5 -3.7Q18.8 -4.8 18.8 -6.4Q18.8 -7.9 18.5 -9Q18.2 -10.1 17.6 -10.7Q17 -11.3 16.2 -11.3Q15.4 -11.3 14.8 -10.7Q14.2 -10.1 13.9 -9Q13.6 -7.9 13.6 -6.4Q13.6 -4.8 13.9 -3.7Q14.2 -2.6 14.8 -2.1Q15.4 -1.5 16.2 -1.5ZM26.5 0V-9.1H23.2V-10.7H24.9Q25.6 -10.7 26 -10.9Q26.4 -11.1 26.6 -11.6Q26.8 -12 26.8 -12.8H28.4V0H26.5ZM22.6 0V-1.8H31.4V0H22.6Z"
+      />
+    </g>
+    <g transform="translate(257 28)">
+      <g transform="translate(108.5 78.3) scale(.778)">
+        <g transform="translate(0 0)" clip-path="url(#mc)">
+          <g class="h42 d1982">
+            <use href="#mf" />
+            <use href="#ms" class="u d1982" />
+          </g>
+        </g>
+        <g transform="translate(-36 18)" clip-path="url(#mc)">
+          <g class="h42 d1987">
+            <use href="#mf" />
+            <use href="#ms" class="u d1987" />
+          </g>
+        </g>
+        <g transform="translate(36 18)" clip-path="url(#mc)">
+          <g class="h20 d1987"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-72 36)" clip-path="url(#mc)">
+          <g class="h42 d1982">
+            <use href="#mf" />
+            <use href="#ms" class="u d1982" />
+          </g>
+        </g>
+        <g transform="translate(0 36)" clip-path="url(#mc)">
+          <g class="h20 d2000"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(72 36)" clip-path="url(#mc)">
+          <g class="h30 d1982">
+            <use href="#mf" />
+            <use href="#mv" class="u d1982" />
+          </g>
+        </g>
+        <g transform="translate(-36 54)" clip-path="url(#mc)">
+          <g class="h20 d1987"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 54)" clip-path="url(#mc)">
+          <g class="h30 d1987"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(0 72)" clip-path="url(#mc)">
+          <g class="h30 d1982"><use href="#mf" /></g>
+        </g>
+      </g>
+      <path
+        transform="translate(18 188)"
+        fill="#121833"
+        d="M4.9 0 0.8 -15.4H3.4L6.7 -1.4H6L9.8 -15.4H12.5L16.2 -1.3H15.5L18.9 -15.4H21.5L17.3 0H14.4L10.9 -12.9H11.4L7.7 0H4.9ZM23 0V-10.9H25.4V0H23ZM22.9 -12.9V-15.5H25.5V-12.9H22.9ZM32.1 0.3Q30.5 0.3 29.3 -0.5Q28.1 -1.2 27.4 -2.5Q26.7 -3.8 26.7 -5.5Q26.7 -7.1 27.4 -8.4Q28.1 -9.7 29.3 -10.4Q30.5 -11.2 32.1 -11.2Q33.4 -11.2 34.3 -10.7Q35.3 -10.2 35.8 -9.3V-15.8H38.3V0H35.8V-1.7Q35.3 -0.9 34.4 -0.3Q33.5 0.3 32.1 0.3ZM32.5 -1.8Q33.5 -1.8 34.2 -2.3Q35 -2.8 35.4 -3.6Q35.9 -4.4 35.9 -5.5Q35.9 -6.5 35.4 -7.3Q35 -8.2 34.2 -8.6Q33.5 -9.1 32.5 -9.1Q31.5 -9.1 30.8 -8.6Q30 -8.2 29.6 -7.3Q29.1 -6.5 29.1 -5.5Q29.1 -4.4 29.6 -3.6Q30 -2.8 30.8 -2.3Q31.5 -1.8 32.5 -1.8ZM45.1 0.3Q43.4 0.3 42.2 -0.5Q40.9 -1.2 40.2 -2.4Q39.5 -3.7 39.5 -5.4Q39.5 -7.1 40.2 -8.4Q40.9 -9.7 42.2 -10.4Q43.4 -11.2 45.1 -11.2Q46.7 -11.2 47.9 -10.5Q49.1 -9.8 49.7 -8.6Q50.4 -7.4 50.4 -5.9Q50.4 -5.7 50.4 -5.4Q50.4 -5.2 50.4 -4.9H41.3V-6.5H48Q47.9 -7.8 47.1 -8.5Q46.3 -9.2 45.1 -9.2Q44.2 -9.2 43.5 -8.8Q42.8 -8.4 42.3 -7.7Q41.9 -6.9 41.9 -5.8V-5.2Q41.9 -4.1 42.3 -3.3Q42.8 -2.5 43.5 -2.1Q44.2 -1.7 45.1 -1.7Q46 -1.7 46.7 -2.2Q47.3 -2.6 47.7 -3.4H50.1Q49.8 -2.3 49.1 -1.5Q48.4 -0.7 47.4 -0.2Q46.4 0.3 45.1 0.3ZM62.6 0.3Q60.5 0.3 59.2 -0.7Q57.8 -1.7 57.6 -3.4H60.1Q60.2 -2.6 60.9 -2.1Q61.6 -1.6 62.7 -1.6Q63.7 -1.6 64.3 -2.1Q64.9 -2.5 64.9 -3.1Q64.9 -3.6 64.5 -3.9Q64.1 -4.1 63.2 -4.3Q62.8 -4.4 62.3 -4.4Q61.8 -4.5 61.4 -4.6Q60.6 -4.8 59.8 -5.1Q59.1 -5.5 58.6 -6.2Q58.2 -6.8 58.2 -7.8Q58.2 -9.2 59.2 -10.2Q60.3 -11.2 62.3 -11.2Q64.3 -11.2 65.5 -10.3Q66.7 -9.4 66.8 -7.7H64.5Q64.4 -8.5 63.8 -8.9Q63.2 -9.3 62.3 -9.3Q61.4 -9.3 60.9 -8.9Q60.3 -8.5 60.3 -8Q60.3 -7 62 -6.7Q62.2 -6.6 62.5 -6.6Q62.8 -6.5 63.2 -6.5Q63.5 -6.4 63.8 -6.4Q64.3 -6.3 64.9 -6.1Q65.5 -5.9 66 -5.6Q66.5 -5.3 66.8 -4.7Q67.1 -4.2 67.1 -3.3Q67.1 -2.3 66.6 -1.5Q66.1 -0.7 65.1 -0.2Q64 0.3 62.6 0.3ZM72.3 0Q71.3 0 70.6 -0.2Q69.9 -0.5 69.6 -1.2Q69.2 -1.9 69.2 -3.1V-8.9H67.4V-10.9H69.2V-13.7H71.7V-10.9H74.6V-8.9H71.7V-3.5Q71.7 -2.8 71.8 -2.5Q71.9 -2.2 72.2 -2.2Q72.5 -2.1 73.1 -2.1H74.5V0H72.3ZM79 0.3Q77.7 0.3 76.8 -0.2Q75.9 -0.6 75.4 -1.4Q75 -2.1 75 -3Q75 -4.8 76.2 -5.7Q77.5 -6.6 79.6 -6.6Q80.5 -6.6 81.2 -6.5Q81.9 -6.4 82.4 -6.2V-6.7Q82.4 -8 81.7 -8.6Q81 -9.2 79.9 -9.2Q79 -9.2 78.3 -8.9Q77.7 -8.5 77.5 -7.6H75.2Q75.3 -8.8 76 -9.6Q76.6 -10.4 77.7 -10.8Q78.7 -11.2 79.9 -11.2Q82.2 -11.2 83.5 -10Q84.8 -8.8 84.8 -6.7V-3.8Q84.8 -3 84.9 -2.6Q85 -2.3 85.2 -2.2Q85.5 -2.1 85.9 -2.1H86V0H85.5Q84.3 0 83.6 -0.3Q82.9 -0.7 82.6 -1.6Q82.1 -0.8 81.2 -0.3Q80.3 0.3 79 0.3ZM79.4 -1.6Q80.3 -1.6 80.9 -2Q81.5 -2.4 81.8 -3.1Q82.2 -3.8 82.3 -4.6Q81.8 -4.7 81.1 -4.8Q80.5 -4.9 79.8 -4.9Q78.6 -4.9 78 -4.5Q77.4 -4 77.4 -3.2Q77.4 -2.5 78 -2.1Q78.5 -1.6 79.4 -1.6ZM92.8 5.1Q91.4 5.1 90.2 4.6Q89 4.2 88.1 3.2Q87.3 2.2 87.1 0.8H89.5Q89.7 1.8 90.6 2.4Q91.5 3 92.8 3Q93.7 3 94.5 2.6Q95.3 2.2 95.7 1.4Q96.2 0.6 96.2 -0.6V-2Q95.8 -1.5 95.3 -1Q94.7 -0.5 94 -0.2Q93.2 0.1 92.2 0.1Q90.7 0.1 89.4 -0.6Q88.2 -1.4 87.4 -2.6Q86.7 -3.9 86.7 -5.5Q86.7 -7.2 87.4 -8.4Q88.2 -9.7 89.4 -10.4Q90.7 -11.2 92.2 -11.2Q93.6 -11.2 94.6 -10.6Q95.6 -10 96.2 -9.2V-10.9H98.6V-0.7Q98.6 1.2 97.8 2.5Q97.1 3.8 95.7 4.4Q94.4 5.1 92.8 5.1ZM92.7 -2Q93.7 -2 94.4 -2.4Q95.2 -2.9 95.7 -3.7Q96.1 -4.5 96.1 -5.5Q96.1 -6.6 95.7 -7.4Q95.2 -8.2 94.4 -8.6Q93.7 -9.1 92.7 -9.1Q91.7 -9.1 90.9 -8.6Q90.1 -8.2 89.6 -7.4Q89.2 -6.6 89.2 -5.5Q89.2 -4.5 89.6 -3.7Q90.1 -2.9 90.9 -2.4Q91.7 -2 92.7 -2ZM105.4 0.3Q103.8 0.3 102.5 -0.5Q101.3 -1.2 100.6 -2.4Q99.9 -3.7 99.9 -5.4Q99.9 -7.1 100.6 -8.4Q101.3 -9.7 102.5 -10.4Q103.8 -11.2 105.4 -11.2Q107 -11.2 108.2 -10.5Q109.4 -9.8 110.1 -8.6Q110.7 -7.4 110.7 -5.9Q110.7 -5.7 110.7 -5.4Q110.7 -5.2 110.7 -4.9H101.6V-6.5H108.3Q108.3 -7.8 107.4 -8.5Q106.6 -9.2 105.4 -9.2Q104.6 -9.2 103.8 -8.8Q103.1 -8.4 102.7 -7.7Q102.2 -6.9 102.2 -5.8V-5.2Q102.2 -4.1 102.7 -3.3Q103.1 -2.5 103.8 -2.1Q104.5 -1.7 105.4 -1.7Q106.4 -1.7 107 -2.2Q107.7 -2.6 108 -3.4H110.4Q110.2 -2.3 109.5 -1.5Q108.8 -0.7 107.7 -0.2Q106.7 0.3 105.4 0.3Z"
+      />
+      <path
+        transform="translate(166.6 187)"
+        fill="#6a6d7c"
+        class="c d2022"
+        d="M1.8 0V-12.8H3.7V-0.7L2.5 -1.8H9.8V0H1.8ZM13 -1.9 17.9 -11 19.4 -10.9 14.5 -1.8 13 -1.9ZM16.2 0.3Q14.8 0.3 13.8 -0.5Q12.8 -1.3 12.2 -2.8Q11.7 -4.3 11.7 -6.4Q11.7 -8.4 12.2 -9.9Q12.8 -11.4 13.8 -12.3Q14.8 -13.1 16.2 -13.1Q17.6 -13.1 18.6 -12.3Q19.6 -11.4 20.2 -9.9Q20.7 -8.4 20.7 -6.4Q20.7 -4.3 20.2 -2.8Q19.6 -1.3 18.6 -0.5Q17.6 0.3 16.2 0.3ZM16.2 -1.5Q17 -1.5 17.6 -2.1Q18.2 -2.6 18.5 -3.7Q18.8 -4.8 18.8 -6.4Q18.8 -7.9 18.5 -9Q18.2 -10.1 17.6 -10.7Q17 -11.3 16.2 -11.3Q15.4 -11.3 14.8 -10.7Q14.2 -10.1 13.9 -9Q13.6 -7.9 13.6 -6.4Q13.6 -4.8 13.9 -3.7Q14.2 -2.6 14.8 -2.1Q15.4 -1.5 16.2 -1.5ZM22.5 0Q22.5 -1.4 22.9 -2.5Q23.3 -3.7 24.4 -4.6Q25.4 -5.6 27.3 -6.6Q28.1 -7 28.6 -7.4Q29.1 -7.8 29.3 -8.2Q29.6 -8.6 29.6 -9.3Q29.6 -9.9 29.3 -10.3Q29 -10.8 28.5 -11Q28 -11.3 27.3 -11.3Q26.1 -11.3 25.4 -10.7Q24.7 -10 24.5 -8.8L22.5 -8.9Q22.7 -10.8 24 -11.9Q25.2 -13.1 27.3 -13.1Q28.6 -13.1 29.6 -12.6Q30.5 -12.1 31 -11.3Q31.5 -10.4 31.5 -9.3Q31.5 -8.3 31.2 -7.6Q30.9 -6.9 30.1 -6.3Q29.4 -5.7 28.1 -5Q26.9 -4.4 26.2 -3.8Q25.5 -3.2 25.1 -2.7Q24.8 -2.2 24.7 -1.8H31.5V0H22.5Z"
+      />
+    </g>
+    <g transform="translate(486 28)">
+      <g transform="translate(108.5 78.3) scale(.778)">
+        <g transform="translate(0 0)" clip-path="url(#mc)">
+          <g class="h24 d1812"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 18)" clip-path="url(#mc)">
+          <g class="h24 d1817"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 18)" clip-path="url(#mc)">
+          <g class="h38 d1817">
+            <use href="#mf" />
+            <use href="#ms" class="u d1817" />
+          </g>
+        </g>
+        <g transform="translate(-72 36)" clip-path="url(#mc)">
+          <g class="h24 d1812">
+            <use href="#mf" />
+            <use href="#mv" class="u d1812" />
+          </g>
+        </g>
+        <g transform="translate(0 36)" clip-path="url(#mc)">
+          <g class="h38 d1830">
+            <use href="#mf" />
+            <use href="#ms" class="u d1830" />
+          </g>
+        </g>
+        <g transform="translate(72 36)" clip-path="url(#mc)">
+          <g class="h24 d1812"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 54)" clip-path="url(#mc)">
+          <g class="h30 d1817"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 54)" clip-path="url(#mc)">
+          <g class="h24 d1817"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(0 72)" clip-path="url(#mc)">
+          <g class="h24 d1812"><use href="#mf" /></g>
+        </g>
+      </g>
+      <path
+        transform="translate(18 188)"
+        fill="#121833"
+        d="M5.3 0V-13.4H0.7V-15.4H12.2V-13.4H7.7V0H5.3ZM13.6 0V-15.8H16V-9.2Q16.5 -10.1 17.5 -10.6Q18.5 -11.2 19.7 -11.2Q21.6 -11.2 22.8 -9.9Q23.9 -8.7 23.9 -6.2V0H21.5V-6Q21.5 -7.5 20.9 -8.3Q20.3 -9.1 19 -9.1Q17.7 -9.1 16.8 -8.2Q16 -7.3 16 -5.6V0H13.6ZM25.7 0V-10.9H28.1V-9.2Q28.5 -10.1 29.2 -10.5Q29.8 -11 30.7 -11H32.2V-8.8H30.5Q29.7 -8.8 29.2 -8.4Q28.7 -8 28.4 -7.2Q28.1 -6.3 28.1 -5V0H25.7ZM37.5 0.3Q35.7 0.3 34.6 -1Q33.5 -2.2 33.5 -4.7V-10.9H35.9V-4.9Q35.9 -3.4 36.5 -2.6Q37.1 -1.8 38.2 -1.8Q39.5 -1.8 40.2 -2.7Q40.9 -3.6 40.9 -5.3V-10.9H43.4V0H40.9V-1.7Q40.5 -0.8 39.6 -0.3Q38.7 0.3 37.5 0.3ZM49.4 0.3Q47.3 0.3 45.9 -0.7Q44.6 -1.7 44.4 -3.4H46.9Q47 -2.6 47.7 -2.1Q48.4 -1.6 49.5 -1.6Q50.5 -1.6 51.1 -2.1Q51.6 -2.5 51.6 -3.1Q51.6 -3.6 51.3 -3.9Q50.9 -4.1 49.9 -4.3Q49.6 -4.4 49.1 -4.4Q48.6 -4.5 48.2 -4.6Q47.4 -4.8 46.6 -5.1Q45.9 -5.5 45.4 -6.2Q44.9 -6.8 44.9 -7.8Q44.9 -9.2 46 -10.2Q47.1 -11.2 49.1 -11.2Q51 -11.2 52.2 -10.3Q53.4 -9.4 53.6 -7.7H51.2Q51.2 -8.5 50.5 -8.9Q49.9 -9.3 49.1 -9.3Q48.2 -9.3 47.6 -8.9Q47.1 -8.5 47.1 -8Q47.1 -7 48.7 -6.7Q49 -6.6 49.3 -6.6Q49.6 -6.5 50 -6.5Q50.3 -6.4 50.5 -6.4Q51.1 -6.3 51.7 -6.1Q52.3 -5.9 52.8 -5.6Q53.3 -5.3 53.6 -4.7Q53.9 -4.2 53.9 -3.3Q53.9 -2.3 53.4 -1.5Q52.8 -0.7 51.8 -0.2Q50.8 0.3 49.4 0.3ZM59.1 0Q58.1 0 57.4 -0.2Q56.7 -0.5 56.4 -1.2Q56 -1.9 56 -3.1V-8.9H54.1V-10.9H56V-13.7H58.4V-10.9H61.4V-8.9H58.4V-3.5Q58.4 -2.8 58.5 -2.5Q58.7 -2.2 59 -2.2Q59.3 -2.1 59.9 -2.1H61.2V0H59.1Z"
+      />
+      <path
+        transform="translate(166.6 187)"
+        fill="#6a6d7c"
+        class="c d1852"
+        d="M1.8 0V-12.8H3.7V-0.7L2.5 -1.8H9.8V0H1.8ZM13 -1.9 17.9 -11 19.4 -10.9 14.5 -1.8 13 -1.9ZM16.2 0.3Q14.8 0.3 13.8 -0.5Q12.8 -1.3 12.2 -2.8Q11.7 -4.3 11.7 -6.4Q11.7 -8.4 12.2 -9.9Q12.8 -11.4 13.8 -12.3Q14.8 -13.1 16.2 -13.1Q17.6 -13.1 18.6 -12.3Q19.6 -11.4 20.2 -9.9Q20.7 -8.4 20.7 -6.4Q20.7 -4.3 20.2 -2.8Q19.6 -1.3 18.6 -0.5Q17.6 0.3 16.2 0.3ZM16.2 -1.5Q17 -1.5 17.6 -2.1Q18.2 -2.6 18.5 -3.7Q18.8 -4.8 18.8 -6.4Q18.8 -7.9 18.5 -9Q18.2 -10.1 17.6 -10.7Q17 -11.3 16.2 -11.3Q15.4 -11.3 14.8 -10.7Q14.2 -10.1 13.9 -9Q13.6 -7.9 13.6 -6.4Q13.6 -4.8 13.9 -3.7Q14.2 -2.6 14.8 -2.1Q15.4 -1.5 16.2 -1.5ZM26.9 0.3Q24.8 0.3 23.7 -0.7Q22.6 -1.7 22.5 -3.4L24.4 -3.5Q24.5 -2.4 25.2 -1.9Q25.9 -1.5 26.9 -1.5Q27.6 -1.5 28.2 -1.7Q28.8 -1.9 29.2 -2.4Q29.6 -2.9 29.6 -3.6Q29.6 -4.4 29.2 -4.9Q28.9 -5.4 28.3 -5.7Q27.7 -5.9 26.9 -5.9H25.9V-7.6H26.9Q27.5 -7.6 28 -7.8Q28.6 -8 28.8 -8.4Q29.1 -8.8 29.1 -9.4Q29.1 -10.4 28.6 -10.8Q28 -11.3 27 -11.3Q25.9 -11.3 25.3 -10.9Q24.8 -10.4 24.7 -9.6L22.7 -9.7Q22.9 -11.2 24 -12.2Q25.1 -13.1 27 -13.1Q28.2 -13.1 29.2 -12.6Q30.1 -12.2 30.6 -11.5Q31.1 -10.7 31.1 -9.6Q31.1 -8.4 30.4 -7.7Q29.6 -6.9 28.2 -6.7V-7Q29.7 -6.8 30.6 -5.9Q31.5 -5 31.5 -3.6Q31.5 -2.4 30.9 -1.5Q30.4 -0.6 29.3 -0.2Q28.3 0.3 26.9 0.3Z"
+      />
+    </g>
+    <g transform="translate(715 28)">
+      <g transform="translate(108.5 78.3) scale(.778)">
+        <g transform="translate(0 0)" clip-path="url(#mc)">
+          <g class="h42 d1642">
+            <use href="#mf" />
+            <use href="#ms" class="u d1642" />
+          </g>
+        </g>
+        <g transform="translate(-36 18)" clip-path="url(#mc)">
+          <g class="h20 d1647"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 18)" clip-path="url(#mc)">
+          <g class="h20 d1647"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-72 36)" clip-path="url(#mc)">
+          <g class="h28 d1642">
+            <use href="#mf" />
+            <use href="#mv" class="u d1642" />
+          </g>
+        </g>
+        <g transform="translate(0 36)" clip-path="url(#mc)">
+          <g class="h28 d1660"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(72 36)" clip-path="url(#mc)">
+          <g class="h28 d1642"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 54)" clip-path="url(#mc)">
+          <g class="h36 d1647"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 54)" clip-path="url(#mc)">
+          <g class="h36 d1647"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(0 72)" clip-path="url(#mc)">
+          <g class="h44 d1642"><use href="#mf" /></g>
+        </g>
+      </g>
+      <path
+        transform="translate(18 188)"
+        fill="#121833"
+        d="M8.1 0.3Q5.8 0.3 4.2 -0.7Q2.5 -1.7 1.6 -3.5Q0.7 -5.3 0.7 -7.7Q0.7 -10.1 1.6 -11.9Q2.5 -13.6 4.2 -14.7Q5.8 -15.7 8.1 -15.7Q10.8 -15.7 12.6 -14.3Q14.3 -13 14.7 -10.6H12.1Q11.8 -11.9 10.8 -12.7Q9.8 -13.5 8.1 -13.5Q6.6 -13.5 5.5 -12.8Q4.4 -12.1 3.8 -10.8Q3.2 -9.5 3.2 -7.7Q3.2 -5.9 3.8 -4.6Q4.4 -3.3 5.5 -2.6Q6.6 -1.9 8.1 -1.9Q9.8 -1.9 10.8 -2.6Q11.8 -3.4 12.1 -4.8H14.8Q14.3 -2.4 12.6 -1.1Q10.8 0.3 8.1 0.3ZM21.2 0.3Q19.5 0.3 18.2 -0.5Q16.9 -1.2 16.2 -2.5Q15.4 -3.8 15.4 -5.5Q15.4 -7.2 16.2 -8.5Q16.9 -9.7 18.3 -10.5Q19.6 -11.2 21.2 -11.2Q22.8 -11.2 24.1 -10.5Q25.4 -9.7 26.1 -8.5Q26.9 -7.2 26.9 -5.5Q26.9 -3.8 26.1 -2.5Q25.4 -1.2 24.1 -0.5Q22.8 0.3 21.2 0.3ZM21.2 -1.8Q22 -1.8 22.8 -2.2Q23.5 -2.6 24 -3.4Q24.4 -4.3 24.4 -5.4Q24.4 -6.7 24 -7.5Q23.5 -8.3 22.8 -8.7Q22.1 -9.1 21.2 -9.1Q20.3 -9.1 19.6 -8.7Q18.8 -8.3 18.4 -7.5Q17.9 -6.7 17.9 -5.5Q17.9 -4.3 18.4 -3.4Q18.8 -2.6 19.5 -2.2Q20.3 -1.8 21.2 -1.8ZM28.2 0V-10.9H30.6V-9.2Q31 -10.1 31.7 -10.5Q32.3 -11 33.2 -11H34.7V-8.8H32.9Q32.2 -8.8 31.7 -8.4Q31.2 -8 30.9 -7.2Q30.6 -6.3 30.6 -5V0H28.2ZM36.1 0V-10.9H38.6V-9.2Q39.1 -10.1 40.1 -10.6Q41 -11.2 42.2 -11.2Q44.2 -11.2 45.3 -9.9Q46.5 -8.7 46.5 -6.2V0H44.1V-6Q44.1 -7.5 43.4 -8.3Q42.8 -9.1 41.5 -9.1Q40.2 -9.1 39.4 -8.2Q38.6 -7.3 38.6 -5.6V0H36.1ZM53.3 0.3Q51.7 0.3 50.4 -0.5Q49.2 -1.2 48.5 -2.4Q47.7 -3.7 47.7 -5.4Q47.7 -7.1 48.4 -8.4Q49.1 -9.7 50.4 -10.4Q51.7 -11.2 53.3 -11.2Q54.9 -11.2 56.1 -10.5Q57.3 -9.8 58 -8.6Q58.6 -7.4 58.6 -5.9Q58.6 -5.7 58.6 -5.4Q58.6 -5.2 58.6 -4.9H49.5V-6.5H56.2Q56.1 -7.8 55.3 -8.5Q54.5 -9.2 53.3 -9.2Q52.4 -9.2 51.7 -8.8Q51 -8.4 50.6 -7.7Q50.1 -6.9 50.1 -5.8V-5.2Q50.1 -4.1 50.6 -3.3Q51 -2.5 51.7 -2.1Q52.4 -1.7 53.3 -1.7Q54.2 -1.7 54.9 -2.2Q55.6 -2.6 55.9 -3.4H58.3Q58 -2.3 57.3 -1.5Q56.6 -0.7 55.6 -0.2Q54.6 0.3 53.3 0.3ZM60.1 0V-10.9H62.5V-9.2Q62.9 -10.1 63.6 -10.5Q64.2 -11 65.1 -11H66.6V-8.8H64.8Q64.1 -8.8 63.6 -8.4Q63.1 -8 62.8 -7.2Q62.5 -6.3 62.5 -5V0H60.1Z"
+      />
+      <path
+        transform="translate(166.6 187)"
+        fill="#6a6d7c"
+        class="c d1682"
+        d="M1.8 0V-12.8H3.7V-0.7L2.5 -1.8H9.8V0H1.8ZM13 -1.9 17.9 -11 19.4 -10.9 14.5 -1.8 13 -1.9ZM16.2 0.3Q14.8 0.3 13.8 -0.5Q12.8 -1.3 12.2 -2.8Q11.7 -4.3 11.7 -6.4Q11.7 -8.4 12.2 -9.9Q12.8 -11.4 13.8 -12.3Q14.8 -13.1 16.2 -13.1Q17.6 -13.1 18.6 -12.3Q19.6 -11.4 20.2 -9.9Q20.7 -8.4 20.7 -6.4Q20.7 -4.3 20.2 -2.8Q19.6 -1.3 18.6 -0.5Q17.6 0.3 16.2 0.3ZM16.2 -1.5Q17 -1.5 17.6 -2.1Q18.2 -2.6 18.5 -3.7Q18.8 -4.8 18.8 -6.4Q18.8 -7.9 18.5 -9Q18.2 -10.1 17.6 -10.7Q17 -11.3 16.2 -11.3Q15.4 -11.3 14.8 -10.7Q14.2 -10.1 13.9 -9Q13.6 -7.9 13.6 -6.4Q13.6 -4.8 13.9 -3.7Q14.2 -2.6 14.8 -2.1Q15.4 -1.5 16.2 -1.5ZM28.3 0V-2.7H22.2V-4.3L28.1 -12.8H30.2V-4.4H31.8V-2.7H30.2V0H28.3ZM24.1 -4.4H28.3V-10.3L24.1 -4.4Z"
+      />
+    </g>
+    <g transform="translate(28 250)">
+      <g transform="translate(108.5 78.3) scale(.778)">
+        <g transform="translate(0 0)" clip-path="url(#mc)">
+          <g class="h16 d282"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 18)" clip-path="url(#mc)">
+          <g class="h16 d287"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 18)" clip-path="url(#mc)">
+          <g class="h16 d287"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-72 36)" clip-path="url(#mc)">
+          <g class="h36 d282">
+            <use href="#mf" />
+            <use href="#ms" class="u d282" />
+          </g>
+        </g>
+        <g transform="translate(0 36)" clip-path="url(#mc)">
+          <g class="h16 d300"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(72 36)" clip-path="url(#mc)">
+          <g class="h36 d282">
+            <use href="#mf" />
+            <use href="#ms" class="u d282" />
+          </g>
+        </g>
+        <g transform="translate(-36 54)" clip-path="url(#mc)">
+          <g class="h16 d287">
+            <use href="#mf" />
+            <use href="#mv" class="u d287" />
+          </g>
+        </g>
+        <g transform="translate(36 54)" clip-path="url(#mc)">
+          <g class="h16 d287"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(0 72)" clip-path="url(#mc)">
+          <g class="h16 d282"><use href="#mf" /></g>
+        </g>
+      </g>
+      <path
+        transform="translate(18 188)"
+        fill="#121833"
+        d="M1.4 0V-15.4H3.8V0H1.4ZM10.3 0.3Q8.2 0.3 6.8 -0.7Q5.4 -1.7 5.2 -3.4H7.7Q7.9 -2.6 8.6 -2.1Q9.3 -1.6 10.3 -1.6Q11.4 -1.6 11.9 -2.1Q12.5 -2.5 12.5 -3.1Q12.5 -3.6 12.1 -3.9Q11.8 -4.1 10.8 -4.3Q10.4 -4.4 9.9 -4.4Q9.4 -4.5 9 -4.6Q8.2 -4.8 7.5 -5.1Q6.7 -5.5 6.3 -6.2Q5.8 -6.8 5.8 -7.8Q5.8 -9.2 6.9 -10.2Q8 -11.2 9.9 -11.2Q11.9 -11.2 13.1 -10.3Q14.3 -9.4 14.5 -7.7H12.1Q12 -8.5 11.4 -8.9Q10.8 -9.3 9.9 -9.3Q9 -9.3 8.5 -8.9Q8 -8.5 8 -8Q8 -7 9.6 -6.7Q9.8 -6.6 10.2 -6.6Q10.5 -6.5 10.8 -6.5Q11.2 -6.4 11.4 -6.4Q12 -6.3 12.6 -6.1Q13.2 -5.9 13.7 -5.6Q14.2 -5.3 14.5 -4.7Q14.8 -4.2 14.8 -3.3Q14.8 -2.3 14.2 -1.5Q13.7 -0.7 12.7 -0.2Q11.7 0.3 10.3 0.3ZM16.3 0V-15.8H18.7V0H16.3ZM24.2 0.3Q22.9 0.3 22 -0.2Q21.1 -0.6 20.6 -1.4Q20.2 -2.1 20.2 -3Q20.2 -4.8 21.4 -5.7Q22.7 -6.6 24.8 -6.6Q25.7 -6.6 26.4 -6.5Q27.1 -6.4 27.6 -6.2V-6.7Q27.6 -8 26.9 -8.6Q26.2 -9.2 25.1 -9.2Q24.2 -9.2 23.5 -8.9Q22.9 -8.5 22.7 -7.6H20.4Q20.5 -8.8 21.2 -9.6Q21.8 -10.4 22.9 -10.8Q23.9 -11.2 25.1 -11.2Q27.4 -11.2 28.7 -10Q30 -8.8 30 -6.7V-3.8Q30 -3 30.1 -2.6Q30.2 -2.3 30.4 -2.2Q30.7 -2.1 31.1 -2.1H31.2V0H30.6Q29.5 0 28.8 -0.3Q28.1 -0.7 27.8 -1.6Q27.3 -0.8 26.4 -0.3Q25.5 0.3 24.2 0.3ZM24.6 -1.6Q25.5 -1.6 26.1 -2Q26.7 -2.4 27 -3.1Q27.4 -3.8 27.5 -4.6Q27 -4.7 26.3 -4.8Q25.7 -4.9 25 -4.9Q23.8 -4.9 23.2 -4.5Q22.6 -4 22.6 -3.2Q22.6 -2.5 23.2 -2.1Q23.7 -1.6 24.6 -1.6ZM32.3 0V-10.9H34.8V-9.2Q35.3 -10.1 36.2 -10.6Q37.2 -11.2 38.4 -11.2Q40.4 -11.2 41.5 -9.9Q42.7 -8.7 42.7 -6.2V0H40.2V-6Q40.2 -7.5 39.6 -8.3Q39 -9.1 37.7 -9.1Q36.4 -9.1 35.6 -8.2Q34.8 -7.3 34.8 -5.6V0H32.3ZM49.3 0.3Q47.7 0.3 46.5 -0.5Q45.3 -1.2 44.6 -2.5Q43.9 -3.8 43.9 -5.5Q43.9 -7.1 44.6 -8.4Q45.3 -9.7 46.5 -10.4Q47.7 -11.2 49.3 -11.2Q50.6 -11.2 51.6 -10.7Q52.5 -10.2 53.1 -9.3V-15.8H55.5V0H53.1V-1.7Q52.6 -0.9 51.7 -0.3Q50.7 0.3 49.3 0.3ZM49.7 -1.8Q50.7 -1.8 51.5 -2.3Q52.2 -2.8 52.7 -3.6Q53.1 -4.4 53.1 -5.5Q53.1 -6.5 52.7 -7.3Q52.2 -8.2 51.5 -8.6Q50.7 -9.1 49.7 -9.1Q48.8 -9.1 48 -8.6Q47.2 -8.2 46.8 -7.3Q46.4 -6.5 46.4 -5.5Q46.4 -4.4 46.8 -3.6Q47.2 -2.8 48 -2.3Q48.8 -1.8 49.7 -1.8ZM61.7 0.3Q59.6 0.3 58.2 -0.7Q56.9 -1.7 56.7 -3.4H59.2Q59.3 -2.6 60 -2.1Q60.7 -1.6 61.8 -1.6Q62.8 -1.6 63.4 -2.1Q63.9 -2.5 63.9 -3.1Q63.9 -3.6 63.6 -3.9Q63.2 -4.1 62.2 -4.3Q61.9 -4.4 61.4 -4.4Q60.9 -4.5 60.5 -4.6Q59.7 -4.8 58.9 -5.1Q58.2 -5.5 57.7 -6.2Q57.2 -6.8 57.2 -7.8Q57.2 -9.2 58.3 -10.2Q59.4 -11.2 61.4 -11.2Q63.3 -11.2 64.5 -10.3Q65.7 -9.4 65.9 -7.7H63.5Q63.5 -8.5 62.8 -8.9Q62.2 -9.3 61.4 -9.3Q60.5 -9.3 59.9 -8.9Q59.4 -8.5 59.4 -8Q59.4 -7 61 -6.7Q61.3 -6.6 61.6 -6.6Q61.9 -6.5 62.3 -6.5Q62.6 -6.4 62.8 -6.4Q63.4 -6.3 64 -6.1Q64.6 -5.9 65.1 -5.6Q65.6 -5.3 65.9 -4.7Q66.2 -4.2 66.2 -3.3Q66.2 -2.3 65.7 -1.5Q65.1 -0.7 64.1 -0.2Q63.1 0.3 61.7 0.3Z"
+      />
+      <path
+        transform="translate(166.6 187)"
+        fill="#6a6d7c"
+        class="c d322"
+        d="M1.8 0V-12.8H3.7V-0.7L2.5 -1.8H9.8V0H1.8ZM13 -1.9 17.9 -11 19.4 -10.9 14.5 -1.8 13 -1.9ZM16.2 0.3Q14.8 0.3 13.8 -0.5Q12.8 -1.3 12.2 -2.8Q11.7 -4.3 11.7 -6.4Q11.7 -8.4 12.2 -9.9Q12.8 -11.4 13.8 -12.3Q14.8 -13.1 16.2 -13.1Q17.6 -13.1 18.6 -12.3Q19.6 -11.4 20.2 -9.9Q20.7 -8.4 20.7 -6.4Q20.7 -4.3 20.2 -2.8Q19.6 -1.3 18.6 -0.5Q17.6 0.3 16.2 0.3ZM16.2 -1.5Q17 -1.5 17.6 -2.1Q18.2 -2.6 18.5 -3.7Q18.8 -4.8 18.8 -6.4Q18.8 -7.9 18.5 -9Q18.2 -10.1 17.6 -10.7Q17 -11.3 16.2 -11.3Q15.4 -11.3 14.8 -10.7Q14.2 -10.1 13.9 -9Q13.6 -7.9 13.6 -6.4Q13.6 -4.8 13.9 -3.7Q14.2 -2.6 14.8 -2.1Q15.4 -1.5 16.2 -1.5ZM27 0.3Q25.7 0.3 24.7 -0.2Q23.8 -0.6 23.3 -1.5Q22.7 -2.3 22.6 -3.3L24.6 -3.5Q24.7 -2.5 25.3 -2Q26 -1.5 27 -1.5Q28.1 -1.5 28.8 -2.2Q29.4 -2.9 29.4 -4.1Q29.4 -5 29.1 -5.6Q28.8 -6.2 28.3 -6.5Q27.8 -6.8 27 -6.8Q26.3 -6.8 25.7 -6.5Q25.1 -6.1 24.8 -5.5L22.8 -5.6L23.6 -12.8H30.7V-11H25.3L24.7 -6.6L24.4 -6.9Q24.7 -7.4 25.1 -7.8Q25.6 -8.1 26.1 -8.3Q26.7 -8.5 27.3 -8.5Q28.5 -8.5 29.5 -7.9Q30.4 -7.4 30.9 -6.4Q31.4 -5.4 31.4 -4.1Q31.4 -2.8 30.8 -1.8Q30.3 -0.8 29.3 -0.3Q28.3 0.3 27 0.3Z"
+      />
+    </g>
+    <g transform="translate(257 250)">
+      <g transform="translate(108.5 78.3) scale(.778)">
+        <g transform="translate(0 0)" clip-path="url(#mc)">
+          <g class="h34 d792">
+            <use href="#mf" />
+            <use href="#ms" class="u d792" />
+          </g>
+        </g>
+        <g transform="translate(-36 18)" clip-path="url(#mc)">
+          <g class="h28 d797"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 18)" clip-path="url(#mc)">
+          <g class="h28 d797"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-72 36)" clip-path="url(#mc)">
+          <g class="h38 d792">
+            <use href="#mf" />
+            <use href="#mv" class="u d792" />
+          </g>
+        </g>
+        <g transform="translate(0 36)" clip-path="url(#mc)">
+          <g class="h34 d810">
+            <use href="#mf" />
+            <use href="#ms" class="u d810" />
+          </g>
+        </g>
+        <g transform="translate(72 36)" clip-path="url(#mc)">
+          <g class="h38 d792"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 54)" clip-path="url(#mc)">
+          <g class="h28 d797"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 54)" clip-path="url(#mc)">
+          <g class="h28 d797"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(0 72)" clip-path="url(#mc)">
+          <g class="h34 d792">
+            <use href="#mf" />
+            <use href="#ms" class="u d792" />
+          </g>
+        </g>
+      </g>
+      <path
+        transform="translate(18 188)"
+        fill="#121833"
+        d="M1.3 0V-15.4H6.4Q9.1 -15.4 10.8 -14.5Q12.6 -13.5 13.4 -11.8Q14.3 -10.1 14.3 -7.7Q14.3 -5.3 13.4 -3.6Q12.6 -1.9 10.8 -0.9Q9.1 0 6.4 0H1.3ZM3.7 -2.1H6.3Q8.3 -2.1 9.5 -2.7Q10.7 -3.4 11.3 -4.7Q11.8 -5.9 11.8 -7.7Q11.8 -9.4 11.3 -10.7Q10.7 -12 9.5 -12.7Q8.3 -13.4 6.3 -13.4H3.7V-2.1ZM15.8 0V-10.9H18.2V0H15.8ZM15.7 -12.9V-15.5H18.3V-12.9H15.7ZM23.6 0.3Q22.3 0.3 21.4 -0.2Q20.6 -0.6 20.1 -1.4Q19.6 -2.1 19.6 -3Q19.6 -4.8 20.9 -5.7Q22.2 -6.6 24.2 -6.6Q25.1 -6.6 25.9 -6.5Q26.6 -6.4 27 -6.2V-6.7Q27 -8 26.3 -8.6Q25.6 -9.2 24.5 -9.2Q23.6 -9.2 23 -8.9Q22.3 -8.5 22.2 -7.6H19.8Q20 -8.8 20.6 -9.6Q21.3 -10.4 22.3 -10.8Q23.3 -11.2 24.5 -11.2Q26.9 -11.2 28.2 -10Q29.4 -8.8 29.4 -6.7V-3.8Q29.4 -3 29.5 -2.6Q29.6 -2.3 29.9 -2.2Q30.1 -2.1 30.5 -2.1H30.6V0H30.1Q29 0 28.3 -0.3Q27.5 -0.7 27.2 -1.6Q26.7 -0.8 25.8 -0.3Q24.9 0.3 23.6 0.3ZM24.1 -1.6Q24.9 -1.6 25.5 -2Q26.1 -2.4 26.5 -3.1Q26.8 -3.8 26.9 -4.6Q26.5 -4.7 25.8 -4.8Q25.1 -4.9 24.4 -4.9Q23.3 -4.9 22.7 -4.5Q22.1 -4 22.1 -3.2Q22.1 -2.5 22.6 -2.1Q23.1 -1.6 24.1 -1.6ZM37.5 5.1Q36.1 5.1 34.8 4.6Q33.6 4.2 32.8 3.2Q31.9 2.2 31.7 0.8H34.1Q34.4 1.8 35.3 2.4Q36.2 3 37.4 3Q38.4 3 39.1 2.6Q39.9 2.2 40.4 1.4Q40.8 0.6 40.8 -0.6V-2Q40.5 -1.5 39.9 -1Q39.4 -0.5 38.6 -0.2Q37.8 0.1 36.9 0.1Q35.3 0.1 34.1 -0.6Q32.8 -1.4 32.1 -2.6Q31.4 -3.9 31.4 -5.5Q31.4 -7.2 32.1 -8.4Q32.8 -9.7 34.1 -10.4Q35.3 -11.2 36.9 -11.2Q38.2 -11.2 39.2 -10.6Q40.3 -10 40.8 -9.2V-10.9H43.2V-0.7Q43.2 1.2 42.5 2.5Q41.7 3.8 40.4 4.4Q39.1 5.1 37.5 5.1ZM37.3 -2Q38.3 -2 39.1 -2.4Q39.9 -2.9 40.3 -3.7Q40.8 -4.5 40.8 -5.5Q40.8 -6.6 40.3 -7.4Q39.9 -8.2 39.1 -8.6Q38.3 -9.1 37.3 -9.1Q36.3 -9.1 35.5 -8.6Q34.7 -8.2 34.3 -7.4Q33.8 -6.6 33.8 -5.5Q33.8 -4.5 34.3 -3.7Q34.7 -2.9 35.5 -2.4Q36.3 -2 37.3 -2ZM50.2 0.3Q48.6 0.3 47.3 -0.5Q46 -1.2 45.3 -2.5Q44.5 -3.8 44.5 -5.5Q44.5 -7.2 45.3 -8.5Q46 -9.7 47.3 -10.5Q48.6 -11.2 50.3 -11.2Q51.9 -11.2 53.2 -10.5Q54.5 -9.7 55.2 -8.5Q56 -7.2 56 -5.5Q56 -3.8 55.2 -2.5Q54.5 -1.2 53.2 -0.5Q51.9 0.3 50.2 0.3ZM50.2 -1.8Q51.1 -1.8 51.9 -2.2Q52.6 -2.6 53 -3.4Q53.5 -4.3 53.5 -5.4Q53.5 -6.7 53 -7.5Q52.6 -8.3 51.9 -8.7Q51.1 -9.1 50.3 -9.1Q49.4 -9.1 48.6 -8.7Q47.9 -8.3 47.5 -7.5Q47 -6.7 47 -5.5Q47 -4.3 47.4 -3.4Q47.9 -2.6 48.6 -2.2Q49.4 -1.8 50.2 -1.8ZM57.3 0V-10.9H59.7V-9.2Q60.2 -10.1 61.2 -10.6Q62.1 -11.2 63.3 -11.2Q65.3 -11.2 66.5 -9.9Q67.6 -8.7 67.6 -6.2V0H65.2V-6Q65.2 -7.5 64.5 -8.3Q63.9 -9.1 62.6 -9.1Q61.4 -9.1 60.5 -8.2Q59.7 -7.3 59.7 -5.6V0H57.3ZM73 0.3Q71.7 0.3 70.8 -0.2Q69.9 -0.6 69.5 -1.4Q69 -2.1 69 -3Q69 -4.8 70.3 -5.7Q71.5 -6.6 73.6 -6.6Q74.5 -6.6 75.2 -6.5Q75.9 -6.4 76.4 -6.2V-6.7Q76.4 -8 75.7 -8.6Q75 -9.2 73.9 -9.2Q73 -9.2 72.4 -8.9Q71.7 -8.5 71.5 -7.6H69.2Q69.3 -8.8 70 -9.6Q70.7 -10.4 71.7 -10.8Q72.7 -11.2 73.9 -11.2Q76.3 -11.2 77.5 -10Q78.8 -8.8 78.8 -6.7V-3.8Q78.8 -3 78.9 -2.6Q79 -2.3 79.2 -2.2Q79.5 -2.1 79.9 -2.1H80V0H79.5Q78.4 0 77.6 -0.3Q76.9 -0.7 76.6 -1.6Q76.1 -0.8 75.2 -0.3Q74.3 0.3 73 0.3ZM73.5 -1.6Q74.3 -1.6 74.9 -2Q75.5 -2.4 75.8 -3.1Q76.2 -3.8 76.3 -4.6Q75.8 -4.7 75.2 -4.8Q74.5 -4.9 73.8 -4.9Q72.6 -4.9 72 -4.5Q71.4 -4 71.4 -3.2Q71.4 -2.5 72 -2.1Q72.5 -1.6 73.5 -1.6ZM81.2 0V-15.8H83.6V0H81.2Z"
+      />
+      <path
+        transform="translate(166.6 187)"
+        fill="#6a6d7c"
+        class="c d832"
+        d="M1.8 0V-12.8H3.7V-0.7L2.5 -1.8H9.8V0H1.8ZM13 -1.9 17.9 -11 19.4 -10.9 14.5 -1.8 13 -1.9ZM16.2 0.3Q14.8 0.3 13.8 -0.5Q12.8 -1.3 12.2 -2.8Q11.7 -4.3 11.7 -6.4Q11.7 -8.4 12.2 -9.9Q12.8 -11.4 13.8 -12.3Q14.8 -13.1 16.2 -13.1Q17.6 -13.1 18.6 -12.3Q19.6 -11.4 20.2 -9.9Q20.7 -8.4 20.7 -6.4Q20.7 -4.3 20.2 -2.8Q19.6 -1.3 18.6 -0.5Q17.6 0.3 16.2 0.3ZM16.2 -1.5Q17 -1.5 17.6 -2.1Q18.2 -2.6 18.5 -3.7Q18.8 -4.8 18.8 -6.4Q18.8 -7.9 18.5 -9Q18.2 -10.1 17.6 -10.7Q17 -11.3 16.2 -11.3Q15.4 -11.3 14.8 -10.7Q14.2 -10.1 13.9 -9Q13.6 -7.9 13.6 -6.4Q13.6 -4.8 13.9 -3.7Q14.2 -2.6 14.8 -2.1Q15.4 -1.5 16.2 -1.5ZM27 0.3Q25.6 0.3 24.5 -0.4Q23.5 -1 23 -2.3Q22.4 -3.6 22.4 -5.4Q22.4 -7 22.7 -8.4Q23 -9.8 23.6 -10.8Q24.2 -11.9 25.1 -12.5Q26.1 -13.1 27.5 -13.1Q28.7 -13.1 29.5 -12.7Q30.3 -12.3 30.8 -11.6Q31.3 -10.9 31.6 -10L29.6 -9.8Q29.4 -10.5 29 -10.9Q28.5 -11.3 27.5 -11.3Q26.6 -11.3 25.9 -10.7Q25.2 -10.2 24.8 -9.1Q24.4 -7.9 24.3 -6.2L23.9 -6.2Q24.1 -6.9 24.5 -7.4Q25 -7.9 25.7 -8.3Q26.5 -8.6 27.4 -8.6Q28.7 -8.6 29.6 -8.1Q30.5 -7.5 31.1 -6.6Q31.6 -5.6 31.6 -4.3Q31.6 -2.9 31 -1.8Q30.4 -0.8 29.4 -0.3Q28.4 0.3 27 0.3ZM27 -1.5Q28.2 -1.5 28.9 -2.2Q29.6 -2.9 29.6 -4.2Q29.6 -5.5 29 -6.2Q28.3 -6.9 27.2 -6.9Q26.4 -6.9 25.8 -6.6Q25.1 -6.2 24.8 -5.6Q24.4 -5.1 24.4 -4.2Q24.4 -3.4 24.7 -2.8Q25.1 -2.2 25.6 -1.8Q26.2 -1.5 27 -1.5Z"
+      />
+    </g>
+    <g transform="translate(486 250)">
+      <g transform="translate(108.5 78.3) scale(.778)">
+        <g transform="translate(0 0)" clip-path="url(#mc)">
+          <g class="h26 d962"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 18)" clip-path="url(#mc)">
+          <g class="h36 d967"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 18)" clip-path="url(#mc)">
+          <g class="h36 d967"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-72 36)" clip-path="url(#mc)">
+          <g class="h26 d962">
+            <use href="#mf" />
+            <use href="#mv" class="u d962" />
+          </g>
+        </g>
+        <g transform="translate(0 36)" clip-path="url(#mc)">
+          <g class="h46 d980">
+            <use href="#mf" />
+            <use href="#ms" class="u d980" />
+          </g>
+        </g>
+        <g transform="translate(72 36)" clip-path="url(#mc)">
+          <g class="h26 d962"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 54)" clip-path="url(#mc)">
+          <g class="h36 d967"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 54)" clip-path="url(#mc)">
+          <g class="h36 d967"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(0 72)" clip-path="url(#mc)">
+          <g class="h26 d962"><use href="#mf" /></g>
+        </g>
+      </g>
+      <path
+        transform="translate(18 188)"
+        fill="#121833"
+        d="M1.4 0V-15.4H3.8V0H1.4ZM5.8 0V-10.9H8.3V-9.2Q8.8 -10.1 9.7 -10.6Q10.7 -11.2 11.9 -11.2Q13.9 -11.2 15 -9.9Q16.2 -8.7 16.2 -6.2V0H13.7V-6Q13.7 -7.5 13.1 -8.3Q12.5 -9.1 11.2 -9.1Q9.9 -9.1 9.1 -8.2Q8.3 -7.3 8.3 -5.6V0H5.8ZM28.3 0Q27.3 0 26.6 -0.2Q25.9 -0.5 25.6 -1.2Q25.2 -1.9 25.2 -3.1V-8.9H23.3V-10.9H25.2V-13.7H27.6V-10.9H30.6V-8.9H27.6V-3.5Q27.6 -2.8 27.7 -2.5Q27.9 -2.2 28.2 -2.2Q28.5 -2.1 29.1 -2.1H30.4V0H28.3ZM31.6 0V-15.8H34V-9.2Q34.6 -10.1 35.6 -10.6Q36.5 -11.2 37.7 -11.2Q39.7 -11.2 40.8 -9.9Q41.9 -8.7 41.9 -6.2V0H39.5V-6Q39.5 -7.5 38.9 -8.3Q38.3 -9.1 37 -9.1Q35.8 -9.1 34.9 -8.2Q34 -7.3 34 -5.6V0H31.6ZM48.8 0.3Q47.2 0.3 45.9 -0.5Q44.7 -1.2 44 -2.4Q43.3 -3.7 43.3 -5.4Q43.3 -7.1 44 -8.4Q44.7 -9.7 45.9 -10.4Q47.2 -11.2 48.8 -11.2Q50.4 -11.2 51.6 -10.5Q52.8 -9.8 53.5 -8.6Q54.1 -7.4 54.1 -5.9Q54.1 -5.7 54.1 -5.4Q54.1 -5.2 54.1 -4.9H45V-6.5H51.7Q51.6 -7.8 50.8 -8.5Q50 -9.2 48.8 -9.2Q48 -9.2 47.2 -8.8Q46.5 -8.4 46.1 -7.7Q45.6 -6.9 45.6 -5.8V-5.2Q45.6 -4.1 46.1 -3.3Q46.5 -2.5 47.2 -2.1Q47.9 -1.7 48.8 -1.7Q49.8 -1.7 50.4 -2.2Q51.1 -2.6 51.4 -3.4H53.8Q53.5 -2.3 52.9 -1.5Q52.2 -0.7 51.1 -0.2Q50.1 0.3 48.8 0.3ZM61.9 0V-10.9H64.4V-9.2Q64.8 -10.1 65.4 -10.5Q66.1 -11 66.9 -11H68.5V-8.8H66.7Q65.9 -8.8 65.4 -8.4Q64.9 -8 64.6 -7.2Q64.4 -6.3 64.4 -5V0H61.9ZM74 0.3Q72.4 0.3 71.1 -0.5Q69.8 -1.2 69.1 -2.5Q68.3 -3.8 68.3 -5.5Q68.3 -7.2 69.1 -8.5Q69.8 -9.7 71.1 -10.5Q72.4 -11.2 74 -11.2Q75.7 -11.2 77 -10.5Q78.3 -9.7 79 -8.5Q79.8 -7.2 79.8 -5.5Q79.8 -3.8 79 -2.5Q78.2 -1.2 76.9 -0.5Q75.7 0.3 74 0.3ZM74 -1.8Q74.9 -1.8 75.6 -2.2Q76.4 -2.6 76.8 -3.4Q77.3 -4.3 77.3 -5.4Q77.3 -6.7 76.8 -7.5Q76.4 -8.3 75.7 -8.7Q74.9 -9.1 74 -9.1Q73.2 -9.1 72.4 -8.7Q71.7 -8.3 71.2 -7.5Q70.8 -6.7 70.8 -5.5Q70.8 -4.3 71.2 -3.4Q71.7 -2.6 72.4 -2.2Q73.1 -1.8 74 -1.8ZM84.9 0.3Q83.1 0.3 82 -1Q80.9 -2.2 80.9 -4.7V-10.9H83.3V-4.9Q83.3 -3.4 83.9 -2.6Q84.5 -1.8 85.6 -1.8Q86.9 -1.8 87.6 -2.7Q88.3 -3.6 88.3 -5.3V-10.9H90.7V0H88.3V-1.7Q87.8 -0.8 87 -0.3Q86.1 0.3 84.9 0.3ZM92.5 0V-10.9H94.9V-9.2Q95.4 -10.1 96.4 -10.6Q97.3 -11.2 98.5 -11.2Q100.5 -11.2 101.7 -9.9Q102.8 -8.7 102.8 -6.2V0H100.4V-6Q100.4 -7.5 99.7 -8.3Q99.1 -9.1 97.8 -9.1Q96.6 -9.1 95.7 -8.2Q94.9 -7.3 94.9 -5.6V0H92.5ZM109.4 0.3Q107.9 0.3 106.6 -0.5Q105.4 -1.2 104.7 -2.5Q104 -3.8 104 -5.5Q104 -7.1 104.7 -8.4Q105.4 -9.7 106.6 -10.4Q107.9 -11.2 109.4 -11.2Q110.7 -11.2 111.7 -10.7Q112.7 -10.2 113.2 -9.3V-15.8H115.6V0H113.2V-1.7Q112.7 -0.9 111.8 -0.3Q110.9 0.3 109.4 0.3ZM109.9 -1.8Q110.9 -1.8 111.6 -2.3Q112.4 -2.8 112.8 -3.6Q113.2 -4.4 113.2 -5.5Q113.2 -6.5 112.8 -7.3Q112.4 -8.2 111.6 -8.6Q110.9 -9.1 109.9 -9.1Q108.9 -9.1 108.1 -8.6Q107.4 -8.2 106.9 -7.3Q106.5 -6.5 106.5 -5.5Q106.5 -4.4 106.9 -3.6Q107.4 -2.8 108.1 -2.3Q108.9 -1.8 109.9 -1.8Z"
+      />
+      <path
+        transform="translate(166.6 187)"
+        fill="#6a6d7c"
+        class="c d1002"
+        d="M1.8 0V-12.8H3.7V-0.7L2.5 -1.8H9.8V0H1.8ZM13 -1.9 17.9 -11 19.4 -10.9 14.5 -1.8 13 -1.9ZM16.2 0.3Q14.8 0.3 13.8 -0.5Q12.8 -1.3 12.2 -2.8Q11.7 -4.3 11.7 -6.4Q11.7 -8.4 12.2 -9.9Q12.8 -11.4 13.8 -12.3Q14.8 -13.1 16.2 -13.1Q17.6 -13.1 18.6 -12.3Q19.6 -11.4 20.2 -9.9Q20.7 -8.4 20.7 -6.4Q20.7 -4.3 20.2 -2.8Q19.6 -1.3 18.6 -0.5Q17.6 0.3 16.2 0.3ZM16.2 -1.5Q17 -1.5 17.6 -2.1Q18.2 -2.6 18.5 -3.7Q18.8 -4.8 18.8 -6.4Q18.8 -7.9 18.5 -9Q18.2 -10.1 17.6 -10.7Q17 -11.3 16.2 -11.3Q15.4 -11.3 14.8 -10.7Q14.2 -10.1 13.9 -9Q13.6 -7.9 13.6 -6.4Q13.6 -4.8 13.9 -3.7Q14.2 -2.6 14.8 -2.1Q15.4 -1.5 16.2 -1.5ZM24.9 0Q24.9 -2 25.4 -3.9Q26 -5.8 27 -7.6Q28 -9.4 29.4 -11H22.6V-12.8H31.4V-11.1Q30.2 -9.8 29.3 -8.5Q28.5 -7.2 28 -5.8Q27.4 -4.5 27.2 -3.1Q26.9 -1.6 26.9 0H24.9Z"
+      />
+    </g>
+    <g transform="translate(715 250)">
+      <g transform="translate(108.5 78.3) scale(.778)">
+        <g transform="translate(0 0)" clip-path="url(#mc)">
+          <g class="h32 d1472"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 18)" clip-path="url(#mc)">
+          <g class="h42 d1477"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 18)" clip-path="url(#mc)">
+          <g class="h42 d1477"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-72 36)" clip-path="url(#mc)">
+          <g class="h32 d1472">
+            <use href="#mf" />
+            <use href="#mv" class="u d1472" />
+          </g>
+        </g>
+        <g transform="translate(0 36)" clip-path="url(#mc)">
+          <g class="h22 d1490">
+            <use href="#mf" />
+            <use href="#ms" class="u d1490" />
+          </g>
+        </g>
+        <g transform="translate(72 36)" clip-path="url(#mc)">
+          <g class="h32 d1472"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 54)" clip-path="url(#mc)">
+          <g class="h42 d1477"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 54)" clip-path="url(#mc)">
+          <g class="h42 d1477"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(0 72)" clip-path="url(#mc)">
+          <g class="h32 d1472"><use href="#mf" /></g>
+        </g>
+      </g>
+      <path
+        transform="translate(18 188)"
+        fill="#121833"
+        d="M1.3 0V-15.4H7.6Q9.4 -15.4 10.6 -14.8Q11.8 -14.2 12.4 -13.1Q12.9 -12.1 12.9 -10.7Q12.9 -9.6 12.4 -8.7Q11.9 -7.7 11 -7.1Q12 -6.6 12.5 -5.6Q12.9 -4.7 13 -3.4L13.2 0H10.8L10.6 -3.3Q10.5 -4.3 10.2 -4.9Q10 -5.5 9.3 -5.8Q8.7 -6.1 7.6 -6.1H3.7V0H1.3ZM3.7 -8.1H7.4Q9 -8.1 9.7 -8.8Q10.5 -9.5 10.5 -10.7Q10.5 -12 9.8 -12.7Q9 -13.4 7.4 -13.4H3.7V-8.1ZM14.8 0V-10.9H17.2V0H14.8ZM14.7 -12.9V-15.5H17.3V-12.9H14.7ZM19 0V-10.9H21.4V-9.2Q22 -10.1 22.9 -10.6Q23.9 -11.2 25.1 -11.2Q27.1 -11.2 28.2 -9.9Q29.3 -8.7 29.3 -6.2V0H26.9V-6Q26.9 -7.5 26.3 -8.3Q25.6 -9.1 24.4 -9.1Q23.1 -9.1 22.3 -8.2Q21.4 -7.3 21.4 -5.6V0H19ZM36.8 5.1Q35.4 5.1 34.2 4.6Q32.9 4.2 32.1 3.2Q31.2 2.2 31 0.8H33.4Q33.7 1.8 34.6 2.4Q35.5 3 36.8 3Q37.7 3 38.5 2.6Q39.2 2.2 39.7 1.4Q40.1 0.6 40.1 -0.6V-2Q39.8 -1.5 39.2 -1Q38.7 -0.5 37.9 -0.2Q37.2 0.1 36.2 0.1Q34.6 0.1 33.4 -0.6Q32.1 -1.4 31.4 -2.6Q30.7 -3.9 30.7 -5.5Q30.7 -7.2 31.4 -8.4Q32.1 -9.7 33.4 -10.4Q34.6 -11.2 36.2 -11.2Q37.5 -11.2 38.5 -10.6Q39.6 -10 40.1 -9.2V-10.9H42.6V-0.7Q42.6 1.2 41.8 2.5Q41 3.8 39.7 4.4Q38.4 5.1 36.8 5.1ZM36.6 -2Q37.6 -2 38.4 -2.4Q39.2 -2.9 39.6 -3.7Q40.1 -4.5 40.1 -5.5Q40.1 -6.6 39.6 -7.4Q39.2 -8.2 38.4 -8.6Q37.6 -9.1 36.6 -9.1Q35.6 -9.1 34.8 -8.6Q34 -8.2 33.6 -7.4Q33.2 -6.6 33.2 -5.5Q33.2 -4.5 33.6 -3.7Q34 -2.9 34.8 -2.4Q35.6 -2 36.6 -2Z"
+      />
+      <path
+        transform="translate(166.6 187)"
+        fill="#6a6d7c"
+        class="c d1512"
+        d="M1.8 0V-12.8H3.7V-0.7L2.5 -1.8H9.8V0H1.8ZM13 -1.9 17.9 -11 19.4 -10.9 14.5 -1.8 13 -1.9ZM16.2 0.3Q14.8 0.3 13.8 -0.5Q12.8 -1.3 12.2 -2.8Q11.7 -4.3 11.7 -6.4Q11.7 -8.4 12.2 -9.9Q12.8 -11.4 13.8 -12.3Q14.8 -13.1 16.2 -13.1Q17.6 -13.1 18.6 -12.3Q19.6 -11.4 20.2 -9.9Q20.7 -8.4 20.7 -6.4Q20.7 -4.3 20.2 -2.8Q19.6 -1.3 18.6 -0.5Q17.6 0.3 16.2 0.3ZM16.2 -1.5Q17 -1.5 17.6 -2.1Q18.2 -2.6 18.5 -3.7Q18.8 -4.8 18.8 -6.4Q18.8 -7.9 18.5 -9Q18.2 -10.1 17.6 -10.7Q17 -11.3 16.2 -11.3Q15.4 -11.3 14.8 -10.7Q14.2 -10.1 13.9 -9Q13.6 -7.9 13.6 -6.4Q13.6 -4.8 13.9 -3.7Q14.2 -2.6 14.8 -2.1Q15.4 -1.5 16.2 -1.5ZM27 0.3Q25.7 0.3 24.7 -0.1Q23.6 -0.6 23 -1.4Q22.4 -2.3 22.4 -3.5Q22.4 -4.9 23.3 -5.8Q24.1 -6.7 25.5 -7L25.5 -6.7Q24.4 -7 23.7 -7.7Q23 -8.4 23 -9.6Q23 -10.6 23.5 -11.4Q24 -12.2 24.9 -12.6Q25.8 -13.1 27 -13.1Q28.2 -13.1 29.1 -12.6Q30 -12.2 30.5 -11.4Q31 -10.6 31 -9.6Q31 -8.4 30.3 -7.7Q29.6 -7 28.5 -6.7L28.5 -7Q29.9 -6.7 30.7 -5.8Q31.6 -4.9 31.6 -3.5Q31.6 -2.3 31 -1.4Q30.4 -0.6 29.4 -0.1Q28.3 0.3 27 0.3ZM27 -1.5Q28.1 -1.5 28.9 -2Q29.6 -2.5 29.6 -3.7Q29.6 -4.7 29 -5.3Q28.3 -5.9 27 -5.9Q25.7 -5.9 25.1 -5.3Q24.4 -4.7 24.4 -3.7Q24.4 -2.5 25.1 -2Q25.9 -1.5 27 -1.5ZM27 -7.6Q27.9 -7.6 28.5 -8.1Q29 -8.6 29 -9.5Q29 -10.3 28.5 -10.8Q27.9 -11.3 27 -11.3Q26.1 -11.3 25.5 -10.8Q25 -10.3 25 -9.5Q25 -8.6 25.5 -8.1Q26.1 -7.6 27 -7.6Z"
+      />
+    </g>
+    <g transform="translate(28 472)">
+      <g transform="translate(108.5 78.3) scale(.778)">
+        <g transform="translate(0 0)" clip-path="url(#mc)">
+          <g class="h18 d452"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 18)" clip-path="url(#mc)">
+          <g class="h18 d457"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 18)" clip-path="url(#mc)">
+          <g class="h18 d457"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-72 36)" clip-path="url(#mc)">
+          <g class="h18 d452">
+            <use href="#mf" />
+            <use href="#mv" class="u d452" />
+          </g>
+        </g>
+        <g transform="translate(0 36)" clip-path="url(#mc)">
+          <g class="h18 d470"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(72 36)" clip-path="url(#mc)">
+          <g class="h52 d452">
+            <use href="#mf" />
+            <use href="#ms" class="u d452" />
+          </g>
+        </g>
+        <g transform="translate(-36 54)" clip-path="url(#mc)">
+          <g class="h18 d457"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 54)" clip-path="url(#mc)">
+          <g class="h18 d457"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(0 72)" clip-path="url(#mc)">
+          <g class="h18 d452"><use href="#mf" /></g>
+        </g>
+      </g>
+      <path
+        transform="translate(18 188)"
+        fill="#121833"
+        d="M6.8 0.3Q5.7 0.3 4.6 -0Q3.6 -0.3 2.7 -1Q1.8 -1.6 1.3 -2.6Q0.7 -3.6 0.6 -5H2.9Q3.1 -3.8 3.7 -3.1Q4.2 -2.4 5.1 -2.1Q5.9 -1.8 6.8 -1.8Q7.7 -1.8 8.5 -2.1Q9.2 -2.4 9.7 -2.9Q10.1 -3.5 10.1 -4.3Q10.1 -5.1 9.7 -5.7Q9.3 -6.3 8 -6.5L5.1 -7Q3.4 -7.4 2.3 -8.5Q1.2 -9.6 1.2 -11.2Q1.2 -12.6 2 -13.6Q2.7 -14.6 3.9 -15.1Q5.2 -15.7 6.6 -15.7Q8.1 -15.7 9.3 -15.1Q10.5 -14.6 11.3 -13.6Q12.1 -12.5 12.2 -10.9H9.9Q9.7 -11.9 9.3 -12.5Q8.8 -13.1 8.1 -13.3Q7.5 -13.6 6.7 -13.6Q5.9 -13.6 5.2 -13.4Q4.5 -13.1 4 -12.6Q3.5 -12.1 3.5 -11.3Q3.5 -10.5 4.1 -9.9Q4.7 -9.4 5.8 -9.1L8.4 -8.7Q10.4 -8.3 11.4 -7.3Q12.4 -6.2 12.4 -4.4Q12.4 -3.2 12 -2.4Q11.5 -1.5 10.7 -0.9Q9.9 -0.3 8.9 -0Q7.9 0.3 6.8 0.3ZM17.8 0Q16.8 0 16.1 -0.2Q15.4 -0.5 15.1 -1.2Q14.7 -1.9 14.7 -3.1V-8.9H12.8V-10.9H14.7V-13.7H17.1V-10.9H20.1V-8.9H17.1V-3.5Q17.1 -2.8 17.3 -2.5Q17.4 -2.2 17.7 -2.2Q18 -2.1 18.6 -2.1H19.9V0H17.8ZM24.4 0.3Q23.2 0.3 22.3 -0.2Q21.4 -0.6 20.9 -1.4Q20.5 -2.1 20.5 -3Q20.5 -4.8 21.7 -5.7Q23 -6.6 25 -6.6Q26 -6.6 26.7 -6.5Q27.4 -6.4 27.9 -6.2V-6.7Q27.9 -8 27.2 -8.6Q26.5 -9.2 25.4 -9.2Q24.5 -9.2 23.8 -8.9Q23.2 -8.5 23 -7.6H20.7Q20.8 -8.8 21.5 -9.6Q22.1 -10.4 23.1 -10.8Q24.2 -11.2 25.4 -11.2Q27.7 -11.2 29 -10Q30.3 -8.8 30.3 -6.7V-3.8Q30.3 -3 30.4 -2.6Q30.5 -2.3 30.7 -2.2Q31 -2.1 31.3 -2.1H31.5V0H30.9Q29.8 0 29.1 -0.3Q28.4 -0.7 28.1 -1.6Q27.5 -0.8 26.6 -0.3Q25.7 0.3 24.4 0.3ZM24.9 -1.6Q25.8 -1.6 26.4 -2Q27 -2.4 27.3 -3.1Q27.7 -3.8 27.8 -4.6Q27.3 -4.7 26.6 -4.8Q26 -4.9 25.3 -4.9Q24.1 -4.9 23.5 -4.5Q22.9 -4 22.9 -3.2Q22.9 -2.5 23.4 -2.1Q24 -1.6 24.9 -1.6ZM32.6 0V-10.9H35V-9.2Q35.6 -10.1 36.5 -10.6Q37.5 -11.2 38.7 -11.2Q40.7 -11.2 41.8 -9.9Q43 -8.7 43 -6.2V0H40.5V-6Q40.5 -7.5 39.9 -8.3Q39.3 -9.1 38 -9.1Q36.7 -9.1 35.9 -8.2Q35 -7.3 35 -5.6V0H32.6ZM49.6 0.3Q48 0.3 46.8 -0.5Q45.6 -1.2 44.9 -2.5Q44.2 -3.8 44.2 -5.5Q44.2 -7.1 44.9 -8.4Q45.6 -9.7 46.8 -10.4Q48 -11.2 49.6 -11.2Q50.9 -11.2 51.9 -10.7Q52.8 -10.2 53.4 -9.3V-15.8H55.8V0H53.4V-1.7Q52.9 -0.9 51.9 -0.3Q51 0.3 49.6 0.3ZM50 -1.8Q51 -1.8 51.8 -2.3Q52.5 -2.8 53 -3.6Q53.4 -4.4 53.4 -5.5Q53.4 -6.5 53 -7.3Q52.5 -8.2 51.8 -8.6Q51 -9.1 50 -9.1Q49.1 -9.1 48.3 -8.6Q47.5 -8.2 47.1 -7.3Q46.7 -6.5 46.7 -5.5Q46.7 -4.4 47.1 -3.6Q47.5 -2.8 48.3 -2.3Q49.1 -1.8 50 -1.8ZM57.6 0V-10.9H60V0H57.6ZM57.5 -12.9V-15.5H60.1V-12.9H57.5ZM61.8 0V-10.9H64.2V-9.2Q64.8 -10.1 65.7 -10.6Q66.7 -11.2 67.9 -11.2Q69.9 -11.2 71 -9.9Q72.1 -8.7 72.1 -6.2V0H69.7V-6Q69.7 -7.5 69.1 -8.3Q68.4 -9.1 67.2 -9.1Q65.9 -9.1 65.1 -8.2Q64.2 -7.3 64.2 -5.6V0H61.8ZM79.6 5.1Q78.2 5.1 76.9 4.6Q75.7 4.2 74.9 3.2Q74 2.2 73.8 0.8H76.2Q76.5 1.8 77.4 2.4Q78.3 3 79.5 3Q80.5 3 81.2 2.6Q82 2.2 82.5 1.4Q82.9 0.6 82.9 -0.6V-2Q82.6 -1.5 82 -1Q81.5 -0.5 80.7 -0.2Q80 0.1 79 0.1Q77.4 0.1 76.2 -0.6Q74.9 -1.4 74.2 -2.6Q73.5 -3.9 73.5 -5.5Q73.5 -7.2 74.2 -8.4Q74.9 -9.7 76.2 -10.4Q77.4 -11.2 79 -11.2Q80.3 -11.2 81.3 -10.6Q82.4 -10 82.9 -9.2V-10.9H85.3V-0.7Q85.3 1.2 84.6 2.5Q83.8 3.8 82.5 4.4Q81.2 5.1 79.6 5.1ZM79.4 -2Q80.4 -2 81.2 -2.4Q82 -2.9 82.4 -3.7Q82.9 -4.5 82.9 -5.5Q82.9 -6.6 82.4 -7.4Q82 -8.2 81.2 -8.6Q80.4 -9.1 79.4 -9.1Q78.4 -9.1 77.6 -8.6Q76.8 -8.2 76.4 -7.4Q76 -6.6 76 -5.5Q76 -4.5 76.4 -3.7Q76.8 -2.9 77.6 -2.4Q78.4 -2 79.4 -2ZM94.2 0V-12.6Q94.2 -13.9 94.6 -14.6Q94.9 -15.3 95.6 -15.6Q96.4 -15.8 97.6 -15.8H98.9V-13.8H98.1Q97.2 -13.8 96.9 -13.5Q96.7 -13.3 96.7 -12.4V0H94.2ZM92.7 -8.9V-10.9H98.9V-8.9H92.7ZM100.8 0V-15.8H103.2V0H100.8ZM110.3 0.3Q108.7 0.3 107.4 -0.5Q106.1 -1.2 105.3 -2.5Q104.6 -3.8 104.6 -5.5Q104.6 -7.2 105.3 -8.5Q106.1 -9.7 107.4 -10.5Q108.7 -11.2 110.3 -11.2Q111.9 -11.2 113.2 -10.5Q114.5 -9.7 115.3 -8.5Q116 -7.2 116 -5.5Q116 -3.8 115.3 -2.5Q114.5 -1.2 113.2 -0.5Q111.9 0.3 110.3 0.3ZM110.3 -1.8Q111.2 -1.8 111.9 -2.2Q112.6 -2.6 113.1 -3.4Q113.5 -4.3 113.5 -5.4Q113.5 -6.7 113.1 -7.5Q112.6 -8.3 111.9 -8.7Q111.2 -9.1 110.3 -9.1Q109.4 -9.1 108.7 -8.7Q107.9 -8.3 107.5 -7.5Q107 -6.7 107 -5.5Q107 -4.3 107.5 -3.4Q107.9 -2.6 108.7 -2.2Q109.4 -1.8 110.3 -1.8ZM122.5 0.3Q120.9 0.3 119.6 -0.5Q118.3 -1.2 117.6 -2.5Q116.8 -3.8 116.8 -5.5Q116.8 -7.2 117.6 -8.5Q118.3 -9.7 119.6 -10.5Q120.9 -11.2 122.5 -11.2Q124.2 -11.2 125.5 -10.5Q126.8 -9.7 127.5 -8.5Q128.3 -7.2 128.3 -5.5Q128.3 -3.8 127.5 -2.5Q126.8 -1.2 125.5 -0.5Q124.2 0.3 122.5 0.3ZM122.5 -1.8Q123.4 -1.8 124.2 -2.2Q124.9 -2.6 125.3 -3.4Q125.8 -4.3 125.8 -5.4Q125.8 -6.7 125.3 -7.5Q124.9 -8.3 124.2 -8.7Q123.4 -9.1 122.6 -9.1Q121.7 -9.1 120.9 -8.7Q120.2 -8.3 119.7 -7.5Q119.3 -6.7 119.3 -5.5Q119.3 -4.3 119.7 -3.4Q120.2 -2.6 120.9 -2.2Q121.7 -1.8 122.5 -1.8ZM129.6 0V-10.9H132V-9.2Q132.4 -10.1 133 -10.5Q133.7 -11 134.6 -11H136.1V-8.8H134.3Q133.6 -8.8 133.1 -8.4Q132.5 -8 132.3 -7.2Q132 -6.3 132 -5V0H129.6Z"
+      />
+      <path
+        transform="translate(166.6 187)"
+        fill="#6a6d7c"
+        class="c d492"
+        d="M1.8 0V-12.8H3.7V-0.7L2.5 -1.8H9.8V0H1.8ZM13 -1.9 17.9 -11 19.4 -10.9 14.5 -1.8 13 -1.9ZM16.2 0.3Q14.8 0.3 13.8 -0.5Q12.8 -1.3 12.2 -2.8Q11.7 -4.3 11.7 -6.4Q11.7 -8.4 12.2 -9.9Q12.8 -11.4 13.8 -12.3Q14.8 -13.1 16.2 -13.1Q17.6 -13.1 18.6 -12.3Q19.6 -11.4 20.2 -9.9Q20.7 -8.4 20.7 -6.4Q20.7 -4.3 20.2 -2.8Q19.6 -1.3 18.6 -0.5Q17.6 0.3 16.2 0.3ZM16.2 -1.5Q17 -1.5 17.6 -2.1Q18.2 -2.6 18.5 -3.7Q18.8 -4.8 18.8 -6.4Q18.8 -7.9 18.5 -9Q18.2 -10.1 17.6 -10.7Q17 -11.3 16.2 -11.3Q15.4 -11.3 14.8 -10.7Q14.2 -10.1 13.9 -9Q13.6 -7.9 13.6 -6.4Q13.6 -4.8 13.9 -3.7Q14.2 -2.6 14.8 -2.1Q15.4 -1.5 16.2 -1.5ZM27 -13.1Q28.4 -13.1 29.5 -12.4Q30.5 -11.7 31 -10.5Q31.6 -9.2 31.6 -7.3Q31.6 -5.8 31.3 -4.4Q31 -3 30.4 -1.9Q29.8 -0.9 28.9 -0.3Q27.9 0.3 26.5 0.3Q25.3 0.3 24.5 -0.1Q23.7 -0.5 23.2 -1.2Q22.7 -1.9 22.4 -2.8L24.4 -3Q24.6 -2.3 25.1 -1.9Q25.5 -1.5 26.5 -1.5Q27.4 -1.5 28.2 -2Q28.9 -2.6 29.2 -3.7Q29.6 -4.9 29.7 -6.6L30.1 -6.6Q29.9 -5.9 29.5 -5.4Q29 -4.8 28.3 -4.5Q27.5 -4.2 26.6 -4.2Q25.3 -4.2 24.4 -4.7Q23.5 -5.2 22.9 -6.2Q22.4 -7.2 22.4 -8.5Q22.4 -9.9 23 -10.9Q23.6 -12 24.6 -12.5Q25.6 -13.1 27 -13.1ZM27 -11.3Q25.8 -11.3 25.1 -10.6Q24.4 -9.9 24.4 -8.5Q24.4 -7.3 25 -6.6Q25.7 -5.9 26.8 -5.9Q27.6 -5.9 28.2 -6.2Q28.9 -6.5 29.2 -7.1Q29.6 -7.7 29.6 -8.5Q29.6 -9.3 29.3 -10Q28.9 -10.6 28.4 -10.9Q27.8 -11.3 27 -11.3Z"
+      />
+    </g>
+    <g transform="translate(257 472)">
+      <g transform="translate(108.5 78.3) scale(.778)">
+        <g transform="translate(0 0)" clip-path="url(#mc)">
+          <g class="h40 d622">
+            <use href="#mf" />
+            <use href="#ms" class="u d622" />
+          </g>
+        </g>
+        <g transform="translate(-36 18)" clip-path="url(#mc)">
+          <g class="h22 d627"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 18)" clip-path="url(#mc)">
+          <g class="h22 d627"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-72 36)" clip-path="url(#mc)">
+          <g class="h22 d622">
+            <use href="#mf" />
+            <use href="#mv" class="u d622" />
+          </g>
+        </g>
+        <g transform="translate(0 36)" clip-path="url(#mc)">
+          <g class="h22 d640"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(72 36)" clip-path="url(#mc)">
+          <g class="h22 d622"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 54)" clip-path="url(#mc)">
+          <g class="h22 d627"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 54)" clip-path="url(#mc)">
+          <g class="h22 d627"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(0 72)" clip-path="url(#mc)">
+          <g class="h40 d622">
+            <use href="#mf" />
+            <use href="#ms" class="u d622" />
+          </g>
+        </g>
+      </g>
+      <path
+        transform="translate(18 188)"
+        fill="#121833"
+        d="M5.3 0V-13.4H0.7V-15.4H12.2V-13.4H7.7V0H5.3ZM14 0 10.8 -10.9H13.2L15.6 -1.6L15 -1.6L17.7 -10.9H20.4L23.1 -1.6L22.5 -1.6L24.8 -10.9H27.2L24 0H21.5L18.7 -9.6H19.4L16.5 0H14ZM32.9 0.3Q31.3 0.3 30 -0.5Q28.7 -1.2 28 -2.5Q27.2 -3.8 27.2 -5.5Q27.2 -7.2 28 -8.5Q28.7 -9.7 30 -10.5Q31.3 -11.2 32.9 -11.2Q34.6 -11.2 35.9 -10.5Q37.2 -9.7 37.9 -8.5Q38.7 -7.2 38.7 -5.5Q38.7 -3.8 37.9 -2.5Q37.2 -1.2 35.9 -0.5Q34.6 0.3 32.9 0.3ZM32.9 -1.8Q33.8 -1.8 34.6 -2.2Q35.3 -2.6 35.7 -3.4Q36.2 -4.3 36.2 -5.4Q36.2 -6.7 35.7 -7.5Q35.3 -8.3 34.6 -8.7Q33.8 -9.1 32.9 -9.1Q32.1 -9.1 31.3 -8.7Q30.6 -8.3 30.1 -7.5Q29.7 -6.7 29.7 -5.5Q29.7 -4.3 30.1 -3.4Q30.6 -2.6 31.3 -2.2Q32 -1.8 32.9 -1.8ZM50.7 0.3Q48.6 0.3 47.3 -0.7Q45.9 -1.7 45.7 -3.4H48.2Q48.3 -2.6 49 -2.1Q49.7 -1.6 50.8 -1.6Q51.8 -1.6 52.4 -2.1Q53 -2.5 53 -3.1Q53 -3.6 52.6 -3.9Q52.2 -4.1 51.3 -4.3Q50.9 -4.4 50.4 -4.4Q49.9 -4.5 49.5 -4.6Q48.7 -4.8 47.9 -5.1Q47.2 -5.5 46.7 -6.2Q46.3 -6.8 46.3 -7.8Q46.3 -9.2 47.3 -10.2Q48.4 -11.2 50.4 -11.2Q52.4 -11.2 53.6 -10.3Q54.8 -9.4 54.9 -7.7H52.6Q52.5 -8.5 51.9 -8.9Q51.3 -9.3 50.4 -9.3Q49.5 -9.3 49 -8.9Q48.4 -8.5 48.4 -8Q48.4 -7 50 -6.7Q50.3 -6.6 50.6 -6.6Q50.9 -6.5 51.3 -6.5Q51.6 -6.4 51.9 -6.4Q52.4 -6.3 53 -6.1Q53.6 -5.9 54.1 -5.6Q54.6 -5.3 54.9 -4.7Q55.2 -4.2 55.2 -3.3Q55.2 -2.3 54.7 -1.5Q54.2 -0.7 53.2 -0.2Q52.1 0.3 50.7 0.3ZM60.4 0Q59.4 0 58.7 -0.2Q58 -0.5 57.7 -1.2Q57.3 -1.9 57.3 -3.1V-8.9H55.5V-10.9H57.3V-13.7H59.8V-10.9H62.7V-8.9H59.8V-3.5Q59.8 -2.8 59.9 -2.5Q60 -2.2 60.3 -2.2Q60.6 -2.1 61.2 -2.1H62.6V0H60.4ZM67.1 0.3Q65.8 0.3 64.9 -0.2Q64 -0.6 63.5 -1.4Q63.1 -2.1 63.1 -3Q63.1 -4.8 64.3 -5.7Q65.6 -6.6 67.7 -6.6Q68.6 -6.6 69.3 -6.5Q70 -6.4 70.5 -6.2V-6.7Q70.5 -8 69.8 -8.6Q69.1 -9.2 68 -9.2Q67.1 -9.2 66.4 -8.9Q65.8 -8.5 65.6 -7.6H63.3Q63.4 -8.8 64.1 -9.6Q64.7 -10.4 65.8 -10.8Q66.8 -11.2 68 -11.2Q70.3 -11.2 71.6 -10Q72.9 -8.8 72.9 -6.7V-3.8Q72.9 -3 73 -2.6Q73.1 -2.3 73.3 -2.2Q73.6 -2.1 74 -2.1H74.1V0H73.5Q72.4 0 71.7 -0.3Q71 -0.7 70.7 -1.6Q70.2 -0.8 69.3 -0.3Q68.4 0.3 67.1 0.3ZM67.5 -1.6Q68.4 -1.6 69 -2Q69.6 -2.4 69.9 -3.1Q70.3 -3.8 70.4 -4.6Q69.9 -4.7 69.2 -4.8Q68.6 -4.9 67.9 -4.9Q66.7 -4.9 66.1 -4.5Q65.5 -4 65.5 -3.2Q65.5 -2.5 66.1 -2.1Q66.6 -1.6 67.5 -1.6ZM80.9 5.1Q79.5 5.1 78.3 4.6Q77.1 4.2 76.2 3.2Q75.4 2.2 75.2 0.8H77.6Q77.8 1.8 78.7 2.4Q79.6 3 80.9 3Q81.8 3 82.6 2.6Q83.4 2.2 83.8 1.4Q84.3 0.6 84.3 -0.6V-2Q83.9 -1.5 83.4 -1Q82.8 -0.5 82.1 -0.2Q81.3 0.1 80.3 0.1Q78.8 0.1 77.5 -0.6Q76.3 -1.4 75.5 -2.6Q74.8 -3.9 74.8 -5.5Q74.8 -7.2 75.5 -8.4Q76.3 -9.7 77.5 -10.4Q78.8 -11.2 80.3 -11.2Q81.7 -11.2 82.7 -10.6Q83.7 -10 84.3 -9.2V-10.9H86.7V-0.7Q86.7 1.2 85.9 2.5Q85.1 3.8 83.8 4.4Q82.5 5.1 80.9 5.1ZM80.8 -2Q81.8 -2 82.5 -2.4Q83.3 -2.9 83.8 -3.7Q84.2 -4.5 84.2 -5.5Q84.2 -6.6 83.8 -7.4Q83.3 -8.2 82.5 -8.6Q81.8 -9.1 80.8 -9.1Q79.7 -9.1 79 -8.6Q78.2 -8.2 77.7 -7.4Q77.3 -6.6 77.3 -5.5Q77.3 -4.5 77.7 -3.7Q78.2 -2.9 79 -2.4Q79.7 -2 80.8 -2ZM93.5 0.3Q91.9 0.3 90.6 -0.5Q89.4 -1.2 88.7 -2.4Q88 -3.7 88 -5.4Q88 -7.1 88.7 -8.4Q89.4 -9.7 90.6 -10.4Q91.9 -11.2 93.5 -11.2Q95.1 -11.2 96.3 -10.5Q97.5 -9.8 98.2 -8.6Q98.8 -7.4 98.8 -5.9Q98.8 -5.7 98.8 -5.4Q98.8 -5.2 98.8 -4.9H89.7V-6.5H96.4Q96.4 -7.8 95.5 -8.5Q94.7 -9.2 93.5 -9.2Q92.7 -9.2 91.9 -8.8Q91.2 -8.4 90.8 -7.7Q90.3 -6.9 90.3 -5.8V-5.2Q90.3 -4.1 90.8 -3.3Q91.2 -2.5 91.9 -2.1Q92.6 -1.7 93.5 -1.7Q94.5 -1.7 95.1 -2.2Q95.8 -2.6 96.1 -3.4H98.5Q98.2 -2.3 97.6 -1.5Q96.9 -0.7 95.8 -0.2Q94.8 0.3 93.5 0.3ZM104.1 0.3Q102 0.3 100.6 -0.7Q99.2 -1.7 99 -3.4H101.5Q101.7 -2.6 102.4 -2.1Q103.1 -1.6 104.1 -1.6Q105.2 -1.6 105.7 -2.1Q106.3 -2.5 106.3 -3.1Q106.3 -3.6 105.9 -3.9Q105.6 -4.1 104.6 -4.3Q104.2 -4.4 103.7 -4.4Q103.2 -4.5 102.8 -4.6Q102 -4.8 101.3 -5.1Q100.5 -5.5 100.1 -6.2Q99.6 -6.8 99.6 -7.8Q99.6 -9.2 100.7 -10.2Q101.8 -11.2 103.8 -11.2Q105.7 -11.2 106.9 -10.3Q108.1 -9.4 108.3 -7.7H105.9Q105.8 -8.5 105.2 -8.9Q104.6 -9.3 103.7 -9.3Q102.8 -9.3 102.3 -8.9Q101.8 -8.5 101.8 -8Q101.8 -7 103.4 -6.7Q103.6 -6.6 104 -6.6Q104.3 -6.5 104.6 -6.5Q105 -6.4 105.2 -6.4Q105.8 -6.3 106.4 -6.1Q107 -5.9 107.5 -5.6Q108 -5.3 108.3 -4.7Q108.6 -4.2 108.6 -3.3Q108.6 -2.3 108 -1.5Q107.5 -0.7 106.5 -0.2Q105.5 0.3 104.1 0.3Z"
+      />
+      <path
+        transform="translate(166.6 187)"
+        fill="#6a6d7c"
+        class="c d662"
+        d="M1.8 0V-12.8H3.7V-0.7L2.5 -1.8H9.8V0H1.8ZM15.7 0V-9.1H12.4V-10.7H14.1Q14.8 -10.7 15.2 -10.9Q15.6 -11.1 15.8 -11.6Q16 -12 16 -12.8H17.6V0H15.7ZM11.8 0V-1.8H20.6V0H11.8ZM23.8 -1.9 28.7 -11 30.2 -10.9 25.3 -1.8 23.8 -1.9ZM27 0.3Q25.6 0.3 24.6 -0.5Q23.6 -1.3 23 -2.8Q22.5 -4.3 22.5 -6.4Q22.5 -8.4 23 -9.9Q23.6 -11.4 24.6 -12.3Q25.6 -13.1 27 -13.1Q28.4 -13.1 29.4 -12.3Q30.4 -11.4 31 -9.9Q31.5 -8.4 31.5 -6.4Q31.5 -4.3 31 -2.8Q30.4 -1.3 29.4 -0.5Q28.4 0.3 27 0.3ZM27 -1.5Q27.8 -1.5 28.4 -2.1Q29 -2.6 29.3 -3.7Q29.6 -4.8 29.6 -6.4Q29.6 -7.9 29.3 -9Q29 -10.1 28.4 -10.7Q27.8 -11.3 27 -11.3Q26.2 -11.3 25.6 -10.7Q25 -10.1 24.7 -9Q24.4 -7.9 24.4 -6.4Q24.4 -4.8 24.7 -3.7Q25 -2.6 25.6 -2.1Q26.2 -1.5 27 -1.5Z"
+      />
+    </g>
+    <g transform="translate(486 472)">
+      <g transform="translate(108.5 78.3) scale(.778)">
+        <g transform="translate(0 0)" clip-path="url(#mc)">
+          <g class="h36 d1132"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 18)" clip-path="url(#mc)">
+          <g class="h36 d1137"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 18)" clip-path="url(#mc)">
+          <g class="h24 d1137">
+            <use href="#mf" />
+            <use href="#ms" class="u d1137" />
+          </g>
+        </g>
+        <g transform="translate(-72 36)" clip-path="url(#mc)">
+          <g class="h36 d1132">
+            <use href="#mf" />
+            <use href="#mv" class="u d1132" />
+          </g>
+        </g>
+        <g transform="translate(0 36)" clip-path="url(#mc)">
+          <g class="h24 d1150">
+            <use href="#mf" />
+            <use href="#ms" class="u d1150" />
+          </g>
+        </g>
+        <g transform="translate(72 36)" clip-path="url(#mc)">
+          <g class="h36 d1132"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 54)" clip-path="url(#mc)">
+          <g class="h24 d1137">
+            <use href="#mf" />
+            <use href="#ms" class="u d1137" />
+          </g>
+        </g>
+        <g transform="translate(36 54)" clip-path="url(#mc)">
+          <g class="h36 d1137"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(0 72)" clip-path="url(#mc)">
+          <g class="h36 d1132"><use href="#mf" /></g>
+        </g>
+      </g>
+      <path
+        transform="translate(18 188)"
+        fill="#121833"
+        d="M8.1 0.3Q5.8 0.3 4.2 -0.7Q2.5 -1.7 1.6 -3.5Q0.7 -5.3 0.7 -7.7Q0.7 -10.1 1.6 -11.9Q2.5 -13.6 4.2 -14.7Q5.8 -15.7 8.1 -15.7Q10.8 -15.7 12.6 -14.3Q14.3 -13 14.7 -10.6H12.1Q11.8 -11.9 10.8 -12.7Q9.8 -13.5 8.1 -13.5Q6.6 -13.5 5.5 -12.8Q4.4 -12.1 3.8 -10.8Q3.2 -9.5 3.2 -7.7Q3.2 -5.9 3.8 -4.6Q4.4 -3.3 5.5 -2.6Q6.6 -1.9 8.1 -1.9Q9.8 -1.9 10.8 -2.6Q11.8 -3.4 12.1 -4.8H14.8Q14.3 -2.4 12.6 -1.1Q10.8 0.3 8.1 0.3ZM21.2 0.3Q19.5 0.3 18.2 -0.5Q16.9 -1.2 16.2 -2.5Q15.4 -3.8 15.4 -5.5Q15.4 -7.2 16.2 -8.5Q16.9 -9.7 18.3 -10.5Q19.6 -11.2 21.2 -11.2Q22.8 -11.2 24.1 -10.5Q25.4 -9.7 26.1 -8.5Q26.9 -7.2 26.9 -5.5Q26.9 -3.8 26.1 -2.5Q25.4 -1.2 24.1 -0.5Q22.8 0.3 21.2 0.3ZM21.2 -1.8Q22 -1.8 22.8 -2.2Q23.5 -2.6 24 -3.4Q24.4 -4.3 24.4 -5.4Q24.4 -6.7 24 -7.5Q23.5 -8.3 22.8 -8.7Q22.1 -9.1 21.2 -9.1Q20.3 -9.1 19.6 -8.7Q18.8 -8.3 18.4 -7.5Q17.9 -6.7 17.9 -5.5Q17.9 -4.3 18.4 -3.4Q18.8 -2.6 19.5 -2.2Q20.3 -1.8 21.2 -1.8ZM28.2 0V-10.9H30.6V-9.2Q31 -10.1 31.7 -10.5Q32.3 -11 33.2 -11H34.7V-8.8H32.9Q32.2 -8.8 31.7 -8.4Q31.2 -8 30.9 -7.2Q30.6 -6.3 30.6 -5V0H28.2ZM36.1 0V-10.9H38.6V-9.2Q39 -10.1 39.6 -10.5Q40.3 -11 41.2 -11H42.7V-8.8H40.9Q40.2 -8.8 39.6 -8.4Q39.1 -8 38.8 -7.2Q38.6 -6.3 38.6 -5V0H36.1ZM44.1 0V-10.9H46.6V0H44.1ZM44.1 -12.9V-15.5H46.6V-12.9H44.1ZM53.2 0.3Q51.6 0.3 50.4 -0.5Q49.2 -1.2 48.5 -2.5Q47.8 -3.8 47.8 -5.5Q47.8 -7.1 48.5 -8.4Q49.2 -9.7 50.4 -10.4Q51.7 -11.2 53.2 -11.2Q54.5 -11.2 55.5 -10.7Q56.5 -10.2 57 -9.3V-15.8H59.4V0H57V-1.7Q56.5 -0.9 55.6 -0.3Q54.7 0.3 53.2 0.3ZM53.7 -1.8Q54.7 -1.8 55.4 -2.3Q56.2 -2.8 56.6 -3.6Q57 -4.4 57 -5.5Q57 -6.5 56.6 -7.3Q56.2 -8.2 55.4 -8.6Q54.7 -9.1 53.7 -9.1Q52.7 -9.1 51.9 -8.6Q51.2 -8.2 50.7 -7.3Q50.3 -6.5 50.3 -5.5Q50.3 -4.4 50.7 -3.6Q51.2 -2.8 51.9 -2.3Q52.7 -1.8 53.7 -1.8ZM66.4 0.3Q64.8 0.3 63.5 -0.5Q62.2 -1.2 61.4 -2.5Q60.7 -3.8 60.7 -5.5Q60.7 -7.2 61.4 -8.5Q62.2 -9.7 63.5 -10.5Q64.8 -11.2 66.4 -11.2Q68.1 -11.2 69.4 -10.5Q70.6 -9.7 71.4 -8.5Q72.2 -7.2 72.2 -5.5Q72.2 -3.8 71.4 -2.5Q70.6 -1.2 69.3 -0.5Q68 0.3 66.4 0.3ZM66.4 -1.8Q67.3 -1.8 68 -2.2Q68.8 -2.6 69.2 -3.4Q69.7 -4.3 69.7 -5.4Q69.7 -6.7 69.2 -7.5Q68.8 -8.3 68 -8.7Q67.3 -9.1 66.4 -9.1Q65.6 -9.1 64.8 -8.7Q64.1 -8.3 63.6 -7.5Q63.2 -6.7 63.2 -5.5Q63.2 -4.3 63.6 -3.4Q64.1 -2.6 64.8 -2.2Q65.5 -1.8 66.4 -1.8ZM73.4 0V-10.9H75.9V-9.2Q76.3 -10.1 76.9 -10.5Q77.6 -11 78.4 -11H80V-8.8H78.2Q77.5 -8.8 76.9 -8.4Q76.4 -8 76.1 -7.2Q75.9 -6.3 75.9 -5V0H73.4Z"
+      />
+      <path
+        transform="translate(166.6 187)"
+        fill="#6a6d7c"
+        class="c d1172"
+        d="M1.8 0V-12.8H3.7V-0.7L2.5 -1.8H9.8V0H1.8ZM15.7 0V-9.1H12.4V-10.7H14.1Q14.8 -10.7 15.2 -10.9Q15.6 -11.1 15.8 -11.6Q16 -12 16 -12.8H17.6V0H15.7ZM11.8 0V-1.8H20.6V0H11.8ZM26.5 0V-9.1H23.2V-10.7H24.9Q25.6 -10.7 26 -10.9Q26.4 -11.1 26.6 -11.6Q26.8 -12 26.8 -12.8H28.4V0H26.5ZM22.6 0V-1.8H31.4V0H22.6Z"
+      />
+    </g>
+    <g transform="translate(715 472)">
+      <g transform="translate(108.5 78.3) scale(.778)">
+        <g transform="translate(0 0)" clip-path="url(#mc)">
+          <g class="h40 d1302"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-36 18)" clip-path="url(#mc)">
+          <g class="h30 d1307"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(36 18)" clip-path="url(#mc)">
+          <g class="h40 d1307"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(-72 36)" clip-path="url(#mc)">
+          <g class="h18 d1302">
+            <use href="#mf" />
+            <use href="#ms" class="u d1302" />
+          </g>
+        </g>
+        <g transform="translate(0 36)" clip-path="url(#mc)">
+          <g class="h30 d1320"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(72 36)" clip-path="url(#mc)">
+          <g class="h40 d1302">
+            <use href="#mf" />
+            <use href="#mv" class="u d1302" />
+          </g>
+        </g>
+        <g transform="translate(-36 54)" clip-path="url(#mc)">
+          <g class="h18 d1307">
+            <use href="#mf" />
+            <use href="#ms" class="u d1307" />
+          </g>
+        </g>
+        <g transform="translate(36 54)" clip-path="url(#mc)">
+          <g class="h30 d1307"><use href="#mf" /></g>
+        </g>
+        <g transform="translate(0 72)" clip-path="url(#mc)">
+          <g class="h18 d1302">
+            <use href="#mf" />
+            <use href="#ms" class="u d1302" />
+          </g>
+        </g>
+      </g>
+      <path
+        transform="translate(18 188)"
+        fill="#121833"
+        d="M5.3 0V-13.4H0.7V-15.4H12.2V-13.4H7.7V0H5.3ZM16.1 0.3Q14.5 0.3 13.2 -0.5Q12 -1.2 11.3 -2.4Q10.5 -3.7 10.5 -5.4Q10.5 -7.1 11.2 -8.4Q11.9 -9.7 13.2 -10.4Q14.5 -11.2 16.1 -11.2Q17.7 -11.2 18.9 -10.5Q20.1 -9.8 20.8 -8.6Q21.4 -7.4 21.4 -5.9Q21.4 -5.7 21.4 -5.4Q21.4 -5.2 21.4 -4.9H12.3V-6.5H19Q18.9 -7.8 18.1 -8.5Q17.3 -9.2 16.1 -9.2Q15.2 -9.2 14.5 -8.8Q13.8 -8.4 13.4 -7.7Q12.9 -6.9 12.9 -5.8V-5.2Q12.9 -4.1 13.4 -3.3Q13.8 -2.5 14.5 -2.1Q15.2 -1.7 16.1 -1.7Q17 -1.7 17.7 -2.2Q18.4 -2.6 18.7 -3.4H21.1Q20.8 -2.3 20.1 -1.5Q19.4 -0.7 18.4 -0.2Q17.4 0.3 16.1 0.3ZM22.9 0V-10.9H25.3V-9.2Q25.7 -10.1 26.4 -10.5Q27 -11 27.9 -11H29.4V-8.8H27.6Q26.9 -8.8 26.4 -8.4Q25.8 -8 25.6 -7.2Q25.3 -6.3 25.3 -5V0H22.9ZM30.8 0V-10.9H33.3V-9.2Q33.7 -10.1 34.3 -10.5Q35 -11 35.9 -11H37.4V-8.8H35.6Q34.9 -8.8 34.3 -8.4Q33.8 -8 33.5 -7.2Q33.3 -6.3 33.3 -5V0H30.8ZM41.9 0.3Q40.7 0.3 39.8 -0.2Q38.9 -0.6 38.4 -1.4Q38 -2.1 38 -3Q38 -4.8 39.2 -5.7Q40.5 -6.6 42.5 -6.6Q43.5 -6.6 44.2 -6.5Q44.9 -6.4 45.4 -6.2V-6.7Q45.4 -8 44.7 -8.6Q44 -9.2 42.8 -9.2Q42 -9.2 41.3 -8.9Q40.7 -8.5 40.5 -7.6H38.2Q38.3 -8.8 38.9 -9.6Q39.6 -10.4 40.6 -10.8Q41.7 -11.2 42.8 -11.2Q45.2 -11.2 46.5 -10Q47.8 -8.8 47.8 -6.7V-3.8Q47.8 -3 47.9 -2.6Q48 -2.3 48.2 -2.2Q48.4 -2.1 48.8 -2.1H49V0H48.4Q47.3 0 46.6 -0.3Q45.9 -0.7 45.6 -1.6Q45 -0.8 44.1 -0.3Q43.2 0.3 41.9 0.3ZM42.4 -1.6Q43.3 -1.6 43.8 -2Q44.4 -2.4 44.8 -3.1Q45.2 -3.8 45.3 -4.6Q44.8 -4.7 44.1 -4.8Q43.4 -4.9 42.8 -4.9Q41.6 -4.9 41 -4.5Q40.4 -4 40.4 -3.2Q40.4 -2.5 40.9 -2.1Q41.5 -1.6 42.4 -1.6ZM55.1 0.3Q53.5 0.3 52.2 -0.5Q50.9 -1.2 50.2 -2.5Q49.5 -3.8 49.5 -5.5Q49.5 -7.2 50.2 -8.4Q50.9 -9.7 52.2 -10.4Q53.5 -11.2 55.1 -11.2Q57.1 -11.2 58.5 -10.1Q59.9 -9.1 60.3 -7.2H57.7Q57.5 -8.1 56.8 -8.6Q56.1 -9.1 55.1 -9.1Q54.2 -9.1 53.5 -8.7Q52.8 -8.3 52.4 -7.4Q52 -6.6 52 -5.5Q52 -4.3 52.4 -3.5Q52.8 -2.6 53.5 -2.2Q54.2 -1.8 55.1 -1.8Q56.1 -1.8 56.8 -2.3Q57.5 -2.8 57.7 -3.7H60.3Q59.9 -1.9 58.5 -0.8Q57.1 0.3 55.1 0.3ZM66.7 0.3Q65.1 0.3 63.8 -0.5Q62.6 -1.2 61.9 -2.4Q61.1 -3.7 61.1 -5.4Q61.1 -7.1 61.8 -8.4Q62.5 -9.7 63.8 -10.4Q65.1 -11.2 66.7 -11.2Q68.3 -11.2 69.5 -10.5Q70.7 -9.8 71.4 -8.6Q72 -7.4 72 -5.9Q72 -5.7 72 -5.4Q72 -5.2 72 -4.9H62.9V-6.5H69.6Q69.5 -7.8 68.7 -8.5Q67.9 -9.2 66.7 -9.2Q65.8 -9.2 65.1 -8.8Q64.4 -8.4 64 -7.7Q63.5 -6.9 63.5 -5.8V-5.2Q63.5 -4.1 64 -3.3Q64.4 -2.5 65.1 -2.1Q65.8 -1.7 66.7 -1.7Q67.6 -1.7 68.3 -2.2Q69 -2.6 69.3 -3.4H71.7Q71.4 -2.3 70.7 -1.5Q70 -0.7 69 -0.2Q68 0.3 66.7 0.3Z"
+      />
+      <path
+        transform="translate(166.6 187)"
+        fill="#6a6d7c"
+        class="c d1342"
+        d="M1.8 0V-12.8H3.7V-0.7L2.5 -1.8H9.8V0H1.8ZM15.7 0V-9.1H12.4V-10.7H14.1Q14.8 -10.7 15.2 -10.9Q15.6 -11.1 15.8 -11.6Q16 -12 16 -12.8H17.6V0H15.7ZM11.8 0V-1.8H20.6V0H11.8ZM22.5 0Q22.5 -1.4 22.9 -2.5Q23.3 -3.7 24.4 -4.6Q25.4 -5.6 27.3 -6.6Q28.1 -7 28.6 -7.4Q29.1 -7.8 29.3 -8.2Q29.6 -8.6 29.6 -9.3Q29.6 -9.9 29.3 -10.3Q29 -10.8 28.5 -11Q28 -11.3 27.3 -11.3Q26.1 -11.3 25.4 -10.7Q24.7 -10 24.5 -8.8L22.5 -8.9Q22.7 -10.8 24 -11.9Q25.2 -13.1 27.3 -13.1Q28.6 -13.1 29.6 -12.6Q30.5 -12.1 31 -11.3Q31.5 -10.4 31.5 -9.3Q31.5 -8.3 31.2 -7.6Q30.9 -6.9 30.1 -6.3Q29.4 -5.7 28.1 -5Q26.9 -4.4 26.2 -3.8Q25.5 -3.2 25.1 -2.7Q24.8 -2.2 24.7 -1.8H31.5V0H22.5Z"
+      />
+    </g>
+  </g>
+</svg>
