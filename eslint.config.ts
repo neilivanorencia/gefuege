@@ -184,6 +184,10 @@ export default defineConfig(
     files: ["**/*.md"],
     language: "markdown/gfm",
     extends: [markdown.configs.recommended],
+    rules: {
+      // `[!NOTE]` opens a GitHub callout, not a link.
+      "markdown/no-missing-label-refs": ["error", { allowLabels: ["!NOTE"] }],
+    },
   },
 
   // Turn off every rule that fights Prettier.
