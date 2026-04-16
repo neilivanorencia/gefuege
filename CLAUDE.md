@@ -22,7 +22,7 @@ Marketing site for Gefüge, a concert hall in Basel that rebuilds its room for e
 - **Lint and format:** ESLint 9 flat config; Prettier 3 with Astro, import-sort and Tailwind-class plugins.
 - **Dead code:** Knip 5.
 - **Git hooks:** Lefthook (`lefthook.yml`). Pre-commit runs Prettier and ESLint on staged files; pre-push runs `check` and `check:hooks`.
-- **Runtime:** Node `^24.14.1`, pnpm `>=10.33.0`.
+- **Runtime:** Node `^24.14.1`, pnpm `>=10.28.0`.
 
 ## Conventions
 
