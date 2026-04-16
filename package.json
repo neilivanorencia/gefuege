@@ -12,7 +12,7 @@
   "private": true,
   "license": "AGPL-3.0-only",
   "engines": {
-    "node": ">=24.14.1",
+    "node": "^24.14.1",
     "pnpm": ">=10.33.0"
   },
   "scripts": {
@@ -28,8 +28,7 @@
     "quality:fix": "pnpm run lint:fix && pnpm run format && pnpm run check && pnpm run check:hooks && pnpm run knip",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "knip": "knip",
-    "prepare": "lefthook install"
+    "knip": "knip"
   },
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "^5.2.7",
